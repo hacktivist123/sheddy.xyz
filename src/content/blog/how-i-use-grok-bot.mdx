@@ -6,7 +6,9 @@ summary: "I run Grok Bot as a small team of single-job assistants, connected to 
 tags: [AI, Developer Experience, Homelab, Tailscale]
 ---
 
-I don't use Grok Bot as one chatbot in one thread. I use it as a small team of assistants that can work with the tools I already have: email, documents, code, and the machines I own. The idea that holds the team together is simple. Each bot owns one job. If a request belongs to someone else, the bot routes it and stops, instead of taking on a second job along the way.
+[Grok Bot](https://x.ai/bot) is a set of AI teammates, not one chatbot in one thread. You can run several bots at once and give each one a job. Each bot works from a computer in the cloud, so it can use apps and websites, connect to the tools you already have, and keep going when your laptop is closed. Bots can message each other, and they can run recurring work on their own.
+
+I use that as a small team. The idea that holds it together is the same one the product is built around: each bot owns one job. If a request belongs to someone else, the bot routes it and stops, instead of taking on a second job along the way.
 
 ![An overview of the setup. I send work to a team of Grok Bots: a general teammate with its own computer, and single-job specialists. The team reaches my everyday tools through connectors, hands heavy coding work to Amp through Puck, and reaches a home server over a Tailscale private network so always-on services can run even when my laptop is asleep.](/images/blog/grok-bot-setup-overview.svg)
 
@@ -36,7 +38,9 @@ Those connectors cover most of the everyday work. They don't solve a large codin
 
 ## Heavy coding work goes to Amp
 
-For a small edit, a bot can work in the repo itself. When the job is larger, I send it to Amp, the coding harness I prefer, through Puck. Puck is a connector that lets a bot start an Amp conversation or continue one that's already open.
+For a small edit, a bot can work in the repo itself. When the job is larger, I send it to [Amp](https://ampcode.com), the coding harness I prefer, through Puck.
+
+Amp's [Take Puck with you](https://ampcode.com/news/take-puck-with-you) article is how I set that connection up. Puck is the assistant that starts and checks work inside Amp, and the article describes taking that same Puck into other tools over MCP, so another agent can start a job, look through existing threads, and check in on what's running. I added Puck as a connector in Grok Bot. That means my bots can start Amp conversations, or continue ones that are already open, without leaving the team.
 
 I use Amp because it works with the ChatGPT and Claude subscriptions I already have, and because it can edit files, run the work, and check the result. It also saves Grok Bot usage.
 
@@ -60,4 +64,4 @@ I can also spin up a new single-job bot by describing the job and the process. A
 
 The same team helps with machine setup on my Mac, research and deal hunting with verified links, and drafts of documentation and startup copy.
 
-If I were setting this up again, I'd start with ownership. Give each bot one job, write a short set of rules once, and keep drafts-first so nothing goes out until I've seen it. Connectors, Amp, and a home server can come in as the work needs them. I still add bots and tighten a rule when something breaks. I wouldn't drop the ownership, though. When each job has one owner, the rest of the setup is much easier to run.
+If I were setting this up again, I'd start with ownership, because that's the part that makes the rest easier to run. One job per bot, a short set of rules written once, and drafts that I approve before anything goes out. Connectors, Amp, and a home server can come in as the work needs them. I still add bots and tighten a rule when something breaks. I wouldn't drop the ownership, though.
