@@ -2,156 +2,84 @@
 title: "How I Use Grok Bot"
 draft: false
 date: "2026-11-30"
-summary: "I run Grok Bot as a team of single-job bots that route work to an owner, hand hard coding jobs to Amp, and reach a home server over Tailscale. This post is the setup, the standing rules, and a worked example that sends plans to an e-ink tablet."
+summary: "I run Grok Bot as a team of single-job bots that share rules, hand heavy coding work to Amp, and reach a home server over Tailscale. A mention on X turned into a small service that sends plans to an e-ink tablet."
 tags: [AI, Developer Experience, Homelab, Tailscale]
 ---
 
-I used to treat Grok Bot as one chat.
+I mentioned a bot on X after reading a post by @nichochar. He'd been sending AI plans to an e-ink tablet so he could review them by hand. I wanted that loop too, and I wanted it to work with every tool I already use: Amp, T3 Code, Claude Code, and Grok Bot.
 
-The work was not one job. A coding change, a draft, a research question, and a setup task on my Mac all landed in the same thread. The model knew how to act. It did not always know which job it was doing, or which bot already owned that work.
+I didn't start with that loop in mind. The setup it landed on had been growing for a while, starting with a simpler idea: give each job its own bot.
 
-I now run a team. About fourteen bots each own one kind of work. One general teammate handles research, machine setup, cross-bot coordination, and one-off builds. They share a short set of standing rules. They message each other. Hard coding work goes to Amp through Puck, a connector that starts and continues Amp conversations. Always-on services run on a home server that I reach over Tailscale, a private network of my own machines.
+## I gave each job its own bot
 
-This post is that setup. The last section is a worked example that started when I mentioned the bot on X.
+I run about fourteen single-job bots, plus one general teammate. The teammate has its own computer. I use it for research, machine setup, one-off builds, and the work of keeping the others in sync. Everyone else owns one kind of work, and only that work.
 
-## One bot, one job
+Hephaestus is the bot that designs new ones. It interviews me about the goal and the process, then it sets the bot up. In mid-November I rebuilt it from a newer template and moved the old rules and open work across. It also runs routine and transcript healthchecks now. Skillbox, my startup at skillbox.so for managing AI skills across tools, has a chief of staff bot. I keep one bot per company I work with.
 
-A single-job bot owns one kind of work. I do not ask it to do a second job while it is already busy. If the work belongs to another bot, it routes the request and stops.
+Tom splits engineering work into Cursor cloud agents and chases CI and reviews. There's a software engineering bot for coding, issue triage, and production monitoring, a writing bot, a shopping bot that hunts for a best buy and watches prices, a design-system extractor that starts from a URL, and a QA bot that walks a product each day in a test account and reports what shipped and what broke.
 
-The general teammate has its own computer. I use it when the work does not have a clear owner yet, or when several bots need a shared fact.
+Once those owners existed, the work itself got more specific. When I learn Go, I ask for one concept at a time, grounded in files from a real codebase, then a short exercise. After the lesson, the teaching files get cleaned up. The writing bot handles documentation and the copy I use to present Skillbox. I ask for Markdown I can paste, and no fluff. If I'm looking at a deal, the shopping bot has to use verified links, and it flags a discount that looks inflated. Machine setup stays close to the computer I'm on. I asked the general teammate to turn off telemetry for a development tool, and the environment variables in `~/.zshrc` weren't enough. Apps I launch from the Dock don't read shell profiles, so I added a LaunchAgent as well.
 
-Here are some of the specialists:
-
-- Hephaestus designs new single-job bots. It interviews me for the goal and the process, then it sets the bot up.
-- A chief of staff bot works on Skillbox, my startup at skillbox.so for managing AI skills across tools.
-- One bot per company I work with.
-- Tom splits engineering work into Cursor cloud agents, then chases CI and reviews.
-- A software engineering bot handles coding, issue triage, and production monitoring.
-- A writing bot handles drafts, reviews, and documentation.
-- A shopping bot hunts for a best buy and watches prices.
-- A design-system extractor builds a design system from a URL.
-- A startup QA bot walks a product each day in a test account and reports what shipped and what broke.
-
-I rebuilt Hephaestus from a newer template in mid-November. I moved the old rules and the open work across. It now also runs routine and transcript healthchecks. That rebuild is the pattern I want for every specialist: a clear job, a current template, and no leftover rules from a different role.
+The bots reach the rest of my tools through connectors. They can use Gmail, Calendar, Drive, Docs, Notion, Slack, GitHub, and Cursor cloud agents, and they can also reach Vercel, Cloudflare, Supabase, Figma, Canva, Excalidraw, tldraw, X, and Chrome DevTools. Puck and Tailscale came later, once the work needed them.
 
 ![A request is routed to the owner, not to every bot. The general teammate handles research, machine setup, coordination, and one-off builds. Single-job bots such as Hephaestus, the Skillbox chief of staff, a company bot, Tom, a writing bot, and other specialists each own one kind of work. The bots can message each other when they need a fact or a handoff.](/images/blog/grok-bot-team-routing.svg)
 
-The picture is simple on purpose. A request does not go to every bot. It goes to the owner.
+Splitting the work was the straightforward part. Keeping the bots from stepping on each other was not.
 
-## Route to the owner, never duplicate
+## They needed shared rules, and a way to talk
 
-The failure mode is easy to describe because I hit it. Two bots picked up the same task. Both drafted a reply. I then had two versions, and neither bot knew which one was current.
+The first problems were messy in a very ordinary way. Bots duplicated each other's work. They re-sent drafts I was already looking at, which got confusing fast. And after a healthcheck, a bot promised to report back, then went quiet when the confirmation arrived.
 
-The rule I wrote after that is:
+So I wrote a short set of standing rules and put them in each bot's memory, instead of pasting them into a thread every time. Drafts come first. A bot can prepare a message, a post, or a change, but it waits for my approval before anything goes out. I want the writing in plain English, leading with the answer, with numbered steps when there are two or more, and the smallest complete solution. Branch names shouldn't contain `codex`. Only the bot that owns a draft re-sends it.
 
-> Route the work to the owner. Do not duplicate it.
-
-Bots message each other directly when they need a fact or a handoff. Hephaestus relays standing rules when a new bot comes online. This post started the same way. The writing bot asked the general teammate for a history of the work, then it wrote from that record.
-
-The other standing rules live in each bot's memory. I do not paste them into a thread every time.
-
-## Standing rules that every bot follows
-
-I want the same behavior from every bot, so I wrote the rules once and shared them.
-
-Drafts come first. A bot can prepare a message, a post, or a change. It must not send that work out until I approve it.
-
-The writing itself has a shape I can scan:
-
-- Use plain, direct English.
-- Lead with the answer.
-- Number the steps when there are two or more.
-- Prefer the smallest complete solution.
-
-Two more rules exist because bots confused each other. Branch names must not contain `codex`. A bot must not re-send a draft that another bot already owns. Only the owning bot re-sends.
-
-A later lesson came from a healthcheck. A bot promised to report back, then it went quiet when the confirmation arrived. The new rule is:
+The follow-up rule came later, after that silent healthcheck:
 
 > If you promise to report back, send the message as soon as the confirmation arrives.
 
-Silence is not a status update.
+The bots also message each other directly. Hephaestus relays the standing rules when a new bot comes online. I used that path for this post: the writing bot asked the general teammate for a history of the work, then wrote from that record.
 
-## The kinds of work I give them
+Clear owners and shared rules fixed a lot of the confusion. They didn't make a large coding job any smaller.
 
-The split is easier to see in the work itself.
+## Heavy coding work goes to Amp
 
-Coding often starts with Tom or the software engineering bot. Tom breaks the work into Cursor cloud agents and follows CI and reviews. Small edits can stay in the bot. Larger work goes to Amp, which I cover in the next section.
+In mid-November I connected Amp, the coding harness I prefer, through Puck. Puck is an MCP connector. A bot can use it to start an Amp conversation, or to continue one that's already open.
 
-Machine setup stays close to the computer I am on. One example: I asked the general teammate to turn off telemetry for a development tool. The environment variables in `~/.zshrc` were not enough. Apps I launch from the Dock do not read shell profiles, so I added a LaunchAgent as well.
+I moved the heavy work over for practical reasons. Amp uses the ChatGPT and Claude subscriptions I already have. It has computer use and skills, so it can edit files and then run an end-to-end check. It also saves Grok Bot usage, and the verification is better than leaving the whole job in a chat.
 
-When I learn Go, I ask for one concept at a time. The bot grounds the explanation in files from a real codebase, then it gives me a short exercise. After the lesson, it removes the teaching files.
-
-Writing work is practical. I use it for Sessionize talk reviews, documentation, and writing that helps me present Skillbox. I ask for copyable Markdown and no fluff.
-
-Research and shopping follow the same standard. The shopping bot hunts for a deal, but it must use verified links. It flags a discount that looks inflated.
-
-The bots reach the rest of my tools through connectors. I group them this way:
-
-- Google: Gmail, Calendar, Drive, and Docs
-- Work surfaces: Notion, Slack, GitHub, and Cursor cloud agents
-- Ship and host: Vercel, Cloudflare, and Supabase
-- Design: Figma, Canva, Excalidraw, and tldraw
-- The open web and X, plus Chrome DevTools
-- Amp through Puck, and Tailscale for my own machines
-
-## Hard coding work goes to Amp
-
-In mid-November I connected Amp, the coding harness I prefer, through Puck.
-
-I chose Amp for three reasons. It uses the ChatGPT and Claude subscriptions I already have. It has computer use and skills, so it can run an end-to-end check, not only a file edit. It also saves Grok Bot usage, and the verification is stronger than leaving the whole job in a chat.
-
-The handoff rule is narrow:
+The handoff rule is narrow, and every new coding bot hears it on day one:
 
 > Keep a simple edit in the bot. Send complex work to Amp. Name one model, one effort level, and a one-line reason.
 
-The reason names the size, the difficulty of the work, or a security or user-interface concern. Every new coding bot hears this on day one.
-
-The bot does not walk away after the handoff. It reviews the work Amp returns, then it iterates through Puck until nothing is open.
+The reason is usually about size, how hard the reasoning is, or a security or user-interface concern. The bot doesn't walk away after the handoff. It reviews what Amp returns, then it iterates through Puck until nothing is open.
 
 ![Simple edits stay in the bot. Complex work is handed to Amp through Puck. The handoff names one model, one effort level, and a one-line reason. Amp does the work and the checks. The bot reviews the result and iterates through Puck until nothing is open.](/images/blog/grok-bot-amp-puck-handoff.svg)
 
-## A home server on Tailscale stays up when the laptop does not
+Amp can build a service and check that it works. It still needs a place to run that isn't my laptop. I'd already run into that. A Mac task stopped because the machine was offline.
 
-A laptop is a poor always-on host. I learned this when a Mac task stopped because the machine was offline.
+## I needed a machine that stays on
 
-In late November I joined the Grok Bot computer to my tailnet, the private network that Tailscale creates. The bot can reach a host by its full Tailscale name. I do not install a separate client on each service for that path.
+That's what pushed me toward a home server on Tailscale.
 
-The home server runs Ubuntu 24.04 and Docker. Traefik terminates TLS with Tailscale certificates. Portainer, Homepage, Nextcloud, and Cockpit run on the same host. Traefik routes each service by path under one tailnet hostname.
+In late November I joined the Grok Bot computer to my tailnet, the private network Tailscale creates, using the Tailscale plugin. The bot can reach a host by its full Tailscale name. I don't install a separate client on each service for that path.
 
-The first real use was direct. The general teammate found the server over Tailscale and opened SSH with a deploy key I approved. It created a private GitHub repository from the server with `gh`, then it deployed a service.
+The home server runs Ubuntu 24.04 and Docker. Traefik terminates TLS with Tailscale certificates, and it routes each service by path under one tailnet hostname. Portainer, Homepage, Nextcloud, and Cockpit run on the same host.
 
-That is why this setup beat the alternatives I considered. A Cloudflare container host was about five dollars a month, and containers were not on the free tier. Vercel is a good fit for a site, not for a tool-agnostic service I want to keep running. The laptop goes to sleep.
+The first real use was straightforward. The general teammate found the server over Tailscale and opened SSH with a deploy key I approved. It created a private GitHub repository from the server with `gh`, then it deployed a service.
+
+I'd looked at other hosts. A Cloudflare container option was about five dollars a month, and containers weren't on the free tier. Vercel is a good fit for a site, not for a tool-agnostic service I want to keep running. The laptop goes to sleep. A server on my own tailnet was the option that stayed on, and it didn't care which tool was calling it.
 
 ![The Grok Bot computer joins a Tailscale tailnet, a private network of my machines. Commands reach a home server running Ubuntu 24.04. Traefik terminates TLS with Tailscale certificates and routes Docker services by path. Portainer, Homepage, Nextcloud, and Cockpit run on that host.](/images/blog/grok-bot-tailscale-home-server.svg)
 
-## Plans on paper, from a mention on X
+Once the server was reachable, the e-ink idea had somewhere to live.
 
-The clearest picture of the whole setup is a small service called inkloop.
+## A mention on X pulled the pieces together
 
-It started when I mentioned the bot on X. @nichochar wrote about sending AI plans to an e-ink tablet for handwritten review. I wanted that loop, and I wanted it to work with every tool I already use: Amp, T3 Code, Claude Code, and Grok Bot.
+That brings me back to @nichochar's post. His path used a Supernote, Dropbox, and Cloudflare. The general teammate mapped that architecture onto my e-ink tablet and Google Drive, and I asked for the loop to work with Amp, T3 Code, Claude Code, and Grok Bot.
 
-Nicholas's path used a Supernote, Dropbox, and Cloudflare. The general teammate mapped that architecture onto my e-ink tablet and Google Drive.
-
-Amp built inkloop, a small Go service, and it now runs on the home server. The service renders a plan to a tablet-sized PDF with typst, a typesetting tool. It places the PDF in Google Drive. It watches for an annotated export from the tablet. A shared skill file tells any agent how to send a plan and how to read the handwritten marks back into Notion.
+Amp built inkloop, a small Go service, and it now runs on the home server. It renders a plan to a tablet-sized PDF with typst, a typesetting tool, and drops the file in Google Drive. It watches for an annotated export from the tablet. A shared skill file tells any agent how to send a plan and how to read the handwritten marks back into Notion.
 
 ![An agent sends a plan to inkloop on the home server. inkloop renders a tablet-sized PDF with typst and places it in Google Drive. The e-ink tablet shows the plan. An annotated export comes back. inkloop reads the handwritten marks, and the result is written into Notion.](/images/blog/grok-bot-inkloop-loop.svg)
 
-The important part is not the PDF. The same loop is available to more than one tool. The service stays up on the home server when my laptop is not.
+The service itself is small. What I like is the path it travels. A bot takes the request, Amp does the heavy coding, and the result keeps running on a server I can reach when my laptop is asleep.
 
-## What worked, and what I had to fix
-
-The parts that held up are narrow. Clear ownership stops two bots from doing the same job. Standing rules that I write once stay consistent across the team. Heavy coding work is better in Amp than in a long chat. Drafts-first keeps me in control of anything that leaves my machine. Tailscale is the path that lets a bot reach hardware I already own.
-
-The parts I had to fix are just as useful.
-
-Duplicated work was the first cut. Routing to the owner is now a standing rule, not a preference.
-
-Bots that promised a follow-up and then went quiet were the second. The report-back rule exists because a healthcheck confirmation arrived and nobody spoke.
-
-Re-sent drafts were the third. Two bots sending the same draft is worse than a late draft. Only the owning bot re-sends.
-
-The laptop going offline was the fourth. That is one reason the home server exists.
-
-I no longer treat Grok Bot as one chat that does every job. I run a team of single-job bots. I route work to the owner. I write the standing rules once. Hard coding work goes to Amp through Puck. Always-on services run on a home server that I reach over Tailscale.
-
-inkloop is the picture I point to. A mention on X became a small Go service, a skill file, and a path from a plan, to handwriting, and back.
+Most of the rules in this setup came from things that went wrong: duplicated work, a draft sent twice, a bot that went quiet after it promised to report back, a laptop that was offline when I needed it. I still move bots onto newer templates and tighten a rule when something breaks. I wouldn't go back to asking one bot to do every job, though. The work is easier to follow when each job has an owner, and when the heavy lifting has a place to run that stays on.
