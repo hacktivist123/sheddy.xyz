@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" role="img" aria-labelledby="title description">
+  <title id="title">A Grok Bot computer reaches a home server over a Tailscale tailnet</title>
+  <desc id="description">The Grok Bot computer joins a Tailscale tailnet, a private network of the author's machines. Commands reach a home server running Ubuntu 24.04. Traefik terminates TLS with Tailscale certificates and routes Docker services by path, including Portainer, Homepage, Nextcloud, and Cockpit.</desc>
+  <defs>
+    <marker id="arrow3" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#356f85"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="860" rx="28" fill="#faf7ef"/>
+  <text x="60" y="58" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="34" font-weight="700">From the bot computer to the home server</text>
+
+  <rect x="260" y="90" width="480" height="100" rx="18" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="500" y="134" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">Grok Bot computer</text>
+  <text x="500" y="168" fill="#6d665f" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">Tailscale plugin, no extra client</text>
+
+  <path d="M500 190V238" stroke="#356f85" stroke-width="5" marker-end="url(#arrow3)"/>
+
+  <rect x="220" y="244" width="560" height="100" rx="18" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="500" y="288" fill="#244c5c" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">Tailscale tailnet</text>
+  <text x="500" y="322" fill="#4f6973" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">A private network of my machines</text>
+
+  <path d="M500 344V392" stroke="#356f85" stroke-width="5" marker-end="url(#arrow3)"/>
+
+  <rect x="70" y="400" width="860" height="420" rx="26" fill="#f1eee6" stroke="#356f85" stroke-width="3"/>
+  <text x="106" y="448" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Home server</text>
+  <text x="106" y="482" fill="#6d665f" font-family="system-ui, sans-serif" font-size="22">Ubuntu 24.04</text>
+
+  <rect x="200" y="508" width="600" height="88" rx="18" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="500" y="544" fill="#244c5c" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Traefik with Tailscale TLS</text>
+  <text x="500" y="576" fill="#4f6973" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">Certificates and path-based routing</text>
+
+  <path d="M500 596V634" stroke="#356f85" stroke-width="5" marker-end="url(#arrow3)"/>
+
+  <rect x="200" y="640" width="600" height="140" rx="18" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="500" y="682" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Docker services</text>
+  <text x="500" y="718" fill="#6d665f" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">Portainer · Homepage · Nextcloud · Cockpit</text>
+  <text x="500" y="750" fill="#6d665f" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">Each service is reached by path</text>
+</svg>

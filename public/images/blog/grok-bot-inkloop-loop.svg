@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="title description">
+  <title id="title">The inkloop path from an agent plan to handwritten review and back into Notion</title>
+  <desc id="description">An agent sends a plan to inkloop on the home server. inkloop renders a tablet-sized PDF with typst and places it in Google Drive. The e-ink tablet shows the plan. An annotated export comes back. inkloop reads the handwritten marks, and the result is written into Notion.</desc>
+  <defs>
+    <marker id="arrow4" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#356f85"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="760" rx="28" fill="#faf7ef"/>
+  <text x="60" y="58" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="34" font-weight="700">The inkloop review loop</text>
+
+  <rect x="60" y="100" width="190" height="120" rx="16" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="155" y="152" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Agent</text>
+  <text x="155" y="186" fill="#6d665f" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Sends a plan</text>
+
+  <path d="M250 160H284" stroke="#356f85" stroke-width="5" marker-end="url(#arrow4)"/>
+
+  <rect x="290" y="100" width="190" height="120" rx="16" fill="#356f85"/>
+  <text x="385" y="152" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">inkloop</text>
+  <text x="385" y="186" fill="#e3eef2" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">typst PDF</text>
+
+  <path d="M480 160H514" stroke="#356f85" stroke-width="5" marker-end="url(#arrow4)"/>
+
+  <rect x="520" y="100" width="190" height="120" rx="16" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="615" y="152" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Google Drive</text>
+  <text x="615" y="186" fill="#6d665f" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Stores the PDF</text>
+
+  <path d="M710 160H744" stroke="#356f85" stroke-width="5" marker-end="url(#arrow4)"/>
+
+  <rect x="750" y="100" width="190" height="120" rx="16" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="845" y="152" fill="#244c5c" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">E-ink tablet</text>
+  <text x="845" y="186" fill="#4f6973" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Handwritten review</text>
+
+  <path d="M845 220V278" stroke="#356f85" stroke-width="5" marker-end="url(#arrow4)"/>
+
+  <rect x="750" y="284" width="190" height="120" rx="16" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="845" y="324" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Annotated</text>
+  <text x="845" y="352" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="middle">export</text>
+  <text x="845" y="382" fill="#6d665f" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">Marks leave the tablet</text>
+
+  <path d="M750 344H716" stroke="#356f85" stroke-width="5" marker-end="url(#arrow4)"/>
+
+  <rect x="520" y="284" width="190" height="120" rx="16" fill="#356f85"/>
+  <text x="615" y="336" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">inkloop</text>
+  <text x="615" y="370" fill="#e3eef2" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Reads the marks</text>
+
+  <path d="M520 344H486" stroke="#356f85" stroke-width="5" marker-end="url(#arrow4)"/>
+
+  <rect x="290" y="284" width="190" height="120" rx="16" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="385" y="336" fill="#244c5c" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Notion</text>
+  <text x="385" y="370" fill="#4f6973" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">Stores the result</text>
+
+  <rect x="140" y="480" width="720" height="220" rx="26" fill="#f1eee6" stroke="#356f85" stroke-width="3"/>
+  <text x="500" y="536" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Runs on the home server</text>
+  <text x="500" y="580" fill="#6d665f" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">Any agent can send a plan.</text>
+  <text x="500" y="616" fill="#6d665f" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">A shared skill file explains how to send it</text>
+  <text x="500" y="650" fill="#6d665f" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">and how to read the marks back.</text>
+</svg>

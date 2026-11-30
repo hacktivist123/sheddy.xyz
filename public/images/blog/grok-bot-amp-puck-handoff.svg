@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" role="img" aria-labelledby="title description">
+  <title id="title">A bot hands complex coding work to Amp through Puck, then reviews the result</title>
+  <desc id="description">Simple edits stay in the bot. Complex work is handed to Amp through Puck. The handoff names one model, one effort level, and a one-line reason. Amp does the work and the checks. The bot reviews the result and iterates through Puck until nothing is open.</desc>
+  <defs>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#356f85"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="800" rx="28" fill="#faf7ef"/>
+  <text x="60" y="58" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Handoff to Amp through Puck</text>
+
+  <rect x="60" y="88" width="400" height="86" rx="16" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="260" y="142" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Simple edits stay in the bot</text>
+
+  <rect x="540" y="88" width="400" height="86" rx="16" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="740" y="142" fill="#244c5c" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Complex work goes to Amp</text>
+
+  <rect x="60" y="230" width="220" height="100" rx="18" fill="#356f85"/>
+  <text x="170" y="290" fill="#ffffff" font-family="system-ui, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Bot</text>
+
+  <path d="M280 280H338" stroke="#356f85" stroke-width="5" marker-end="url(#arrow2)"/>
+
+  <rect x="344" y="214" width="312" height="132" rx="18" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="500" y="258" fill="#244c5c" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Handoff</text>
+  <text x="500" y="294" fill="#4f6973" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">One model, one effort level</text>
+  <text x="500" y="322" fill="#4f6973" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">One-line reason</text>
+
+  <path d="M656 280H714" stroke="#356f85" stroke-width="5" marker-end="url(#arrow2)"/>
+
+  <rect x="720" y="230" width="220" height="100" rx="18" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="830" y="290" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Puck</text>
+
+  <path d="M830 330V388" stroke="#356f85" stroke-width="5" marker-end="url(#arrow2)"/>
+
+  <rect x="720" y="394" width="220" height="100" rx="18" fill="#356f85"/>
+  <text x="830" y="454" fill="#ffffff" font-family="system-ui, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Amp</text>
+
+  <path d="M720 444H656" stroke="#356f85" stroke-width="5" marker-end="url(#arrow2)"/>
+
+  <rect x="344" y="394" width="312" height="100" rx="18" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="500" y="454" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Work and checks</text>
+
+  <path d="M500 494V548" stroke="#356f85" stroke-width="5" marker-end="url(#arrow2)"/>
+
+  <rect x="200" y="554" width="600" height="110" rx="18" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="500" y="602" fill="#244c5c" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Bot reviews the work</text>
+  <text x="500" y="636" fill="#4f6973" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">Iterate through Puck until nothing is open</text>
+
+  <path d="M200 609H170V336" fill="none" stroke="#356f85" stroke-width="5" marker-end="url(#arrow2)"/>
+</svg>

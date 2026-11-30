@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" role="img" aria-labelledby="title description">
+  <title id="title">A request is routed to one owner bot</title>
+  <desc id="description">A request is routed to the owner, not to every bot. The general teammate handles research, machine setup, coordination, and one-off builds. Single-job bots such as Hephaestus, the Skillbox chief of staff, a company bot, Tom, a writing bot, and other specialists each own one kind of work. The bots can message each other when they need a fact or a handoff.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#356f85"/>
+    </marker>
+    <marker id="arrow-start" markerWidth="12" markerHeight="12" refX="2" refY="6" orient="auto-start-reverse">
+      <path d="M0 0 12 6 0 12Z" fill="#356f85"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="860" rx="28" fill="#faf7ef"/>
+  <text x="60" y="58" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Route a request to the owner</text>
+
+  <rect x="350" y="88" width="300" height="80" rx="16" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="500" y="138" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">A request</text>
+
+  <path d="M500 168V214" stroke="#356f85" stroke-width="5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="220" width="500" height="90" rx="18" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="500" y="275" fill="#244c5c" font-family="system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle">Route to the owner</text>
+
+  <path d="M500 310V348H260V380" fill="none" stroke="#356f85" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M500 310V348H740V380" fill="none" stroke="#356f85" stroke-width="5" marker-end="url(#arrow)"/>
+
+  <rect x="50" y="392" width="420" height="300" rx="26" fill="#f1eee6" stroke="#356f85" stroke-width="3"/>
+  <text x="260" y="440" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">General teammate</text>
+
+  <rect x="80" y="462" width="360" height="200" rx="18" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+  <text x="260" y="518" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="24" font-weight="650" text-anchor="middle">Research and machine setup</text>
+  <text x="260" y="558" fill="#6d665f" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">Cross-bot coordination</text>
+  <text x="260" y="598" fill="#6d665f" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">One-off builds</text>
+
+  <rect x="530" y="392" width="420" height="300" rx="26" fill="#f1eee6" stroke="#356f85" stroke-width="3"/>
+  <text x="740" y="440" fill="#2f2a26" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Single-job bots</text>
+
+  <g font-family="system-ui, sans-serif" font-size="20" font-weight="650" text-anchor="middle">
+    <rect x="554" y="462" width="180" height="56" rx="12" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+    <text x="644" y="498" fill="#2f2a26">Hephaestus</text>
+
+    <rect x="746" y="462" width="180" height="56" rx="12" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+    <text x="836" y="498" fill="#2f2a26">Skillbox CoS</text>
+
+    <rect x="554" y="530" width="180" height="56" rx="12" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+    <text x="644" y="566" fill="#2f2a26">Company bot</text>
+
+    <rect x="746" y="530" width="180" height="56" rx="12" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+    <text x="836" y="566" fill="#2f2a26">Tom</text>
+
+    <rect x="554" y="598" width="180" height="56" rx="12" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+    <text x="644" y="634" fill="#2f2a26">Writing Bot</text>
+
+    <rect x="746" y="598" width="180" height="56" rx="12" fill="#ffffff" stroke="#d9d1c4" stroke-width="2"/>
+    <text x="836" y="634" fill="#2f2a26">Other specialists</text>
+  </g>
+
+  <path d="M260 692V730H740V692" fill="none" stroke="#356f85" stroke-width="5" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="748" width="600" height="72" rx="18" fill="#e3eef2" stroke="#7da9b8" stroke-width="2"/>
+  <text x="500" y="794" fill="#244c5c" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">Bots message each other</text>
+</svg>
