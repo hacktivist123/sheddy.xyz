@@ -6,11 +6,13 @@ summary: "I run Grok Bot as a small team of single-job assistants, connected to 
 tags: [AI, Developer Experience, Homelab, Tailscale]
 ---
 
+import { AmpHandoff, SetupOverview } from "../../components/blog/grokbot";
+
 [Grok Bot](https://x.ai/bot) is a set of AI teammates, not one chatbot in one thread. You can run several bots at once and give each one a job. Each bot works from a computer in the cloud, so it can use apps and websites, connect to the tools you already have, and keep going when your laptop is closed. Bots can message each other, and they can run recurring work on their own.
 
 I use that as a small team. The idea that holds it together is the same one the product is built around: each bot owns one job. If a request belongs to someone else, the bot routes it and stops, instead of taking on a second job along the way.
 
-![An overview of the setup. I send work to a team of Grok Bots: a general teammate with its own computer, and single-job specialists. The team reaches my everyday tools through connectors, hands heavy coding work to Amp through Puck, and reaches a home server over a Tailscale private network so always-on services can run even when my laptop is asleep.](/images/blog/grok-bot-setup-overview.svg)
+<SetupOverview client:visible />
 
 ## The shape of the team
 
@@ -46,7 +48,7 @@ I use Amp because it works with the ChatGPT and Claude subscriptions I already h
 
 The handoff is straightforward. The bot keeps a small edit. If the job is too big, it sends the work to Amp with a clear reason. That reason is usually the size of the change, how hard the reasoning is, or a security or user-interface concern. Then it reviews what comes back. It goes back through Puck and asks for changes until nothing is left open. The bot stays responsible for the result. Amp does the heavy lifting.
 
-![Simple edits stay in the bot. Complex work is handed to Amp through Puck. Amp does the work and the checks. The bot reviews the result and iterates through Puck until nothing is open.](/images/blog/grok-bot-amp-puck-handoff.svg)
+<AmpHandoff client:visible />
 
 A bot can write code, and Amp can build and check something larger. Some of that work still needs a place to run that isn't my laptop.
 
