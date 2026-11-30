@@ -68,25 +68,27 @@ function formatDate(date: Date): string {
 			<div
 				class="rule mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 pt-4"
 			>
-				<time class="numeral" datetime={post.data.date.toISOString()}>
-					{formatDate(post.data.date)}
-				</time>
-				{minutesRead && <span class="numeral opacity-40" aria-hidden="true">/</span>}
-				{minutesRead && <span class="numeral">{minutesRead}</span>}
+				<div class="flex items-center gap-x-3">
+					<time class="numeral" datetime={post.data.date.toISOString()}>
+						{formatDate(post.data.date)}
+					</time>
+					{minutesRead && <span class="numeral opacity-40" aria-hidden="true">/</span>}
+					{minutesRead && <span class="numeral">{minutesRead}</span>}
+				</div>
 
 				{
 					post.data.tags && post.data.tags.length > 0 && (
-						<span class="ml-auto flex flex-wrap gap-x-3 gap-y-1">
+						<div class="ml-auto flex min-w-[min(100%,12rem)] flex-1 flex-wrap justify-end gap-x-3 gap-y-1">
 							{post.data.tags.map((tag: string) => (
 								<a
 									href={`/tags/${tag}`}
-									class="numeral transition-colors duration-[160ms] hover:text-foreground"
+									class="numeral whitespace-nowrap transition-colors duration-[160ms] hover:text-foreground"
 									style="transition-timing-function: var(--ease-ui)"
 								>
 									#{tag}
 								</a>
 							))}
-						</span>
+						</div>
 					)
 				}
 			</div>
