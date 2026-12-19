@@ -16,7 +16,7 @@ One of the most powerful capabilities of Platformsh is the ability to deploy mul
 
 On day one of the 7 days of the Platformsh series, I discussed how Platform.sh helps Gatsby and React developers host their Gatsby-based web application frontend. Today, we'll be discussing how platform.sh supports the deployment of multiple applications as a single project, we'll be using Gatsby and a Drupal CMS as a case study.
 
-### Multi-apps on Platform.sh
+## Multi-apps on Platform.sh
 
 On Platform.sh multi-apps can be easily deployed with ease just like the way you'd deploy a single application. Platformsh use containers to deploy your multi apps and the way they are deployed is dependent on the approach you decide to use, you get to structure the way your application routing works, external data services your application use.
 
@@ -28,13 +28,13 @@ This diagram shows a PHP application with a REST API built also with PHP, a rout
 
 There are various ways to configure multi-apps on Platform.sh, you can read more about multi-apps on Platform.sh in the [official documentation](https://docs.platform.sh/configuration/app/multi-app.html).
 
-### Headless CMS Pattern on Platformsh
+## Headless CMS Pattern on Platformsh
 
 Platform.sh supports using the Headless CMS architecture to build applications, if you have a headless CMS that you plugged to a frontend, you can easily deploy it on Platform.sh.
 
 Gatsby and Drupal are two entirely different platforms, they are each a single application but when they are put together, they are called multi-apps on Platform.sh and they both follow the headless CMS pattern. Platform.sh will process each application according to the instructions specified in the .platform.app.yaml
 
-### Deploying a Gatsby Frontend and Drupal CMS on Platformsh
+## Deploying a Gatsby Frontend and Drupal CMS on Platformsh
 
 To demonstrate how Platform.sh handles multi apps, decoupled apps and headless CMS, I'll be deploying a Gatsby frontend with a Drupal backend on Platform.sh. I'll be making use of a Platform.sh [Gatsby and Drupal template ](https://github.com/platformsh-templates/gatsby-drupal)that is available for everyone to use.
 
@@ -112,11 +112,11 @@ cache:
 
 Here we are specifying a db for the drupal app as mariadb/mysql and the cache type to be redis.
 
-### Adding a Drupal Backend to a Gatsby application
+## Adding a Drupal Backend to a Gatsby application
 
 Platform.sh takes care of infrastructure configuration for you, which makes it easy to quickly deploy a Gatsby app with a few yaml files with minimal definition. In this section, we're going to modify our app with two additional features that makes Platform.sh unique. First, we're going to leverage it's environment creation capabilities, which will allow us to branch and create an exact copy of our Gatsby app in an isolated development environment to work on. Second, Platform.sh is polyglot and composable. In the development environment I just created, I want to build a headless CMS pattern i.e i'll like to add a CMS like drupal. Platform.sh supports PHP as well as Node.js out of the box, and adding a backend Drupal app is as straightforward as adding a subdirectory containing your Gatsby application.
 
-#### Branching on Platform.sh
+### Branching on Platform.sh
 
 One of the most powerful capabilities of Platform.sh is the ability to branch your app into an isolated environment and make your development changes where necessary. Just like in git where you can create branches from your original project. You can do that by running the following command:
 
@@ -134,6 +134,6 @@ Here is a screenshot of the branches available for our project on the Platform.s
 
 If you look at the above screenshot, you'll see that there's a `master` branch and a `add-drupal-backend` branch. I can easily make changes to my application on the `add-drupal-backend` branch deploy it and see it live without it affecting the master branch.
 
-### Conclusion.
+## Conclusion.
 
 In today's blog post of the 7days of Platformsh series, I deployed a Gatsby application with a Drupal backend, I also explained what multi-apps in Platform.sh is and the super cool branching capabilities that Platform.sh has. On the next day of the series, I will be discussing how Platform.sh supports Django deployment with ease.

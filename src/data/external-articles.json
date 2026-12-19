@@ -1,0 +1,100 @@
+[
+  {
+    "publisher": "Cilium",
+    "title": "Cilium — Empowering the Enterprise",
+    "url": "https://cilium.io/blog/2024/01/26/cilium-empowering-the-enterprise/",
+    "summary": "How Cilium grew from a way to connect containers into a networking platform for large Kubernetes deployments.",
+    "image": "/work/articles/enterprise.webp"
+  },
+  {
+    "publisher": "Cilium",
+    "title": "Zero trust networking at scale",
+    "url": "https://cilium.io/blog/2023/05/04/telecommunications-user-story/",
+    "summary": "A telecom team had over 100 development teams sharing infrastructure. How could they restrict outbound traffic without tracking every changing IP address?",
+    "image": "/work/articles/zero-trust.webp"
+  },
+  {
+    "publisher": "Cloud Native Now",
+    "title": "Not Your Grandpa’s Packet Filter",
+    "url": "https://cloudnativenow.com/topics/not-your-grandpas-packet-filter-ebpf-in-cloud-native-networking/",
+    "summary": "What happens to a packet when eBPF programs can inspect it inside the Linux kernel? A look at the networking decisions that makes possible.",
+    "image": "/work/articles/ebpf.webp"
+  },
+  {
+    "publisher": "Evervault",
+    "title": "Mastering API Key Safety and Management",
+    "url": "https://evervault.com/blog/mastering-api-key-safety-and-management",
+    "summary": "Where API keys leak, how to limit what each key can do, and what to do when a secret escapes.",
+    "art": "keys"
+  },
+  {
+    "publisher": "Evervault",
+    "title": "Securing Data at Rest and Using Data Securely",
+    "url": "https://evervault.com/blog/securing-data-at-rest-vs-using-data-securely",
+    "summary": "Encryption protects a database on disk. What happens when an application needs to read and process that data?",
+    "art": "data"
+  },
+  {
+    "publisher": "Ambassador Labs",
+    "title": "What is GitOps and Why Should Developers Care?",
+    "url": "https://medium.com/ambassador-api-gateway/what-is-gitops-and-why-should-developers-care-d0402aa1f733",
+    "summary": "When a deployment drifts from what’s in Git, which version wins? A developer’s introduction to keeping the two in sync.",
+    "image": "/work/articles/gitops.webp"
+  },
+  {
+    "publisher": "LogRocket",
+    "title": "Creating charts in Node.js with billboard.js",
+    "url": "https://blog.logrocket.com/how-to-use-billboard-js/",
+    "summary": "Build a chart with billboard.js and see how the data you pass in shapes what readers can see.",
+    "image": "/work/articles/billboard.webp"
+  },
+  {
+    "publisher": "LogRocket",
+    "title": "The top latest build tools for JavaScript",
+    "url": "https://blog.logrocket.com/the-top-latest-build-tools-for-javascript/",
+    "summary": "A look at the trade-offs between JavaScript build tools, from the first local build to a production bundle.",
+    "image": "/work/articles/bundlers.webp"
+  },
+  {
+    "publisher": "LogRocket",
+    "title": "What’s new in Snowpack 2.0",
+    "url": "https://blog.logrocket.com/whats-new-in-snowpack-2-0/",
+    "summary": "How Snowpack 2.0 used native browser modules to skip the bundling step during development.",
+    "image": "/work/articles/snowpack.webp"
+  },
+  {
+    "publisher": "Smashing Magazine",
+    "title": "Improving React app performance",
+    "url": "https://www.smashingmagazine.com/2020/07/methods-performance-react-apps/",
+    "summary": "How to spot unnecessary renders and reduce the amount of JavaScript a React app loads up front.",
+    "image": "/work/articles/performance.webp"
+  },
+  {
+    "publisher": "Smashing Magazine",
+    "title": "Higher-Order Components in React",
+    "url": "https://www.smashingmagazine.com/2020/06/higher-order-components-react/",
+    "summary": "Walk through a higher-order component and see how it shares behaviour across React components.",
+    "image": "/work/articles/hoc.webp"
+  },
+  {
+    "publisher": "Smashing Magazine",
+    "title": "Consuming REST APIs in React with Fetch and Axios",
+    "url": "https://www.smashingmagazine.com/2020/06/rest-api-react-fetch-axios/",
+    "summary": "Make the same API request with Fetch and Axios, then compare how each handles the response in React.",
+    "image": "/work/articles/fetch.webp"
+  },
+  {
+    "publisher": "Smashing Magazine",
+    "title": "Styling Components in React",
+    "url": "https://www.smashingmagazine.com/2020/05/styling-components-react/",
+    "summary": "Compare ways to style a React component and see where the styles live as the component grows.",
+    "image": "/work/articles/styling.webp"
+  },
+  {
+    "publisher": "Smashing Magazine",
+    "title": "A guide to the React Hooks API",
+    "url": "https://www.smashingmagazine.com/2020/04/react-hooks-api-guide/",
+    "summary": "Follow a function component as it gains state and responds to changes with React hooks.",
+    "image": "/work/articles/hooks.webp"
+  }
+]

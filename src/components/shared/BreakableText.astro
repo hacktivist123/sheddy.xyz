@@ -1,0 +1,6 @@
+---
+import { wordParts } from "@/lib/word-parts";
+interface Props { text: string }
+const parts = wordParts(Astro.props.text);
+---
+{parts.map((part, i) => <>{i > 0 && <wbr />}{part}</>)}

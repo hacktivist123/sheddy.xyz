@@ -1,0 +1,159 @@
+---
+interface Props { profile: "instagram" | "strava" }
+const { profile } = Astro.props;
+// Manually selected highlights. Keep dates explicit and omit location and health data.
+const halfMarathon = {
+  title: "ASICS Manchester Half",
+  date: "2026-10-04",
+  time: "1:46:43",
+  pace: "5:04/km",
+};
+---
+<div class="profile-row" data-profile={profile}>
+  <slot />
+  <div role="tooltip" id={profile + "-peek"} hidden>
+    <div class="peek-card">
+      {profile === "instagram" ? (
+        <>
+          <div class="profile">
+            <img src="/home/fitness-profile.jpg" alt="" width="52" height="52" />
+            <div>
+              <strong>Hybrid Athlete</strong>
+              <div>Fitness • Tech • Lifestyle<br />Manchester, UK</div>
+            </div>
+          </div>
+          <div class="figures">
+            <span><b>22</b>posts</span>
+            <span><b>336</b>followers</span>
+            <span><b>22</b>following</span>
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="profile">
+            <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+              <rect width="44" height="44" rx="14" fill="#fff0e5"/>
+              <path d="M9 7h9l8 13-7 4zm26 0h-9l-8 13 7 4z" fill="#ff590f"/>
+              <circle cx="22" cy="27" r="10" fill="#fff0e5" stroke="#ec5008" stroke-width="2"/>
+              <path d="M19 25l3-2v8m-3 0h6" stroke="#ec5008" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <time datetime={halfMarathon.date}>{new Date(halfMarathon.date).toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"})}</time>
+              <strong>{halfMarathon.title}</strong>
+            </div>
+          </div>
+          <div class="figures">
+            <span><b>{halfMarathon.time}</b>personal best</span>
+            <span><b>{halfMarathon.pace}</b>avg. pace</span>
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+</div>
+<style>
+  .profile-row {position:relative;--tip:clamp(22px,3cqw,31px)}
+  [role="tooltip"] {
+    position:absolute;z-index:3;left:0;bottom:calc(100% + 10px);
+    width:min(100%,316px);
+  }
+  /* Keep positioning on the tooltip so GSAP only transforms the card. */
+  .peek-card {
+    position:relative;padding:17px 19px;
+    background:#fffefa;color:#20352d;border-radius:19px;
+    box-shadow:0 1px 4px #162b2017,0 14px 36px #11281b21;
+    border:1px solid #20352d17;transform-origin:var(--tip) bottom;
+    font:14px/1.4 Geist,Arial,sans-serif;letter-spacing:-.02em;
+  }
+  .peek-card::after {
+    content:"";position:absolute;left:calc(var(--tip) - 7px);bottom:-6px;
+    width:13px;height:13px;background:inherit;transform:rotate(45deg);border-radius:2px;
+  }
+  .profile,.figures {display:flex;gap:12px;align-items:center}
+  .profile>div {color:#58645c}
+  img {border-radius:50%}
+  strong {display:block;font-size:18px;line-height:1.2;letter-spacing:-.04em;font-weight:550;color:#20352d}
+  time {display:block;margin-bottom:3px;font:11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
+  .figures {justify-content:space-between;border-top:1px solid #dee2db;margin-top:14px;padding-top:12px}
+  span {font-size:12px;color:#59665d}
+  b {display:block;font:500 17px/1.3 Geist;letter-spacing:-.035em;color:#20352d}
+  #strava-peek {left:auto;right:calc(100% + 14px);bottom:50%;translate:0 19%;width:306px}
+  #strava-peek .peek-card {transform-origin:right 81%}
+  #strava-peek .peek-card::after {left:auto;right:-6px;bottom:calc(19% - 6px)}
+  .profile-row:has(#strava-peek:not([hidden]))::before {content:"";position:absolute;inset:0 100% 0 -15px}
+  @container (max-width:640px) {
+    #strava-peek {position:relative;right:auto;bottom:auto;translate:none;width:100%;margin-top:8px}
+    #strava-peek .peek-card {transform-origin:var(--tip) top}
+    #strava-peek .peek-card::after {left:calc(var(--tip) - 7px);right:auto;bottom:auto;top:-6px}
+  }
+</style>
+<script>
+  import { gsap } from "gsap";
+  const rows = document.querySelectorAll<HTMLElement>(".profile-row");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let active: HTMLElement | undefined;
+  let timer = 0;
+  let touch = false;
+
+  function closePeek() {
+    clearTimeout(timer);
+    if (!active) return;
+    const panel = active.querySelector<HTMLElement>('[role="tooltip"]')!;
+    gsap.set(panel.firstElementChild!, { overwrite:true, clearProps:"transform,opacity" });
+    panel.hidden = true;
+    active.querySelector("a")!.removeAttribute("aria-describedby");
+    active = undefined;
+  }
+
+  function openPeek(row: HTMLElement) {
+    clearTimeout(timer);
+    if (active === row) return;
+    closePeek();
+    const panel = row.querySelector<HTMLElement>('[role="tooltip"]')!;
+    active = row;
+    row.querySelector("a")!.setAttribute("aria-describedby", panel.id);
+    panel.hidden = false;
+    const inline = getComputedStyle(panel).position === "relative";
+    const above = row.dataset.profile === "instagram";
+    if (!reduced.matches) {
+      gsap.fromTo(panel.firstElementChild!, { opacity:0, scale:.965, x:above || inline ? 0 : 7, y:above ? 7 : inline ? -7 : 0 },
+        { opacity:1, scale:1, x:0, y:0, duration:.2, ease:"power3.out", clearProps:"transform,opacity" });
+    }
+    if (touch || row.matches(":focus-within")) {
+      panel.scrollIntoView({ block:"nearest",behavior:reduced.matches ? "instant" : "smooth" });
+    }
+  }
+
+  rows.forEach(row => {
+    const link = row.querySelector("a")!;
+    row.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => openPeek(row), active ? 40 : 120);
+    });
+    row.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      if (!link.matches(":focus-visible")) timer = window.setTimeout(closePeek, 130);
+    });
+    link.addEventListener("focus", () => {
+      if (!touch && link.matches(":focus-visible")) openPeek(row);
+    });
+    link.addEventListener("blur", () => {
+      if (active === row && !touch) closePeek();
+    });
+    link.addEventListener("click", event => {
+      if (!touch || !event.detail || active === row) return;
+      event.preventDefault();
+      openPeek(row);
+    });
+  });
+  document.addEventListener("pointerdown", event => {
+    touch = event.pointerType === "touch" || event.pointerType === "pen";
+    if (!(event.target as Element).closest(".profile-row")) closePeek();
+  });
+  document.addEventListener("keydown", event => {
+    touch = false;
+    if (event.key === "Escape") closePeek();
+  });
+</script>

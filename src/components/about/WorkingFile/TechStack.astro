@@ -1,0 +1,44 @@
+---
+import {
+	siCilium, siGithub, siClaude, siMarkdown, siPython,
+	siDocker,
+	siGithubactions,
+	siGo,
+	siGrafana,
+	siJavascript,
+	siKubernetes,
+	siLinux,
+	siPrometheus,
+	siTerraform,
+	siTraefikproxy,
+} from "simple-icons";
+
+const siAmazonwebservices = {
+	title: "AWS",
+	slug: "aws",
+	hex: "232F3E",
+	path: "M17.5 19c3.037 0 5.5-2.463 5.5-5.5c0-1.4-0.52-2.686-1.385-3.679c0.236-0.584 0.385-1.226 0.385-1.905c0-2.761-2.239-5-5-5c-0.428 0-0.844 0.054-1.242 0.155C14.735 1.164 12.822 0 10.5 0C6.916 0 4 2.916 4 6.5c0 0.286 0.019 0.567 0.054 0.843C1.637 8.163 0 10.395 0 13c0 3.313 2.687 6 6 6h11.5z",
+};
+
+const groups = [
+  ["Build & automate", [["Linux",siLinux],["GitHub Actions",siGithubactions]]],
+  ["Deploy", [["Kubernetes",siKubernetes],["Docker",siDocker],["AWS",siAmazonwebservices],["Terraform",siTerraform]]],
+  ["Network & monitor", [["Cilium",siCilium],["Traefik",siTraefikproxy],["Prometheus",siPrometheus],["Grafana",siGrafana]]],
+  ["Documentation", [["GitHub",siGithub],["Claude",siClaude],["Codex",null],["reStructuredText (RST)",null],["Markdown",siMarkdown]]],
+  ["Programming", [["Go",siGo],["JavaScript",siJavascript],["Python",siPython]]],
+] as const;
+---
+{groups.map(([name,tools])=>(
+  <div class="file-row">
+    <h3>{name}</h3>
+    <ul class="tool-list">
+      {tools.map(([label,icon])=>(
+        <li>
+          {icon && <svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={icon.path}/></svg>}
+          {label}
+        </li>
+      ))}
+    </ul>
+  </div>
+))}
+<a class="uses" href="/uses">See what I use</a>

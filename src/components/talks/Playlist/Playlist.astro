@@ -1,0 +1,70 @@
+---
+import ArchiveSearch from "@/components/shared/ArchiveSearch.astro";
+import { talks } from "@/data/reels";
+import { kindLabel, talksByDate, watchUrl, formatTimestamp, runtimeLabel } from "@/data/talks";
+import "./talks.css";
+
+const featured = new Map(talks.map(t => [t.id, t]));
+const initial = talksByDate.filter(t => !featured.has(t.id)).slice(0, 3);
+const date = new Intl.DateTimeFormat("en-GB", {month:"short", year:"numeric", timeZone:"UTC"});
+const formats = {all:"All "+talksByDate.length.toLocaleString("en-GB"), talk:"Talks",stream:"Livestreams",conversation:"Conversations",tutorial:"Tutorials"};
+---
+<div class="talk-page">
+  <header><h1>Talks <i>in rotation.</i></h1><button class="invite" aria-haspopup="dialog">Invite me to speak</button></header>
+  {talks.length > 0 && <section class="rotation" aria-label="Featured talks">
+    <div class="screen">
+      {talks.map((talk,j) => (
+        <div class="poster" hidden={j!==0} style={`--tint:${talk.tint}`}>
+          <video preload="none" playsinline muted loop poster={`/home/reels/${talk.file}.jpg`} data-src={`/home/reels/${talk.file}.mp4`} aria-hidden="true"></video>
+          <div class="print">
+            <span class="unavailable" role="status" hidden>Preview unavailable</span>
+            <div><i style={{fontSize: `min(19cqw, ${145 / Math.max(1,talk.word.length)}cqw)`}}>{talk.word}</i><img alt="" src={`/home/talks/${talk.art}.svg`}/></div>
+            <h2>{talk.title}</h2>
+            <div class="meta">
+              {talk.event}
+              <span class="runtime">{talk.duration}</span>
+              <a class="watch-talk" href={`https://www.youtube.com/watch?v=${talk.id}`} target="_blank" rel="noopener" aria-label={`Watch full talk on YouTube: ${talk.title}`}>Watch full talk</a>
+            </div>
+          </div>
+      <button class="audio preview-audio" aria-label="Unmute preview" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="off" d="M16 10L21 15M16 15L21 10"/><path class="on" d="M16 8Q20 12 16 16M19 6Q26 12 19 18"/></svg>
+      </button>
+        </div>
+      ))}
+
+    </div>
+    <div class="queue">
+      <div class="picks-heading">
+        <h2>My picks for you</h2>
+        <span class="meta" aria-live="polite">01 / {String(talks.length).padStart(2,"0")}</span>
+      </div>
+      {talks.map((talk,j) => (
+        <button class="pick" aria-current={j===0?"true":"false"} aria-description="Play preview">
+          <img alt="" data-art={`/home/talks/${talk.art}.svg`} src={`/home/reels/${talk.file}.jpg`}/>
+          <span>{talk.title} <small class="meta">{talk.event}　/　{talk.duration}</small></span>
+          <span class="circle" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </section>}
+  <section class="recordings" aria-label="Recording archive">
+    <header><h2>The archive</h2><ArchiveSearch noun="recordings" count={talksByDate.length} /></header>
+    <div class="filters">{Object.entries(formats).map(([kind,label])=><button data-kind={kind} aria-pressed={kind==="all"?"true":"false"}>{label}</button>)}</div>
+    <div class="entries">
+      {talksByDate.map(talk=><a href={watchUrl(talk)} target="_blank" rel="noopener" hidden={!initial.includes(talk)} data-pick={featured.has(talk.id)?"yes":"no"} data-kind={talk.kind} data-search={[talk.title,talk.event,talk.dek,talk.date,kindLabel[talk.kind]].join(" ").toLowerCase()}>
+        <time class="meta" datetime={talk.date}>{date.format(new Date(talk.date))}</time>
+        <span>{featured.get(talk.id)?.title ?? talk.title}</span>
+        <small class="meta">{featured.get(talk.id)?.event ?? talk.event}</small>
+        <span class="meta recording-length">{talk.startAt ? runtimeLabel(talk) : formatTimestamp(talk.seconds)}</span>
+        <span class="recording-action">Watch full talk</span>
+        <span class="circle" aria-hidden="true"></span>
+      </a>)}
+    </div>
+    <p role="status"></p>
+    <button class="more">Show more recordings　+</button>
+  </section>
+  <a class="youtube" href="https://www.youtube.com/playlist?list=PLsGzjZLGKzenpCCBLrjo70JjTBQdSXbcg" target="_blank" rel="noopener">View playlist on YouTube</a>
+</div>
+<script>
+  import "./talks";
+</script>

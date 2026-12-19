@@ -1,0 +1,22 @@
+---
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import BookEntry from "@/components/shared/BookEntry/BookEntry.astro";
+---
+<section id="writing" aria-labelledby="writing-title">
+  <SectionHeading id="writing-title">Writing<a slot="action" href="/blog">All posts</a></SectionHeading>
+  <BookEntry number={1} href="/blog/how-i-use-grok-bot" date="2026-11-30"
+    title="How I Use Grok Bot" note="One job per bot">
+    <svg viewBox="0 0 120 100"><g transform="rotate(-32 60 49)" fill="none" stroke="#1b1c1c" stroke-width="1.5"><ellipse cx="60" cy="49" rx="56" ry="10"/><ellipse cx="60" cy="49" rx="56" ry="16"/><ellipse cx="60" cy="49" rx="56" ry="23"/><ellipse cx="60" cy="49" rx="56" ry="32"/></g><circle cx="60" cy="49" r="23"/><circle cx="94" cy="19" r="6"/></svg>
+  </BookEntry>
+  <BookEntry number={2} href="/blog/building-ai-agents-that-refuse-to-guess" date="2026-07-30"
+    title="Building AI Agents That Refuse to Guess" note="When to stop and ask">
+    <svg viewBox="0 0 120 100"><g stroke="#677ace" stroke-width="3" fill="none"><path d="M18 50H42C64 50 47 18 72 18H99M42 50H99M42 50C64 50 47 82 72 82H99"/></g><g fill="#899aee"><circle cx="18" cy="50" r="13"/><circle cx="99" cy="18" r="10"/><circle cx="99" cy="82" r="10"/></g><circle cx="99" cy="50" r="10" fill="#2e49ad"/></svg>
+  </BookEntry>
+  <BookEntry number={3} href="/blog/how-i-self-host-gbrain-for-multiple-coding-agents" date="2026-07-24"
+    title="How I Self-Host GBrain for Multiple Coding Agents" note="One memory, many agents">
+    <svg viewBox="0 0 120 100"><g transform="translate(60 67)"><path d="M-43 0v9a43 14 0 0 0 86 0V0" fill="#475935"/><ellipse rx="43" ry="14" fill="#a7b685" stroke="#f8f8f5" stroke-width="2"/><ellipse rx="14" ry="4.5" fill="#475935"/></g><g transform="translate(60 48)"><path d="M-43 0v9a43 14 0 0 0 86 0V0" fill="#475935"/><ellipse rx="43" ry="14" fill="#a7b685" stroke="#f8f8f5" stroke-width="2"/><ellipse rx="14" ry="4.5" fill="#475935"/></g><g transform="translate(60 29)"><path d="M-43 0v9a43 14 0 0 0 86 0V0" fill="#475935"/><ellipse rx="43" ry="14" fill="#a7b685" stroke="#f8f8f5" stroke-width="2"/><ellipse rx="14" ry="4.5" fill="#475935"/></g></svg>
+  </BookEntry>
+</section>
+<style>
+  #writing { border-top: 1px solid; container-type: inline-size; }
+</style>

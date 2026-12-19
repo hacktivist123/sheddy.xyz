@@ -10,7 +10,7 @@ export const GET: APIRoute = async (context) => {
 		title: "Shedrack Akintayo Blog",
 		description:
 			"Thoughts on DevOps, cloud architecture, and technical writing.",
-		site: context.site ?? "https://sheddy.xyz",
+		site: context.site ?? "https://www.sheddy.xyz",
 		items: posts.map((post) => ({
 			title: post.data.title,
 			pubDate: post.data.date,

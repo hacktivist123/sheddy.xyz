@@ -1,0 +1,83 @@
+/* Keep normal document navigation, including scroll restoration and deep links. */
+@media (prefers-reduced-motion: no-preference) {
+  /* This empty layer carries the pen above both page snapshots. */
+  html::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 10px;
+    pointer-events: none;
+    view-transition-name: ink;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+    --start: var(--mast-height);
+    --end: 100dvh;
+    --sweep: 320ms cubic-bezier(.65, 0, .35, 1) 90ms both;
+  }
+
+  html[data-ink-back]::view-transition {
+    --start: 100dvh;
+    --end: var(--mast-height);
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: ink-reveal var(--sweep);
+  }
+
+  html[data-ink-back]::view-transition-new(root) {
+    animation: none;
+  }
+
+  html[data-ink-back]::view-transition-old(root) {
+    z-index: 1;
+    animation: ink-return var(--sweep);
+  }
+
+  ::view-transition-group(ink) {
+    z-index: 1;
+    width: 100%;
+    height: 10px;
+    background: var(--blue);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q280 1 632 5 T1000 4' stroke='black' stroke-width='2.4' fill='none'/%3E%3C/svg%3E") center / 100% 100%;
+    animation: ink-sweep var(--sweep), ink-draw 150ms ease-out both,
+      ink-lift 80ms ease-out 330ms forwards;
+  }
+
+  html[data-ink-back]::view-transition-group(ink) {
+    transform-origin: center;
+    scale: -1 1;
+  }
+
+  @keyframes ink-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes ink-lift {
+    to { opacity: 0; }
+  }
+
+  @keyframes ink-sweep {
+    from { transform: translateY(calc(var(--start) - 5px)); }
+    to { transform: translateY(calc(var(--end) - 5px)); }
+  }
+
+  @keyframes ink-reveal {
+    from { clip-path: inset(0 0 calc(100% - var(--start))); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes ink-return {
+    from { clip-path: inset(var(--mast-height) 0 0); }
+    to { clip-path: inset(var(--mast-height) 0 calc(100% - var(--mast-height))); }
+  }
+}

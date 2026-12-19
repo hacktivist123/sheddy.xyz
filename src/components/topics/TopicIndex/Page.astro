@@ -1,0 +1,22 @@
+---
+import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
+import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
+import Canvas from "@/layouts/Canvas.astro";
+import Postcard from "@/components/shared/Footer/Postcard.astro";
+import "./topics.css";
+const {title,href,description}=Astro.props
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <ThemeHead />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <PortfolioMeta card="topics" title={title + " · Shedrack Akintayo"} pathname={href} description={description} />
+  <link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+  <Canvas><div class="topic-page"><slot/></div></Canvas>
+  <Postcard/>
+</body>
+</html>

@@ -22,6 +22,16 @@ export const featuredRaindropCollections: BookmarkCollectionConfig[] = [
 		title: "DevOps",
 	},
 	{
+		id: 54565824,
+		slug: "ai",
+		title: "AI",
+	},
+	{
+		id: 57381163,
+		slug: "homelab",
+		title: "Homelab",
+	},
+	{
 		id: 53965160,
 		slug: "thought-leadership",
 		title: "Thought leadership",
@@ -32,11 +42,6 @@ export const featuredRaindropCollections: BookmarkCollectionConfig[] = [
 		title: "Lifestyle",
 	},
 	{
-		id: 54565824,
-		slug: "ai",
-		title: "AI",
-	},
-	{
 		id: 54656158,
 		slug: "youtube",
 		title: "YouTube",
@@ -45,11 +50,6 @@ export const featuredRaindropCollections: BookmarkCollectionConfig[] = [
 		id: 54890077,
 		slug: "software-engineer",
 		title: "Software Engineer",
-	},
-	{
-		id: 57381163,
-		slug: "homelab",
-		title: "Homelab",
 	},
 	{
 		id: 59046134,

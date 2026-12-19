@@ -1,0 +1,32 @@
+---
+import {getEntry} from "astro:content";
+import Article from "@/components/blog/ArticleReader/Article.astro";
+import "@/prototypes/ArticleReader/variations.css";
+const variants = ["Original","Marginalia","Title page","Listening room","Footnotes","Quiet mode"];
+
+const post = (await getEntry("blog", "building-ai-agents-that-refuse-to-guess"))!;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{post.data.title} · Shedrack Akintayo</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <script is:inline>
+      const choice = new URLSearchParams(location.search).get("view");
+      document.body.dataset.view = /^[0-5]$/.test(choice || "") ? choice : "1";
+    </script>
+    <div id="compare">
+      <button popovertarget="views" aria-label="Compare reader layouts"></button>
+      <div popover id="views">
+        {variants.map((name,i)=><button value={i}><span>0{i}</span>{name}</button>)}
+      </div>
+    </div>
+    <Article post={post} index={1} preview />
+    <script>import "@/prototypes/ArticleReader/variations";</script>
+  </body>
+</html>

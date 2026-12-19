@@ -15,19 +15,19 @@ tags:
   - NextJS
 ---
 
-### Introduction
+## Introduction
 
 A lot of React developers have decided to make use of NextJS, the open-source React framework to build their production UIs. This is because NextJS has simplified the React framework with extra features like hybrid static and server-side rendering, out of the box Typescript support, smart bundling and many others without any config.
 
 In today's blog post, which is part of the 7 days of Platform.sh series, I will be discussing how Platform.sh supports NextJS and React developers to deploy their projects with ease.
 
-### How does Platform.sh provide support for NextJS?
+## How does Platform.sh provide support for NextJS?
 
 With the [release of Next.js 12](https://nextjs.org/blog/next-12), the framework has become one of the most popular React frameworks today amongst developers. Platform.sh is not left behind in the fun, there is first-class support available for NextJS applications on Platform.sh.The way Platform. sh is built, each [supported language](https://docs.platform.sh/languages.html)is provided as a container so this makes it easy for developers to deploy applications built with frameworks off these supported languages including NextJS.
 
 With this kind of support, deploying a NextJS application is as easy as adding just three files to your app and you're good to go.
 
-### Setting up a NextJS Application for Deployment on Platform.sh
+## Setting up a NextJS Application for Deployment on Platform.sh
 
 To deploy a NextJS application on Platform.sh, there are a few steps required. In this section I'll be deploying a sample NextJS 12 application skeleton to showcase how painless it is to deploy your NextJS applications on Platform.sh, and to also showcase that irrespective of your NextJS version, Platform.sh is ready to deploy and host your application. To follow along with this guide you'll need the following.
 
@@ -51,7 +51,7 @@ Navigate to `localhost:3000` in your browser to view the application. If the app
 
 Now that we have created our application, the next step is to deploy the application on Platform.sh,
 
-### Deploying the application on Platform.sh
+## Deploying the application on Platform.sh
 
 The next thing we need to do is to deploy the application on the Platform.sh, we can do that by creating the following files and folders at the root of the application:
 
@@ -208,6 +208,6 @@ platform url
 
 Asides from just deploying, now we can add a custom domain to our NextJS application, create crons to update our application at specific times, add a CMS like Strapi or make any change of our choice to our NextJS site. This is the state of the art capabilities Platform.sh provide to development teams.
 
-### Conclusion
+## Conclusion
 
 Platform.sh supports a wide range of languages and frameworks to meet the deployment and hosting needs of every developer. In this blog post, I briefly discussed what NextJS is, how Platform.sh supports NextJS & React developers in deploying their applications and finally I took a simple NextJS application and demonstrated how to deploy it on Platform.sh. On the next day of the series, I will be discussing how to deploy Go applications on Platform.sh.

@@ -1,120 +1,83 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
-import ClientList from "../components/ClientList.astro";
-import PostList from "../components/PostList.astro";
-import ProjectList from "../components/ProjectList.astro";
-import SectionHeading from "../components/SectionHeading.astro";
-import TalkCard from "../components/TalkCard.astro";
-import Layout from "../layouts/Layout.astro";
-import { talksByDate } from "../data/talks";
+import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
+import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
+import Canvas from "@/layouts/Canvas.astro";
+import Hero from "@/components/home/Hero/Hero.astro";
+import Writing from "@/components/home/Writing/Writing.astro";
+import Talks from "@/components/home/Talks/Talks.astro";
+import Rotation from "@/components/home/Rotation/Rotation.astro";
+import Dialog from "@/components/home/Hero/Dialog.astro";
+import Postcard from "@/components/shared/Footer/Postcard.astro";
+import SelectedWork from "@/components/home/SelectedWork/SelectedWork.astro";
 
-const posts: CollectionEntry<"blog">[] = await getCollection(
-	"blog",
-	({ data }) => !data.draft,
-);
-const sortedPosts = posts.sort(
-	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
-
-const featuredTalks = talksByDate.filter((t) => t.featured).slice(0, 3);
+const title = "Shedrack Akintayo";
+const description = "I build developer tools and write about them. Selected open-source projects, technical articles and talks by Shedrack Akintayo.";
 ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <ThemeHead />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline>
+      // Decide before first paint. Never hide a deep link or a restored scroll position.
+      try {
+        if (!location.hash && !window.navigation?.activation?.from && !sessionStorage.getItem("sheddy.assembled") &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+          document.documentElement.dataset.assembly = "";
+          setTimeout(() => delete document.documentElement.dataset.assembly, 1800);
+        }
+      } catch {}
+    </script>
+    <PortfolioMeta card="at-my-desk" title={title} description={description} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/home/fonts/geist-home.woff2" crossorigin />
+  </head>
+  <body>
+    <Canvas>
+      <div slot="intro" class="intro-copy"><Hero /></div>
+      <SelectedWork />
+      <Writing />
+      <Talks />
+      <Rotation />
+    </Canvas>
+    <Dialog />
+    <Postcard deferReveal />
+    <script>
+      import "@/components/home/Hero/hero";
+      import { loadPostcard } from "@/components/shared/Footer/load-postcard";
+      import { enter } from "@/components/home/Hero/assembly";
+      import { initSelected } from "@/components/home/SelectedWork/selected";
+      import { createReels } from "@/components/home/Talks/reels";
 
-<Layout title="Shedrack Akintayo">
-	<div class="mx-auto px-4 pb-8" style="max-width: var(--w-wide)">
-		<section class="py-16 sm:py-24">
-			<p class="meta" data-reveal>Manchester, UK</p>
-
-			<h1 class="mt-5 font-heading" data-reveal style="--reveal-delay: 60ms">
-				Shedrack Akintayo
-			</h1>
-
-			<p
-				class="mt-5 text-[length:var(--step-1)] text-muted-foreground"
-				data-reveal
-				style="--reveal-delay: 110ms"
-			>
-				Senior Technical Writer &middot; DevOps Engineer &middot; CNCF Ambassador &middot; UK
-				Global Talent
-			</p>
-
-			<div
-				class="rule mt-10 grid gap-x-16 gap-y-8 pt-8 md:grid-cols-[1fr_auto]"
-				data-reveal
-				style="--reveal-delay: 160ms"
-			>
-				<div
-					class="space-y-5 text-[length:var(--step-0)] leading-relaxed text-muted-foreground"
-					style="max-width: var(--w-prose)"
-				>
-					<p>
-						I build documentation that works for two audiences at once:
-						developers reading it, and AI agents retrieving from it. With <a
-							href="https://kontinuo.dev"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="link-draw text-foreground">Kontinuo</a
-						>, I built a local-first MCP continuity layer that carries
-						evidence-backed work across tools and sessions.
-					</p>
-					<p>
-						Off the keyboard, I'm a dedicated athlete, cross-training in
-						strength, Muay Thai, running, and football. I approach sports with
-						the same discipline I bring to engineering.
-					</p>
-				</div>
-
-				<dl class="flex gap-10 md:flex-col md:gap-6">
-					<div>
-						<dt class="meta">Writing</dt>
-						<dd class="mt-1 font-heading text-[length:var(--step-2)] tabular-nums">
-							{sortedPosts.length}
-						</dd>
-					</div>
-					<div>
-						<dt class="meta">Talks</dt>
-						<dd class="mt-1 font-heading text-[length:var(--step-2)] tabular-nums">
-							{talksByDate.length}
-						</dd>
-					</div>
-				</dl>
-			</div>
-		</section>
-
-		<section class="py-12 sm:py-16">
-			<SectionHeading
-				index="01"
-				title="Writing"
-				dek="On AI, DevOps, cloud native and technical writing."
-				href="/blog"
-				linkLabel={`All ${sortedPosts.length} posts`}
-			/>
-			<div class="mt-6">
-				<PostList posts={sortedPosts} limit={5} />
-			</div>
-		</section>
-
-		<section class="py-12 sm:py-16">
-			<SectionHeading
-				index="02"
-				title="Talks & Videos"
-				dek="Conference sessions, livestreams and long conversations."
-				href="/talks"
-				linkLabel={`All ${talksByDate.length} recordings`}
-			/>
-			<div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-				{
-					featuredTalks.map((talk, i) => (
-						<div data-reveal style={`--reveal-delay: ${i * 70}ms`}>
-							<TalkCard talk={talk} />
-						</div>
-					))
-				}
-			</div>
-		</section>
-
-		<ProjectList index="03" />
-
-		<ClientList index="04" />
-	</div>
-</Layout>
+      initSelected(document.querySelector<HTMLElement>("#selected")!);
+      const target = document.querySelector<HTMLElement>("#moving-posters")!;
+      const reels = createReels(target);
+      reels.draw();
+      target.addEventListener("keydown", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          reels.step(event.key === "ArrowRight" ? 1 : -1);
+        }
+      });
+      // Load scroll effects on intent, or immediately for restored positions.
+      const intent = new AbortController();
+      function startScroll() {
+        intent.abort();
+        const effects = import("@/components/home/motion").catch(() => null);
+        loadPostcard().then(async ({ setTramReady }) => {
+          const motion = await effects;
+          if (motion) motion.scrollFlow(setTramReady);
+          else setTramReady(true);
+        });
+      }
+      if (scrollY || location.hash || document.getElementById("manchester")!.getBoundingClientRect().top <= innerHeight) startScroll();
+      else for (const event of ["wheel", "touchmove", "scroll", "focusin"]) {
+        window.addEventListener(event, startScroll, { passive: true, signal: intent.signal });
+      }
+      enter();
+    </script>
+  </body>
+</html>

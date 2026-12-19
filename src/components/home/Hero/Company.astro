@@ -1,0 +1,188 @@
+---
+import WorkIcon from "./WorkIcon.astro";
+interface Props {
+  id: string;
+  name: string;
+  work: string;
+}
+const { id, name, work } = Astro.props;
+---
+<div class="company" data-company={id}>
+  <button type="button" aria-label={name} aria-describedby={id + "-work"}>
+    <span class="mark" aria-hidden="true"><slot /></span>
+  </button>
+  <div role="tooltip" id={id + "-work"} hidden>
+    <WorkIcon company={id} />
+    <div>{work}</div>
+  </div>
+</div>
+
+<style>
+  .company { position: relative; }
+  button {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    letter-spacing: inherit;
+    perspective: 380px;
+    border-radius: 6px;
+  }
+  .mark {
+    pointer-events: none;
+    transition: filter 180ms ease-out, color 150ms ease-out;
+  }
+  [data-company="cisco"] { --brand: #02c8ff; }
+  [data-company="traefik"] { --brand: #03192d; }
+  [data-company="cloud-foundry"] { --brand: #3a3a3a; }
+  button:focus-visible { outline-color: var(--link-hover); }
+  button:has(+ [role="tooltip"]:not([hidden])) .mark {
+    color: var(--brand, inherit);
+    filter: drop-shadow(0 4px 3px #20352d1a);
+    --foundry-core: #00a7d5;
+    --show-color: 1;
+  }
+  [role="tooltip"] {
+    position: absolute;
+    z-index: 4;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: min(296px, calc(100vw - 32px));
+    padding: 11px 16px 11px 11px;
+    background: #fffef9;
+    color: #20352d;
+    box-shadow: 0 0 0 1px #3438250d, 0 2px 4px #182b210d, 0 12px 32px -5px #182b212b;
+    border-radius: 15px;
+    font: 460 14px/1.4 Geist, Arial, sans-serif;
+    text-wrap: balance;
+    white-space: normal;
+    letter-spacing: -.018em;
+    gap: 10px;
+    align-items: center;
+    transform-origin: var(--point, 50%) bottom;
+  }
+  [role="tooltip"]:not([hidden]) {display:flex}
+  [role="tooltip"]::after {
+    content: "";
+    position: absolute;
+    left: var(--point, 50%);
+    bottom: -5px;
+    width: 12px;
+    height: 12px;
+    background: inherit;
+    border-radius: 2px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  [role="tooltip"]::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 -11px;
+  }
+  [role="tooltip"] { scroll-margin-block: 16px; }
+  [role="tooltip"][data-below] {
+      top: calc(100% + 6px);
+      bottom: auto;
+      transform-origin: var(--point, 50%) top;
+    }
+  [role="tooltip"][data-below]::after { top: -5px; bottom: auto; }
+  [role="tooltip"][data-below]::before { inset: -8px 0 100%; }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let active: HTMLElement | undefined;
+  let hoverTimer = 0;
+  let closeTimer = 0;
+
+  function align(company: HTMLElement) {
+    const tip = company.querySelector<HTMLElement>('[role="tooltip"]')!;
+    const box = company.getBoundingClientRect();
+    const center = box.left + box.width / 2;
+    // Keep the other row clear unless there is no room on that side.
+    tip.toggleAttribute("data-below", box.top < tip.offsetHeight + 20 || (company.matches(":nth-of-type(n+3)") && innerHeight - box.bottom > tip.offsetHeight + 20));
+    const width = tip.offsetWidth;
+    const left = gsap.utils.clamp(16, document.documentElement.clientWidth - width - 16, center - width / 2);
+    tip.style.left = (left + width / 2 - box.left) + "px";
+    tip.style.setProperty("--point", (center - left) + "px");
+  }
+
+  function dismiss() {
+    clearTimeout(hoverTimer);
+    clearTimeout(closeTimer);
+    if (!active) return;
+    const tip = active.querySelector<HTMLElement>('[role="tooltip"]')!;
+    const mark = active.querySelector(".mark");
+    tip.hidden = true;
+    gsap.killTweensOf([tip, tip.firstElementChild]);
+    gsap.to(mark, {
+      rotationX: 0, rotationY: 0, scale: 1, y: 0,
+      duration: reduced.matches ? 0 : .28, ease: "power3.out", overwrite: true, clearProps: "transform",
+    });
+    active = undefined;
+  }
+
+  document.querySelectorAll<HTMLElement>(".company").forEach(company => {
+    const button = company.querySelector("button")!;
+    const mark = button.querySelector<HTMLElement>(".mark")!;
+    const tip = company.querySelector<HTMLElement>('[role="tooltip"]')!;
+    const tilt = (x: number, y: number) => {
+      if (reduced.matches) return;
+      gsap.to(mark, { rotationX: x, rotationY: y, scale: 1.06, y: -2,
+        duration: .23, ease: "power3.out", overwrite: true });
+    };
+    function show() {
+      clearTimeout(closeTimer);
+      if (active === company) return;
+      dismiss();
+      active = company;
+      tip.hidden = false;
+      align(company);
+      const bounds = tip.getBoundingClientRect();
+      if ((bounds.top < 0 || bounds.bottom > innerHeight) && (button.matches(":focus-visible") || matchMedia("(pointer: coarse)").matches)) {
+        tip.scrollIntoView({block:"nearest", behavior: reduced.matches ? "instant" : "smooth"});
+      }
+      tilt(-6, 10);
+      if (!reduced.matches) {
+        gsap.fromTo(tip.firstElementChild, { rotation: -12, scale: .8, y: 4 },
+          { rotation: 0, scale: 1, y: 0, duration: .29, ease: "back.out(1.5)", clearProps: "transform" });
+        gsap.fromTo(tip, { opacity: 0, y: tip.offsetTop > 0 ? -5 : 5, scale: .96 },
+          { opacity: 1, y: 0, scale: 1, duration: .18, ease: "power3.out", clearProps: "transform,opacity" });
+      }
+    }
+    button.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(closeTimer);
+      hoverTimer = window.setTimeout(show, active ? 30 : 100);
+    });
+    button.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || active !== company || reduced.matches) return;
+      const rect = button.getBoundingClientRect();
+      tilt(-4 + (.5 - (event.clientY - rect.top) / rect.height) * 18,
+           4 + ((event.clientX - rect.left) / rect.width - .5) * 28);
+    });
+    company.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(hoverTimer);
+      if (active && !button.matches(":focus-visible")) closeTimer = window.setTimeout(dismiss, 110);
+    });
+    button.addEventListener("focus", () => {
+      if (button.matches(":focus-visible")) show();
+    });
+    button.addEventListener("blur", () => {
+      if (active === company) dismiss();
+    });
+    button.addEventListener("click", event => {
+      if (active === company && event instanceof PointerEvent && event.pointerType === "touch") dismiss();
+      else show();
+    });
+  });
+  document.addEventListener("pointerdown", event => {
+    if (active && !active.contains(event.target as Node)) dismiss();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") dismiss();
+  });
+  window.addEventListener("resize", () => { if (active) align(active); });
+</script>

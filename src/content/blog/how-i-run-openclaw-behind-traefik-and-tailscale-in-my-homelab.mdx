@@ -8,7 +8,7 @@ tags: [Homelab, Linux, Traefik, Tailscale, OpenClaw, Security]
 
 I wanted OpenClaw available in my homelab, but I did not want to expose the gateway directly on my network or leave the UI sitting open behind a single private IP.
 
-So I kept the OpenClaw gateway bound to loopback, put Traefik in front of it, exposed it on my Tailscale hostname, and added basic auth on the Traefik route.
+So I kept the OpenClaw gateway bound to loopback, put Traefik in front of it, exposed it on my [Tailscale](https://tailscale.com/) hostname, and added basic auth on the Traefik route.
 
 The result is simple:
 

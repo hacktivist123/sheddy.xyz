@@ -1,0 +1,81 @@
+---
+const cards = {
+  "at-my-desk": "Sheddy’s desk with the words “I build developer tools and write about them.”",
+  writing: "My writing, a field guide by Shedrack Akintayo.",
+  topics: "Topic index, a field guide by Shedrack Akintayo.",
+  work: "From my workbench. Illustrations of Kontinuo and other developer projects.",
+  talks: "Talks in rotation. Shedrack Akintayo speaking on stage.",
+  about: "Shedrack Akintayo in portraits, out running and on stage.",
+  bookmarks: "Links I keep. A collection of illustrated bookmark folders.",
+  uses: "On my desk. A HomePod mini, coffee capsule, trackpad and app icons.",
+};
+
+type Props = {
+  title: string;
+  description: string;
+  pathname?: string;
+} & (
+  | { card: keyof typeof cards }
+  | { card: "article"; headline: string; date: Date; tags: string[] }
+);
+
+const props = Astro.props;
+const { title, description, pathname = Astro.url.pathname } = props;
+const canonical = new URL(pathname.replace(/\/?$/, "/"), Astro.site ?? Astro.url);
+const image = new URL(props.card === "article"
+  ? "/og" + canonical.pathname.slice(0, -1) + ".png?v=field-guide"
+  : `/og/${props.card}.png`, canonical);
+const alt = props.card === "article" ? props.headline : cards[props.card];
+const author = {
+  "@type": "Person",
+  "@id": new URL("/about/#person", canonical),
+  name: "Shedrack Akintayo",
+  url: new URL("/about/", canonical),
+};
+const site = {
+  "@type": "WebSite",
+  "@id": new URL("/#website", canonical),
+  name: author.name,
+  url: new URL("/", canonical),
+};
+const page = {
+  "@context": "https://schema.org",
+  url: canonical,
+  description,
+  image,
+  isPartOf: site,
+  ...(props.card === "article" ? {
+    "@type": "BlogPosting",
+    headline: props.headline,
+    datePublished: props.date.toISOString(),
+    mainEntityOfPage: canonical,
+    keywords: props.tags,
+    author,
+  } : {
+    "@type": props.card === "about" ? "ProfilePage"
+      : ["writing", "topics", "bookmarks", "work", "talks"].includes(props.card) ? "CollectionPage" : "WebPage",
+    name: title,
+    ...(props.card === "about" ? { mainEntity: author } : { author }),
+  }),
+};
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Shedrack Akintayo Blog RSS" />
+<meta property="og:type" content={props.card === "article" ? "article" : "website"} />
+{props.card === "article" && <meta property="article:published_time" content={props.date.toISOString()} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={alt} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(page).replaceAll("<", "\\u003c")} />

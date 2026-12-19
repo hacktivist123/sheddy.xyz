@@ -1,0 +1,7 @@
+taste/
+.gstack/
+.superpowers/
+docs/
+.env
+.env.*
+supabase/.temp/

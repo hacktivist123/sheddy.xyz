@@ -1,0 +1,55 @@
+---
+interface Props { company: string }
+const { company } = Astro.props;
+---
+<svg class="work-icon" viewBox="0 0 64 68" width="44" height="47" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  {company === 'cisco' && <>
+    <g transform="rotate(-9 32 34)">
+      <rect x="9" y="10" width="36" height="48" rx="4" fill="#92b3d1" stroke="#284463"/>
+      <rect x="14" y="7" width="36" height="48" rx="4" fill="#fffef8" stroke="#284463"/>
+      <path d="M21 17h14m-14 9h22m-22 5h19m-19 5h21m-21 5h14" stroke="#7892aa"/>
+      <path d="M21 17h14" stroke="#284463" stroke-width="3"/>
+      <path d="M23 47q6-8 6-3t6-1" stroke="#324bac"/>
+    </g>
+    <g transform="rotate(33 47 37)" stroke="#453b2c">
+      <path d="M43 16h8v35l-4 9-4-9z" fill="#ffe6b8"/>
+      <path d="M43 19h8v32h-8z" fill="#f6b447"/>
+      <path d="M47 23v26" stroke="#ffdf91"/>
+      <path d="M43 21v-5q0-3 4-3t4 3v5z" fill="#e88970"/>
+      <path d="M46 57h2l-1 3z" fill="#453b2c"/>
+    </g>
+  </>}
+  {company === '50hertz' && <>
+    <g stroke="#325344">
+      <path d="M6 36V19q0-4 4-4h13l6 6h23q4 0 4 4v28H6z" fill="#99b9a3"/>
+      <path d="M12 35V24h38v11" fill="#fefdf2"/>
+      <path d="M6 54 4 32q0-3 4-3h48q4 0 4 4l-3 21q0 4-4 4H10q-4 0-4-4Z" fill="#c2d9bc"/>
+      <path d="M25 50a5 5 0 0 1 0-10 7 7 0 0 1 14 1 4.5 4.5 0 0 1 0 9Z" fill="#fffef9"/>
+    </g>
+    <path d="M40 5l-4 9h6l-3 8 12-12h-7l4-5Z" fill="#ffc654" stroke="#715427"/>
+  </>}
+  {company === 'traefik' && <>
+    <g transform="rotate(8 33 34)" stroke="#303e67">
+      <rect x="10" y="9" width="45" height="48" rx="6" fill="#8f9ed8"/>
+      <rect x="10" y="6" width="45" height="47" rx="6" fill="#d4ddff"/>
+      <path d="M11 17h43M17 12h1m5 0h1m5 0h1"/>
+      <path d="M23 27v15m18 0v-9q0-6-6-6h-3m4-4-4 4 4 4" stroke-width="2.6"/>
+      {[ [23,26],[23,43],[41,43] ].map(([cx,cy])=><circle cx={cx} cy={cy} r="3" fill="#fffef8"/>)}
+    </g>
+    <path d="M51 37q1 10 10 11-9 1-10 12-1-11-10-12 9-1 10-11Z" fill="#ffe194" stroke="#604f32"/>
+  </>}
+  {company === 'cloud-foundry' && <>
+    <g transform="rotate(-14 30 34)" stroke="#53382d">
+      <path d="M17 42l3 17q1 4 6 2l4-2-3-16" fill="#df9568"/>
+      <path d="M10 26h12q12 0 25-10v36Q32 42 22 42H10q-6-7 0-16Z" fill="#ffe1ac"/>
+      <path d="M11 26h11v16H11q-7-8 0-16Z" fill="#db7855"/>
+      <ellipse cx="47" cy="34" rx="7" ry="19" fill="#ea926a"/>
+      <ellipse cx="47" cy="34" rx="3.5" ry="12" fill="#684433"/>
+      <path d="M30 30l7-2" stroke="#fffef8" stroke-width="3"/>
+    </g>
+    <path d="m54 14 4-5m-9 2 1-5m7 14 5-1" stroke="#d46e43" stroke-width="2.4"/>
+  </>}
+</svg>
+<style>
+  .work-icon {flex:none;filter:drop-shadow(0 3px 1px #30291c18)}
+</style>

@@ -9,7 +9,7 @@ tags:
 summary: "In this blog post, we'll dive into the world of cloud native networking, exploring Kubernetes Network Policy and Cilium Network Policy"
 ---
 
-Computer networking and security have always been a complex puzzle since the early days of computing. But humans are natural problem solvers—we love finding solutions to age-old challenges. Now, with the rise of cloud native computing and the introduction of [Cilium](https://cilium.io) and [Kubernetes](kubernetes.io), we have a fresh opportunity to untangle the knots of traditional networking. In this blog post, we'll dive into the Kubernetes Network Policy and Cilium Network Policy and how they help with securing your Kubernetes clusters.
+Computer networking and security have always been a complex puzzle since the early days of computing. But humans are natural problem solvers—we love finding solutions to age-old challenges. Now, with the rise of cloud native computing and the introduction of [Cilium](https://cilium.io) and [Kubernetes](https://kubernetes.io/), we have a fresh opportunity to untangle the knots of traditional networking. In this blog post, we'll dive into the Kubernetes Network Policy and Cilium Network Policy and how they help with securing your Kubernetes clusters.
 
 ## What is Kubernetes?
 Kubernetes is an open-source platform designed to automate deploying, scaling, and operating applications [containers](https://www.docker.com/resources/what-container/). It groups containers that make up an application into logical units for easy management and discovery. it's like a conductor for containers, helping them work together efficiently in a cloud environment.
@@ -29,7 +29,7 @@ Think of Kubernetes networking as transitioning from a city with traditional roa
 - Node-Wide Communication: System agents on a node can freely interact with all Pods on that node.
 - Shared Pod Network: Containers in the same Pod share a network space, allowing them to communicate internally as if they're in the same room.
 
-_Note: A [CNI](cni.dev`) plugin is required to implement the Kubernetes network model._
+_Note: A [CNI](https://www.cni.dev/) plugin is required to implement the Kubernetes network model._
 
 ## Container Network Interface (CNI)
 It is an initiative of the Cloud Native Computing Foundation (CNCF), which specifies the configuration of Linux container network interfaces.
@@ -37,7 +37,7 @@ It is an initiative of the Cloud Native Computing Foundation (CNCF), which speci
 - Kubernetes 1.28 supports CNI plugins, so you can also bring your own CNI plugin to Kubernetes e.g Cilium, Calico, Flannel
 
 ## What is Cilium?
-Cilium is an open source, cloud native solution for providing, securing, and observing network connectivity between workloads, fueled by the revolutionary Kernel technology [eBPF](ebpf.io). Cilium was originally created by [Isovalent](isovalent.com) and is a graduate project of the [CNCF](https://www.cncf.io/)
+Cilium is an open source, cloud native solution for providing, securing, and observing network connectivity between workloads, fueled by the revolutionary Kernel technology [eBPF](https://ebpf.io/). Cilium was originally created by [Isovalent](https://isovalent.com/) and is a graduate project of the [CNCF](https://www.cncf.io/)
 
 ### eBPF
 eBPF is a technology used to safely and efficiently extend the capabilities of the kernel without requiring to change kernel source code or load kernel modules. eBPF enables the development of powerful new tools for the Cloud Native ecosystem that offers enhanced observability, efficient networking and improved performance management, revolutionizing the way cloud-native applications are built, run and operated.
@@ -59,7 +59,7 @@ Cilium integrates with Kubernetes through its Container Network Interface (CNI) 
 - **CNI Plugin**: Cilium's CNI plugin is activated during Pod scheduling or termination, handling the network setup for Pods. You may need to disable the default to install Cilium
 - **Cilium Agent**: Each Kubernetes node runs a Cilium Agent, responsible for managing network policies, security, and communications with the Kubernetes API server.
 - **Policy Enforcement**: Cilium enforces network policies defined in Kubernetes at Layer 3/4 (IP/Port level) and Layer 7 (application level), allowing for more granular control compared to standard Kubernetes Network Policies.
-- **Observability with [Hubble](github.com/cilium/hubble)**: Built on top of Cilium and eBPF, Hubble provides network and security observability across the Kubernetes cluster, offering insights into application traffic and network flows.
+- **Observability with [Hubble](https://github.com/cilium/hubble)**: Built on top of Cilium and eBPF, Hubble provides network and security observability across the Kubernetes cluster, offering insights into application traffic and network flows.
 
 ## Kubernetes Network Security with Cilium
 Approaching Network security in Kubernetes has two levels The first level involves the application of rules (network policy) which restrict the flow of network traffic between services. The second involves the encryption of traffic while it is in transit.
@@ -189,5 +189,5 @@ So Kubernetes network policies and Cilium network policies are quite similar, ho
 ## Learning Resources
 If you're curious to learn more about Cilium, especially at Scale, you should check out the project's [case studies page](https://www.cncf.io/case-studies/?_sft_lf-project=cilium) on the CNCF website. Also, here are some useful learning resources to get you started with Cilium:
 - [The official Cilium documentation](https://docs.cilium.io/en/stable/)
-- [Linux Foundation Intro to Cilium Course](training.linuxfoundation.org)
-- [Cilium hands-on labs](cilium.io/labs)
+- [Linux Foundation Intro to Cilium Course](https://training.linuxfoundation.org/training/introduction-to-cilium-lfs146/)
+- [Cilium hands-on labs](https://cilium.io/labs/)

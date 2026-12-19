@@ -1,0 +1,75 @@
+<section class="approval" aria-label="File edit simulation">
+  <header><code>summary.ts</code><span role="status">Read only</span></header>
+  <div class="patch">
+    <code class="old">showSummary()</code>
+    <code class="new">if (flags.summary) showSummary()</code>
+  </div>
+  <div class="decision">
+    <strong>Allow this edit?</strong>
+    <button type="button" id="decline">Decline</button>
+    <button type="button" id="apply">Apply edit</button>
+    <button type="button" id="retry" hidden>Try again</button>
+  </div>
+  <small>A simulation. Your files stay untouched.</small>
+</section>
+<script>
+  const demo = document.querySelector<HTMLElement>(".approval")!;
+  const apply = demo.querySelector<HTMLButtonElement>("#apply")!;
+  const decline = demo.querySelector<HTMLButtonElement>("#decline")!;
+  const retry = demo.querySelector<HTMLButtonElement>("#retry")!;
+  function decide(choice: "apply" | "decline" | "reset") {
+    const pending = choice === "reset";
+    const approved = choice === "apply";
+    demo.dataset.decision = choice;
+    demo.querySelector('[role="status"]')!.textContent =
+      pending ? "Read only" : approved ? "Edit applied" : "Edit declined";
+    demo.querySelector("strong")!.textContent =
+      pending ? "Allow this edit?" : approved ? "1 file changed" : "No files changed";
+    apply.hidden = decline.hidden = !pending;
+    retry.hidden = pending;
+    (pending ? decline : retry).focus({ preventScroll: true });
+  }
+  apply.onclick = () => decide("apply");
+  decline.onclick = () => decide("decline");
+  retry.onclick = () => decide("reset");
+</script>
+<style>
+  .approval {
+    border: 1px solid var(--line);
+    margin: 32px 0;
+    border-radius: 14px;
+    padding: 16px clamp(12px, 3vw, 24px);
+    font: 16px/1.5 var(--sans);
+    color: var(--ink);
+  }
+  .approval header, .decision {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .approval header { justify-content: space-between; padding: 0 0 14px; }
+  [role="status"] { color: var(--action); font-size: 14px; }
+  code { font: 14px/1.6 var(--mono); }
+  .patch { min-height: 80px; }
+  .patch code { display: block; padding: 8px 6px 8px 30px; position: relative; }
+  .old { background: #f6e6e3; color: #793b31; }
+  .new { background: #e2eee4; color: var(--action); }
+  .old::before, .new::before { position: absolute; left: 10px; }
+  .old::before { content: "−"; }
+  .new::before { content: "+"; }
+  [data-decision="apply"] .old, [data-decision="decline"] .new { display: none; }
+  [data-decision="decline"] .old, [data-decision="apply"] .new {
+    background: #edeee9;
+    color: var(--ink);
+  }
+  [data-decision="decline"] .old::before, [data-decision="apply"] .new::before { content: "1"; }
+  .decision { margin: 14px 0 10px; }
+  strong { font-weight: 550; margin-right: auto; }
+  button { padding: 0 12px; min-height: 44px; color: var(--action); font-weight: 550; }
+  #apply { background: var(--action); color: var(--paper); border-radius: 9px; }
+  button:hover { text-decoration: underline; }
+  small { font: 22px/1.15 var(--hand); color: var(--blue); }
+  @media(max-width:500px) { strong {width:100%} }
+  :global(html.dark) .old {background:#422b32;color:#ffc3b4} :global(html.dark) .new {background:#193b37} :global(html.dark) [data-decision="decline"] .old, :global(html.dark) [data-decision="apply"] .new {background:var(--surface)}
+</style>

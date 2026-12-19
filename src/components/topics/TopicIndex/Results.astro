@@ -1,0 +1,27 @@
+---
+import Cover from "@/components/blog/Cover.astro";
+import {formats,type Topic} from "@/data/topics";
+interface Props {topic:Topic}
+const {topic}=Astro.props
+---
+{formats.map((format,i)=>topic[format].length>0 && (
+  <section data-format={format}>
+    <h2 class="type">{format} · {topic[format].length}</h2>
+    {topic[format].map(({title,url,image,cover})=>(
+      <a class="result" href={url} target={i ? "_blank":undefined} rel={i?"noopener":undefined}>
+        <b aria-hidden="true" class:list={["mini",{project:i===2}]}>
+          {cover!==undefined ? <Cover index={cover}/> : i===2 ? ">_" : "▶"}
+          {image && <img loading="lazy" alt="" width="36" height="36" src={image}/>}
+        </b>
+        <span>{title}</span><small>{["Read","Watch","Open"][i]}</small>
+      </a>
+    ))}
+  </section>
+))}
+<script>
+  function check(img:HTMLImageElement){
+    if(img.complete && !img.naturalWidth) img.remove()
+    else img.addEventListener("error",()=>img.remove(),{once:true})
+  }
+  document.querySelectorAll<HTMLImageElement>(".topic-page .mini img").forEach(check)
+</script>

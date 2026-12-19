@@ -1,0 +1,76 @@
+import { unified } from "@astrojs/markdown-remark";
+import mdx from "@astrojs/mdx";
+
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
+import { createRequestFromNodeRequest, writeResponse } from "astro/app/node";
+import { loadEnv } from "vite";
+import { mkdirSync } from "node:fs";
+import { localGuestbook } from "./dev/local-guestbook.ts";
+import { notesApi } from "./api/notes.ts";
+import contact from "./api/contact.ts";
+import { remarkReadingTime } from "./remark-reading-time.ts";
+
+// Vercel runs root API functions in production. Serve the same handler locally.
+function serveApi(server: import("vite").ViteDevServer) {
+  const env = loadEnv(server.config.mode, server.config.root, [
+    "RESEND_",
+    "CONTACT_",
+  ]);
+  for (const name of ["RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO"]) {
+    if (env[name]) process.env[name] ??= env[name];
+  }
+  // Never write development messages to the live guestbook.
+  // Astro also configures Vite during checks and builds. Only the dev
+  // endpoint should open the persistent database.
+  let notes: ReturnType<typeof notesApi> | undefined;
+  function guestbook() {
+    if (!notes) {
+      mkdirSync(".astro", { recursive: true });
+      const { db, store } = localGuestbook(process.env.NOTES_DEV_DIR || ".astro/guestbook-pg");
+      notes = notesApi(store, "local");
+      server.httpServer?.once("close", () => db.close());
+    }
+    return notes;
+  }
+  server.middlewares.use(async (req, res, next) => {
+    const path = req.url?.split("?")[0];
+    if (path !== "/api/contact" && path !== "/api/notes") return next();
+    try {
+      const request = createRequestFromNodeRequest(req, {
+        bodySizeLimit: 8192,
+      });
+      const response = path === "/api/notes"
+        ? await guestbook()(request, req.socket.remoteAddress ?? "local")
+        : await contact.fetch(request);
+      await writeResponse(response, res);
+    } catch (error) {
+      next(error);
+    }
+  });
+}
+
+// https://astro.build/config
+export default defineConfig({
+  devToolbar: { enabled: false },
+  site: "https://www.sheddy.xyz",
+  markdown: {
+    processor: unified({ remarkPlugins: [remarkReadingTime] }),
+  },
+  prefetch: {
+    prefetchAll: false,
+    defaultStrategy: "hover",
+  },
+  integrations: [react(), mdx()],
+
+  vite: {
+    plugins: [
+      tailwindcss(),
+      {
+        name: "local-api",
+        configureServer: serveApi,
+      },
+    ],
+  },
+});

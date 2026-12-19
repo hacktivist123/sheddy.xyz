@@ -1,0 +1,11 @@
+---
+import "@/styles/portfolio.css";
+import Masthead from "@/components/shared/Masthead/Masthead.astro";
+---
+<a class="skip-link" href="#page-content">Skip to content</a>
+<main class="canvas">
+  {Astro.slots.has("intro") ? (
+    <div class="intro"><Masthead /><slot name="intro" /></div>
+  ) : <Masthead />}
+  <slot />
+</main>

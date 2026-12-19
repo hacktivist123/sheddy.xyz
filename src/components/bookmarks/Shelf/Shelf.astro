@@ -1,0 +1,89 @@
+---
+import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
+import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
+import Canvas from "@/layouts/Canvas.astro";
+import Postcard from "@/components/shared/Footer/Postcard.astro";
+import Folder from "./Folder.astro";
+import type { Shelf } from "@/lib/bookmark-shelf";
+import "./shelf.css";
+interface Props { folders: Shelf; slug?: string }
+const { folders, slug } = Astro.props;
+const selected = folders.find(f => f.slug === (slug ?? "golang")) ?? folders[0];
+const date = new Intl.DateTimeFormat("en-GB", {day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
+const tags = ["#e8e4d8","#dbe4f7","#dbe8de","#ede4f7","#f3e6c7"];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <ThemeHead />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <PortfolioMeta card="bookmarks" title={(slug && selected ? selected.title + " · " : "") + "Bookmarks · Shedrack Akintayo"} description={slug && selected ? `${selected.title} bookmarks from Shedrack Akintayo’s collection of saved links.` : "Links I keep coming back to, grouped by topic."} />
+  <link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+  <Canvas>
+    <div class="bookmarks">
+      <header>
+        <h1>Links I <i>keep.</i></h1>
+        {selected && <label class="find">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search bookmarks" placeholder="Search bookmarks" aria-keyshortcuts="/"/>
+          <kbd>/</kbd>
+        </label>}
+      </header>
+      {selected ? <>
+        <nav id="folders" aria-label="Bookmark folders">
+          {folders.map(f => (
+            <a href={"/bookmarks/"+f.slug} aria-current={selected===f?"page":undefined} data-folder={f.slug} data-title={f.title}>
+              <Folder slug={f.slug}/>
+              <span>{f.title}</span>
+              <small>{f.links.length} {f.links.length===1?"link":"links"}</small>
+            </a>
+          ))}
+        </nav>
+        <div class="shelf-bar">
+          <button id="expand" aria-controls="folders" aria-expanded="false">All folders</button>
+          <div class="arrows">
+            <small id="range"></small>
+            <button id="prev" aria-label="Previous folders">←</button>
+            <button id="next" aria-label="Next folders">→</button>
+          </div>
+        </div>
+        <section aria-labelledby="folder-title">
+          <div class="list-title">
+            <h2 id="folder-title"><span>Saved in</span> <i>{selected.title}.</i></h2>
+            <select aria-label="Sort bookmarks">
+              <option value="latest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </div>
+          <p class="sr" role="status"></p>
+          <div id="saved">
+            {folders.map(f=>f.links.map(({title,link,domain,created,image},i)=>(
+              <a data-owner={f.slug} hidden={f!==selected} href={link} target="_blank" rel="noopener noreferrer">
+                <span class="mark" aria-hidden="true" style={{background:tags[i%tags.length]}}>
+                  {domain[0].toUpperCase()}
+                  {image && <img src={image} width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" />}
+                </span>
+                <span class="link-name">{title}</span>
+                <span class="domain">{domain}</span>
+                <time datetime={created}>{created && date.format(new Date(created))}</time>
+              </a>
+            )))}
+          </div>
+          <p class="empty" hidden={selected.links.length>0}>No links in this folder yet.</p>
+          <div class="list-end"><button id="more">More links +</button><small id="total"></small></div>
+        </section>
+      </> : <p>No collections available yet.</p>}
+    </div>
+    <noscript><style>.bookmarks :is(.find,.shelf-bar,.list-end,select){display:none}.bookmarks #folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-bottom:3rem}</style></noscript>
+  </Canvas>
+  <Postcard/>
+  <script>
+    import {initShelf} from "./shelf";
+    if(document.querySelector("#folders")) initShelf();
+  </script>
+</body>
+</html>

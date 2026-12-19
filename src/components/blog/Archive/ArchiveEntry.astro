@@ -1,0 +1,46 @@
+---
+import Cover from "@/components/blog/Cover.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: {
+    id: string;
+    data: CollectionEntry<"blog">["data"];
+    dateLabel: string;
+    href: string;
+    topics: string[];
+    sections: { slug: string; text: string }[];
+    quote?: string;
+  };
+  index: number;
+  note?: string;
+}
+const {post: {id, data, href, dateLabel, topics, sections, quote}, index: i, note} = Astro.props;
+
+---
+<article data-id={id} data-tags={JSON.stringify(topics)}>
+  <div class="entry">
+    <a href={href}>
+      <span class="book"><Cover index={i}/></span>
+      <div>
+        <time datetime={data.date.toISOString()}>{dateLabel}{topics.length>0 && `   /   ${topics[0]}`}</time>
+        <h2>{data.title}</h2>
+        {note && <span class="note">{note}</span>}
+      </div>
+    </a>
+    <button aria-expanded="false" aria-label={`Preview ${data.title}`} aria-controls={`preview-${i}`}></button>
+  </div>
+  <div class="preview" id={`preview-${i}`} hidden>
+    <div class="spread">
+      <div>
+        <small>{quote?"From the essay":"About this post"}</small>
+        <blockquote>{quote ? `“${quote}”` : data.summary}</blockquote>
+        <a href={href}>Read from the beginning</a>
+      </div>
+      {sections.length>0 && <div>
+        <small>Jump to a section</small>
+        {sections.map((h,j)=><a href={href+"#"+h.slug}><span>0{j+1}</span>{h.text}</a>)}
+      </div>}
+    </div>
+  </div>
+</article>

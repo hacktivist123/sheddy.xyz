@@ -1,0 +1,235 @@
+@import "../../shared/TalkPlayer/watch-talk.css";
+@import "../../shared/TalkPlayer/preview-audio.css";
+#talks {
+  container: gallery / inline-size;
+  letter-spacing: -0.025em;
+  button,
+  a {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background: none;
+    border: 0;
+    text-decoration: none;
+    padding: 0;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .controls,
+  .actions,
+  .tag {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header {
+    border-top: 1px solid;
+    padding: 18px 0 24px;
+  }
+  header a { color: var(--action); font-size: var(--action-size); }
+  #name,
+  .tag,
+  .slot small {
+    font:
+      12px/1.35 ui-monospace,
+      monospace;
+    letter-spacing: 0.015em;
+  }
+  #name {
+    margin-bottom: 16px;
+    color: var(--muted);
+  }
+  .reel-window {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: pan-y pinch-zoom;
+    cursor: var(--drag, grab);
+    user-select: none;
+    -webkit-user-select: none;
+    outline-offset: 3px;
+  }
+  .reel-window:active {
+    cursor: var(--drag-active, grabbing);
+  }
+  .slot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    overflow: hidden;
+    will-change: transform;
+    container-type: inline-size;
+    color: var(--ink);
+    background: var(--tint);
+  }
+  .slot * {
+    pointer-events: none;
+  }
+  .shot,
+  .print {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .shot {
+    background: #222;
+  }
+  .shot img,
+  .shot video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 8%;
+  }
+  .shot video {
+    opacity: 0;
+  }
+  .shot video.ready {
+    opacity: 1;
+  }
+  .print {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6cqw;
+  }
+  .tag,
+  .slot small {
+    text-transform: uppercase;
+    font-size: clamp(10px, 3.7cqw, 14px);
+  }
+  .art {
+    width: 100%;
+    display: block;
+  }
+  .word {
+    font:
+      italic 23cqw/0.96 "Instrument Serif",
+      serif;
+    letter-spacing: -0.035em;
+  }
+  .slot h2 {
+    font-size: 8cqw;
+    line-height: 1.07;
+    letter-spacing: -0.048em;
+    font-weight: 460;
+    margin: 0;
+  }
+
+  .slot {
+    border-radius: 15px;
+  }
+  [data-topic="DevEx"] .shot :is(img, video) {
+    height: auto;
+    object-fit: contain;
+  }
+  [data-topic="DevEx"] .shot {
+    background: #17151c;
+  }
+  [data-topic="DevEx"] .print {
+    background: linear-gradient(transparent 36%, #17151c 51%);
+  }
+  [data-topic="Hubble"] .shot :is(img, video) {
+    object-position: 42% 10%;
+  }
+  [data-topic="Ingress"] .shot :is(img, video) {
+    object-position: 58% 10%;
+    filter: brightness(1.1);
+  }
+  .print {
+    background: linear-gradient(transparent 36%, #0a0b0b40 55%, #0a0b0bf5);
+    justify-content: flex-end;
+    gap: 3cqw;
+    color: white;
+  }
+  .art {
+    position: absolute;
+    right: 6%;
+    bottom: 24%;
+    width: 24%;
+    background: var(--tint);
+    padding: 2.4cqw;
+    transform: rotate(7deg);
+    box-shadow: 0 3px 8px #0002;
+  }
+  .word {
+    color: var(--tint);
+    font-size: 21cqw;
+  }
+  .slot h2 {
+    font-size: 6.3cqw;
+    max-width: 75%;
+    min-height: 2.14em;
+  }
+  .tag {
+    position: relative;
+    order: 3;
+    margin-top: 2cqw;
+    padding-top: 3.6cqw;
+    border-top: 1px solid #ffffff70;
+  }
+  .controls {
+    justify-content: center;
+    padding: 15px 0 8px;
+    flex-wrap: wrap;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .actions button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+  }
+  .actions .toggle {
+    background: var(--ink);
+    border-color: transparent;
+    color: var(--paper);
+  }
+  .actions svg {
+    width: 18px;
+    height: 18px;
+  }
+  .actions button:active {
+    transform: scale(0.95);
+  }
+  header a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .preview-progress {
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--tint);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  @media (hover: hover) {
+    .actions button:hover {
+      border-color: var(--ink);
+    }
+  }
+}
+#talks .slot:not([data-diff="0"]) {
+  translate: 0 var(--rise, 0px);
+  rotate: var(--lean, 0deg);
+}
+#talks .slot[data-side="-1"] {
+  rotate: calc(-1 * var(--lean, 0deg));
+}
+#talks .slot[data-diff="0"] {
+  translate: 0 calc(0.34 * var(--rise, 0px));
+  rotate: none;
+}

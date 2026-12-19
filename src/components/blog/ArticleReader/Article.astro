@@ -1,0 +1,93 @@
+---
+import BreakableText from "@/components/shared/BreakableText.astro";
+import {render, type CollectionEntry} from "astro:content";
+import {existsSync} from "node:fs";
+import Canvas from "@/layouts/Canvas.astro";
+import Cover from "@/components/blog/Cover.astro";
+import "./reader.css";
+type Post = CollectionEntry<"blog">;
+interface Props {post:Post; index:number; older?:Post; newer?:Post; preview?:boolean}
+const {post,index,older,newer,preview=false}=Astro.props;
+const recording = `/audio/articles/${post.id}.mp3`;
+const hasRecording = existsSync("public" + recording);
+const {Content,headings,remarkPluginFrontmatter}=await render(post);
+const depth = headings.some(h => h.depth === 2) ? 2 : 3;
+const sections = headings.filter(h => h.depth === depth);
+const words=post.data.title.trim().split(/\s+/);
+const count=post.id==="building-ai-agents-that-refuse-to-guess"?3:words.length>4?2:1;
+const ending=words.length>1?words.slice(-count).join(" "):"";
+const title=ending?words.slice(0,-count).join(" ")+" ":post.data.title;
+const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"long"});
+---
+    <Canvas>
+      <progress id="progress" aria-label="Reading progress" max="1" value="0"></progress>
+      <article class="reader" id="start">
+        <aside>
+          <div class="reading-tools">
+            <a href="/blog" class="back">All writing</a>
+            <button id="follow-voice" aria-label="Follow narration" hidden>Follow</button>
+            <button id="reading-toggle" hidden>
+              <svg viewBox="0 0 24 24" width="17" fill="currentColor" aria-hidden="true">
+                <path d="M6 3L21 12L6 21Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+              </svg>
+              <span>Resume</span>
+            </button>
+          </div>
+          <div class="jacket"><Cover index={index}/></div>
+          <nav hidden={!sections.length} aria-label="In this article">
+            <a class="metadata" href="#start">IN THIS ARTICLE</a>
+            {sections.map((h,i)=><a href={"#"+h.slug}><span>{String(i+1).padStart(2,"0")}</span>{h.text}</a>)}
+          </nav>
+        </aside>
+        <div class="column">
+          <header>
+            {preview && <div class="front"><Cover index={index}/></div>}
+            <div class="metadata">{date}　/　{remarkPluginFrontmatter.minutesRead}{post.data.tags.slice(0,1).map(tag=><a href={"/blog?topic="+encodeURIComponent(tag)}>　/　{tag}</a>)}</div>
+            <h1><BreakableText text={title} />{ending && <i><BreakableText text={ending} /></i>}</h1>
+            {preview && <div class="margin-note subtitle">When to stop and ask</div>}
+            <div class="audio-home"></div>
+            <div class="player" hidden>
+              {hasRecording && <audio id="narration" hidden preload="none" src={recording}></audio>}
+              {preview && <div class="album"><div><Cover index={index}/></div><span>LISTEN　/　11 MIN<i>The essay</i></span></div>}
+              <button id="play" aria-label="Play article">
+                <svg viewBox="0 0 24 24" width="22" fill="currentColor" aria-hidden="true">
+                  <path d="M6 3L21 12L6 21Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+                </svg>
+              </button>
+              <div class="track">
+                <label for="seek" class="margin-note">Listen to this article</label>
+                <div class="wave" aria-hidden="true"></div>
+                <input type="range" min="0" value="0" id="seek" aria-label="Article position"/>
+              </div>
+              <button id="settings" popovertarget="voice-panel" aria-label="1×, voice and playback settings">1×</button>
+              <div popover id="voice-panel" role="dialog" aria-label="Playback settings">
+                <div class="panel-title"><strong>Reading voice</strong><button popovertarget="voice-panel" popovertargetaction="hide" aria-label="Close settings">×</button></div>
+                <div id="voices" role="group" aria-label="Reading voice"></div>
+                <div class="speeds">
+                  <div class="control-label">Speed <output id="speed-text">1×</output></div>
+                  <div id="rates">{[0.75,1,1.25,1.5,1.75,2].map(n=><button value={n} aria-pressed={n===1}>{n}×</button>)}</div>
+                </div>
+                <div><label class="control-label" for="volume">Volume <output id="volume-text">80%</output></label>
+                <input type="range" id="volume" min="0" max="1" step=".05" value=".8"/></div>
+              </div>
+            </div>
+            <output id="notice" role="status"></output>
+            {preview && <a class="quiet-back" href="/blog">All writing</a>}
+            <select hidden={!sections.length} class="chapters" aria-label="Jump to a section">
+              <option value="start">In this article</option>
+              {sections.map(h=><option value={h.slug}>{h.text}</option>)}
+            </select>
+          </header>
+          <div class="prose"><Content /></div>
+          {!preview && post.data.tags.length > 1 && <div class="article-tags">
+            {post.data.tags.map(tag=><a href={"/blog?topic="+encodeURIComponent(tag)}>{tag}</a>)}
+          </div>}
+          {!preview && <div class="more-writing">
+            {older && <a href={"/blog/"+older.id}><span class="metadata">OLDER</span>{older.data.title}</a>}
+            {newer && <a href={"/blog/"+newer.id}><span class="metadata">NEWER</span>{newer.data.title}</a>}
+          </div>}
+          <footer><a href="/blog">All writing</a><a href="#start">Back to top</a></footer>
+        </div>
+      </article>
+    </Canvas>
+<script>import "./reader";</script>

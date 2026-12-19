@@ -1,0 +1,52 @@
+:is(#talks .slot .tag, .talk-page .poster .meta) {
+  position: relative;
+  gap: 6px;
+
+  .runtime { margin-left: auto; }
+  a.watch-talk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: end;
+    gap: .48em;
+    min-height: 44px;
+    margin-block: -13px;
+    white-space: nowrap;
+    text-transform: none;
+    font: 520 clamp(13px, 4.2cqw, 17px)/1.2 var(--sans);
+    letter-spacing: -.025em;
+    color: white;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .watch-talk::before {
+    content: "";
+    width: .65em;
+    height: .77em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .watch-talk:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .runtime { position: absolute; right: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .runtime, .watch-talk { transition: opacity 160ms ease-out; }
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(#talks .slot, .talk-page .poster):not(:hover):not(:focus-within) .watch-talk,
+  :is(#talks .slot, .talk-page .poster):is(:hover, :focus-within) .runtime {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  @container (max-width: 310px) {
+    :is(#talks .slot .tag, .talk-page .poster .meta) .runtime { display: none; }
+  }
+}

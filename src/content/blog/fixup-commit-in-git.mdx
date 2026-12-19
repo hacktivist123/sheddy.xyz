@@ -7,6 +7,8 @@ summary: "Learn how to update a commit with a local file change using a fixup co
 tags: ['Git']
 ---
 
+import FixupHistory from "@/components/blog/Figures/FixupHistory.astro";
+
 
 
 You can ammend a remote commit with a file change in your local repository by running this command:
@@ -21,8 +23,10 @@ git --no-pager rebase -i --autosquash <commit-hash>
 
 This command sequence will:
 1. Stage the specific file you want to add to the target commit
-2. Create a fixup commit that will be merged into the target commit
+2. Create a [fixup commit](https://git-scm.com/docs/git-commit) that will be merged into the target commit
 3. Start an interactive rebase that will automatically squash the fixup commit into the target commit
+
+<FixupHistory />
 
 Save the changes and force push.
 

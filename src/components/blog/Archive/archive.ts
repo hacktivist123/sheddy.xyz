@@ -1,0 +1,227 @@
+import { gsap } from "gsap";
+import { motionOK } from "@/lib/motion";
+
+const archive = document.querySelector<HTMLElement>(".archive")!;
+const find = <E extends Element = HTMLElement>(selector: string) =>
+  archive.querySelector<E>(selector)!;
+const list = find(".entries");
+const later = find<HTMLTemplateElement>("#later-posts");
+const rows = [...list.children, ...later.content.children] as HTMLElement[];
+const topics = [...archive.querySelectorAll<HTMLElement>("[data-topic]")];
+const search = find<HTMLInputElement>(".search input");
+const menu = find("#topics");
+const trigger = find("[popovertarget]");
+const picker = find<HTMLInputElement>("#topics input");
+const order = find("#order");
+const count = find("output");
+const years = count.dataset.years;
+const number = new Intl.NumberFormat("en-GB", { minimumIntegerDigits: 2 });
+const more = find("#more");
+const params = new URLSearchParams(location.search);
+const size = Number(list.dataset.pageSize);
+let limit = Math.max(size, Number(params.get("limit")) || size);
+let ascending = params.get("order") === "oldest";
+let topic =
+  topics.find(
+    (t) =>
+      t.dataset.topic!.toLowerCase() === params.get("topic")?.toLowerCase(),
+  )?.dataset.topic || "All";
+let current: HTMLElement | null = null;
+search.value = params.get("q") || "";
+
+function save() {
+  const url = new URL(location.href);
+  for (const [key, value] of Object.entries({
+    topic: topic !== "All" && topic,
+    q: search.value,
+    order: ascending && "oldest",
+    limit: limit > size && limit,
+    preview: current?.dataset.id,
+  })) {
+    if (value) url.searchParams.set(key, String(value));
+    else url.searchParams.delete(key);
+  }
+  history.replaceState(history.state, "", url);
+}
+
+function toggle(row: HTMLElement, open: boolean, animate = true) {
+  const panel = row.querySelector<HTMLElement>(".preview")!;
+  const entry = row.querySelector<HTMLElement>(".entry")!;
+  const height = entry.offsetHeight;
+  gsap.killTweensOf([entry, panel]);
+  row.classList.toggle("open", open);
+  entry.querySelector("button")!.setAttribute("aria-expanded", String(open));
+  panel.inert = !open;
+  if (panel.hidden) gsap.set(panel, { height: 0, opacity: 0 });
+  panel.hidden = false;
+  const timing = {
+    duration: animate && motionOK() ? 0.3 : 0,
+    ease: "power3.out",
+  };
+  gsap.fromTo(
+    entry,
+    { height },
+    { ...timing, height: "auto", clearProps: "height" },
+  );
+  gsap.to(panel, {
+    ...timing,
+    height: open ? "auto" : 0,
+    opacity: open ? 1 : 0,
+    onComplete() {
+      panel.hidden = !open;
+      if (open) panel.style.height = "auto";
+    },
+  });
+}
+
+function show(row: HTMLElement, animate = true) {
+  const previous = current;
+  current = previous === row ? null : row;
+  const above = previous && current && previous.offsetTop < current.offsetTop;
+  const top = above ? row.getBoundingClientRect().top : 0;
+  if (previous) toggle(previous, false, animate && !above);
+  if (above)
+    window.scrollBy({
+      top: row.getBoundingClientRect().top - top,
+      behavior: "instant",
+    });
+  if (current) toggle(current, true, animate);
+  save();
+}
+
+const entries = rows.map((row) => {
+  const tags = JSON.parse(row.dataset.tags!) as string[];
+  return {
+    row,
+    tags,
+    text: [row.querySelector<HTMLElement>("h2")!.textContent, ...tags]
+      .join(" ")
+      .toLowerCase(),
+  };
+});
+
+list.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+  const row = event.target.closest(".entry button")?.closest("article");
+  if (row) show(row);
+});
+
+function refresh(reset = true) {
+  if (reset) {
+    if (current) show(current, false);
+    limit = size;
+  }
+  const q = search.value.trim().toLowerCase();
+  const filtered = topic !== "All" || !!q;
+  const matches = entries.filter(({ tags, text }) =>
+    (topic === "All" || tags.includes(topic)) && text.includes(q)
+  );
+  if (ascending) matches.reverse();
+  const total = matches.length;
+  const visible = matches.slice(0, limit).map(({ row }) => row);
+  list.replaceChildren(...visible);
+  for (const button of topics)
+    button.setAttribute("aria-pressed", String(topic === button.dataset.topic));
+  trigger.classList.toggle(
+    "active",
+    !!menu.querySelector<HTMLElement>("[aria-pressed=true]")!,
+  );
+  const suffix = topic !== "All" ? topic : q ? "Search" : years;
+  count.textContent =
+    number.format(total) +
+    " " +
+    (filtered ? "result" : "post") +
+    (total === 1 ? "" : "s") +
+    (suffix ? `   /   ${suffix}` : "");
+  order.textContent = filtered
+    ? "Clear filter"
+    : ascending
+      ? "Oldest first ↑"
+      : "Newest first ↓";
+  more.hidden = total <= limit;
+  find("#empty").hidden = total !== 0 || !rows.length;
+  save();
+}
+
+function choose(value: string) {
+  topic = value;
+  if (menu.matches(":popover-open")) menu.hidePopover();
+  refresh();
+}
+topics.forEach(
+  (button) => (button.onclick = () => choose(button.dataset.topic!)),
+);
+function reset() {
+  search.value = "";
+  choose("All");
+}
+find<HTMLButtonElement>("#empty button").onclick = () => {
+  reset();
+  search.focus();
+};
+order.onclick = () => {
+  if (topic !== "All" || search.value.trim()) return reset();
+  ascending = !ascending;
+  refresh();
+};
+more.onclick = () => {
+  const first = list.childElementCount;
+  limit += size;
+  refresh(false);
+  list.children[first]?.querySelector("a")?.focus({ preventScroll: true });
+};
+search.oninput = () => refresh();
+const filterTopics = () => {
+  const options = menu.querySelectorAll("button");
+  for (const option of options)
+    option.hidden = !option.textContent
+      .toLowerCase()
+      .includes(picker.value.trim().toLowerCase());
+  menu.querySelector("p")!.hidden = [...options].some((o) => o.offsetWidth);
+};
+picker.oninput = filterTopics;
+function place() {
+  if (!menu.matches(":popover-open")) return;
+  const rect = trigger.getBoundingClientRect();
+  menu.style.left =
+    Math.min(
+      innerWidth - menu.offsetWidth - 14,
+      Math.max(14, rect.right - menu.offsetWidth),
+    ) + "px";
+  menu.style.top =
+    (rect.bottom + menu.offsetHeight + 12 > innerHeight
+      ? Math.max(8, rect.top - menu.offsetHeight - 8)
+      : rect.bottom + 8) + "px";
+}
+menu.addEventListener("beforetoggle", (event) => {
+  if (event.newState === "open") picker.value = "";
+});
+menu.addEventListener("toggle", () => {
+  if (!menu.matches(":popover-open")) return;
+  filterTopics();
+  place();
+  picker.focus({ preventScroll: true });
+});
+window.addEventListener("resize", place);
+window.addEventListener("scroll", place, { passive: true });
+document.addEventListener("keydown", (e) => {
+  if (
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    document.querySelector<HTMLElement>(":modal") ||
+    menu.matches(":popover-open") ||
+    document.body.classList.contains("composing")
+  )
+    return;
+  if (e.key === "Escape") {
+    if (e.target === search && search.value) return;
+    if (current) {
+      current.querySelector("button")!.focus({ preventScroll: true });
+      show(current);
+    } else search.blur();
+  }
+});
+const initial = rows.find((row) => row.dataset.id === params.get("preview"));
+refresh(false);
+if (initial && list.contains(initial)) show(initial, false);

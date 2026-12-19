@@ -1,0 +1,101 @@
+<figure id="fixup-history">
+  <figcaption>Which commit needs the correction?</figcaption>
+  <div class="history">
+    <div class="commit">
+      <span>A</span>
+      <div>Add search</div>
+      <button type="button" aria-label="Fix up A, Add search">Fix up A</button>
+    </div>
+    <div class="commit">
+      <span>B</span>
+      <div>Style results</div>
+      <button type="button" aria-label="Fix up B, Style results">Fix up B</button>
+    </div>
+    <div class="commit fixup" hidden>
+      <span>+</span>
+      <code></code>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button type="button" id="squash" hidden>Rebase with autosquash</button>
+    <button type="button" id="restart" hidden>Start over</button>
+  </div>
+  <output aria-live="polite">One staged change, two commits.</output>
+</figure>
+<script>
+  const graph = document.querySelector<HTMLElement>("#fixup-history")!;
+  const [a,b,correction] = graph.querySelectorAll<HTMLElement>(".commit");
+  const buttons = graph.querySelectorAll<HTMLButtonElement>(".commit button");
+  const squash = graph.querySelector<HTMLButtonElement>("#squash")!;
+  const restart = graph.querySelector<HTMLButtonElement>("#restart")!;
+  const note = graph.querySelector("output")!;
+  const firstNote = note.textContent;
+  let target = a;
+  for (const [index, button] of buttons.entries()) {
+    button.onclick = () => {
+      target = index === 0 ? a : b;
+      correction.querySelector("code")!.textContent = "fixup! " + target.querySelector("div")!.textContent;
+      target.classList.add("target");
+      buttons.forEach(item => item.hidden = true);
+      correction.hidden = squash.hidden = restart.hidden = false;
+      note.textContent = "The correction is a separate commit at the tip of the branch.";
+      squash.focus({preventScroll:true});
+    };
+  }
+  squash.onclick = () => {
+    squash.hidden = correction.hidden = true;
+    if (target === a) a.querySelector("span")!.textContent = "A′";
+    b.querySelector("span")!.textContent = "B′";
+    note.textContent = target === a
+      ? "A absorbs the correction. Git replays B on top of A′, so both IDs change."
+      : "B absorbs the correction. A keeps its original ID.";
+    restart.focus({preventScroll:true});
+  };
+  restart.onclick = () => {
+    squash.hidden = restart.hidden = correction.hidden = true;
+    target.classList.remove("target");
+    a.querySelector("span")!.textContent = "A";
+    b.querySelector("span")!.textContent = "B";
+    buttons.forEach(item => item.hidden = false);
+    note.textContent = firstNote;
+    buttons[target === a ? 0 : 1].focus({preventScroll:true});
+  };
+</script>
+<style>
+  figure { margin: 34px 0; color: var(--ink); }
+  figcaption { font: 500 23px/1.2 var(--sans); letter-spacing: -.04em; }
+  .history { margin: 12px 0; }
+  .commit { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; font-size: 17px; }
+  .commit[hidden] { display: none; }
+  .commit:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: -50%;
+    height: 100%;
+    width: 2px;
+    background: #abb7ae;
+  }
+  .commit span {
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #abb7ae;
+    border-radius: 50%;
+    background: var(--paper);
+    font: 16px var(--mono);
+    z-index: 1;
+  }
+  .target span, .fixup span { background: var(--blue); color: var(--paper); border-color: var(--blue); }
+  .target div { font-weight: 550; }
+  .fixup code { font: 15px/1.5 var(--mono); color: var(--blue); }
+  button { min-height: 44px; font: 550 16px var(--sans); color: var(--action); }
+  .commit button { margin-left: auto; flex: none; text-decoration: underline; text-underline-offset: 4px; }
+  button:hover { color: var(--blue); }
+  .toolbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  #squash { background: var(--action); color: var(--paper); padding-inline: 14px; border-radius: 9px; }
+  output { display: block; color: var(--blue); font: 24px/1.15 var(--hand); margin-top: 12px; }
+</style>

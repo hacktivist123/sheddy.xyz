@@ -8,13 +8,13 @@ tags:
   - Go
 ---
 
-### Introduction
+## Introduction
 
 Go is a statically typed, compiled language with an emphasis on easy concurrency and network services. Many software engineering teams today use Go for the backend of their web applications because it is efficient, fast, simple and reliable.
 
 In today's blog post, which is part of the 7 days of Platform.sh series, I will be discussing how Platform.sh supports Go developers to deploy their projects with ease.
 
-### How does Platform.sh provide support for Go?
+## How does Platform.sh provide support for Go?
 
 Platform.sh provides support for developers to build, run and scale Go applications. Platform.sh is equipped with a toolbox for Go developers that includes building sites and apps faster with native support for Go modules, Instant staging environments for continuous deployments, easy upgrading of Go versions without any add-ons or management. Platform.sh sees Go as a first-class citizen amongst it's stack of language support.
 
@@ -30,7 +30,7 @@ For the steps below, you will need:
 
 - The [Platform.sh CLI](https://docs.platform.sh/gettingstarted/introduction/template/cli-install.html) installed on your machine.
 
-### Connecting to the Platform.sh Account From the CLI & Creating a New Project
+## Connecting to the Platform.sh Account From the CLI & Creating a New Project
 
 After installing the Platform.sh CLI, the next thing to do is to connect the Platform.sh account with the CLI by running the following command in my terminal:
 
@@ -48,7 +48,7 @@ platform project:create
 
 An interactive input will be displayed asking for various information concerning your project, select the default values and in the plan section choose any play type. After that, your project will be created.
 
-### Setting up a Simple Go Application for Deployment on Platform.sh
+## Setting up a Simple Go Application for Deployment on Platform.sh
 
 To deploy a Go application on Platform.sh, there are a few steps required. In this section, I'll be deploying an[ application](https://github.com/platformsh-templates/golang) that is also a Platform.sh template to showcase how painless it is to deploy your Go applications on Platform.sh.
 
@@ -192,7 +192,7 @@ In this part of the config, configurations are specified to route the requests f
 
 Now that the application has been configured and all the necessary files have been added, all we need to do is to push the application.
 
-### Deploying The Go Application on Platform.sh
+## Deploying The Go Application on Platform.sh
 
 Now that we are done setting up the Go application for deployment, we need to deploy it. To deploy to Platform.sh all we need to do is to run the following commands:
 
@@ -212,6 +212,6 @@ platform url
 
 Asides just deploying, now we can add a custom domain to our Go application, create crons to update our application at certain times, and add a frontend of our choice to the application.
 
-### Conclusion
+## Conclusion
 
 Platform.sh supports a wide range of languages and frameworks to meet the deployment and hosting needs of every developer. In this blog post, I briefly discussed what Go is, how Platform.sh supports Go developers in deploying their applications and finally I took a simple Go application and demonstrated how to deploy it on Platform.sh. On the final day of the series, I will be discussing fleets & source operations in Platform.sh.

@@ -1,0 +1,53 @@
+---
+import "./masthead.css";
+import ThemeToggle from "@/components/shared/ThemeToggle/ThemeToggle.astro";
+import Signature from "@/components/shared/Signature.astro";
+const current = (href: string) => Astro.url.pathname === href || Astro.url.pathname.startsWith(href + "/");
+const links = [
+  ["/work", "Work", "what I build"],
+  ["/blog", "Writing", "field notes"],
+  ["/talks", "Talks", "on stage"],
+  ["/about", "About", "a little more"],
+  ["/uses", "Uses", "on my desk"],
+];
+---
+<header class="mast">
+<a class="brand" href="/" aria-label="Sheddy, home"><Signature /></a>
+<nav aria-label="Portfolio">
+  {links.map(([href, name, note]) => (
+    <a href={href} aria-current={current(href) ? "page" : undefined}>{name}<span aria-hidden="true">
+      <svg viewBox="0 0 85 15"><path d="M3 10Q38 0 81 6 Q52 6 18 13" /></svg>
+      {note}
+    </span></a>
+  ))}
+</nav>
+<button id="open-index" aria-haspopup="dialog" aria-controls="site-index">Index <span aria-hidden="true">＋</span></button>
+<div class="mast-tools">
+<button id="sound" type="button" aria-label="Sound" aria-pressed="false" aria-describedby="sound-tip">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class="sound-muted">
+      <path d="M3 3l18 18M8 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4l5 4v-6M10.4 7.1 13 5v4.7M17 9a5 5 0 0 1 .9 5"/>
+    </g>
+    <g class="sound-playing">
+      <path d="M3 10a1 1 0 0 1 1-1h4l5-4v14l-5-4H4a1 1 0 0 1-1-1z"/>
+      <path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6a8.5 8.5 0 0 1 0 12"/>
+    </g>
+  </svg>
+  <span id="sound-tip" role="tooltip">Sound off</span>
+</button>
+<ThemeToggle />
+</div>
+</header>
+<dialog id="site-index" aria-label="Portfolio index">
+  <form method="dialog"><button>Close <span aria-hidden="true">×</span></button></form>
+  {links.map(([href, name, note]) => (
+    <a href={href} aria-current={current(href) ? "page" : undefined}>{name}<span aria-hidden="true">{note}</span></a>
+  ))}
+</dialog>
+<span id="page-content" tabindex="-1">Main content</span>
+
+<script>
+  import "./masthead";
+  import { enableSound } from "./sound";
+  enableSound();
+</script>

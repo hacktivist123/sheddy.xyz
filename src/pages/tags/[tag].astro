@@ -1,57 +1,39 @@
 ---
-import { getCollection } from "astro:content";
-import PostList from "../../components/PostList.astro";
-import Layout from "../../layouts/Layout.astro";
-
-export async function getStaticPaths() {
-	const allPosts = await getCollection("blog", ({ data }) => !data.draft);
-
-	const uniqueTags = [
-		...new Set(allPosts.flatMap((post) => post.data.tags || [])),
-	];
-
-	return uniqueTags.map((tag) => {
-		const filteredPosts = allPosts.filter((post) =>
-			post.data.tags?.includes(tag),
-		);
-		const sortedPosts = filteredPosts.sort(
-			(a, b) => b.data.date.getTime() - a.data.date.getTime(),
-		);
-
-		return {
-			params: { tag },
-			props: { posts: sortedPosts },
-		};
-	});
+import {getTopics,formats,count,type Topic} from "../../data/topics";
+import {topicInitial} from "@/components/topics/TopicIndex/initial";
+import BreakableText from "@/components/shared/BreakableText.astro";
+import Page from "@/components/topics/TopicIndex/Page.astro";
+import Results from "@/components/topics/TopicIndex/Results.astro";
+export async function getStaticPaths(){
+  return (await getTopics()).flatMap(topic => {
+    // Write the canonical spelling first on case-insensitive build volumes.
+    const preferred = decodeURIComponent(topic.href.slice("/tags/".length));
+    return [preferred, ...topic.aliases.filter(tag => tag !== preferred)].map(tag => ({
+      params: { tag }, props: { topic },
+    }));
+  });
 }
-
-const { tag } = Astro.params;
-const { posts } = Astro.props;
+interface Props { topic:Topic }
+const {topic}=Astro.props
 ---
-
-<Layout title={`Tag: ${tag} - Shedrack Akintayo`}>
-  <div class="mx-auto px-4 py-16 sm:py-24" style="max-width: var(--w-page)">
-    <header class="mb-12">
-      <p class="meta">Tag</p>
-      <h1 class="mt-4 font-heading">
-        #{tag}
-      </h1>
-      <p class="mt-4 text-muted-foreground">
-        {posts.length} post{posts.length === 1 ? '' : 's'} tagged with "{tag}"
-      </p>
-    </header>
-
-    <section class="py-8">
-      <PostList posts={posts} />
-    </section>
-
-    <div class="mt-12 pt-8 border-t border-border">
-      <a 
-        href="/tags" 
-        class="text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        ← View all tags
-      </a>
-    </div>
+<Page title={topic.name+" · Topics"} href={topic.href} description={`Explore ${topic.name} with Shedrack Akintayo. ${formats.flatMap(f => topic[f]).slice(0, 2).map(item => item.title).join(" · ")}`}>
+  <div id="detail">
+    <a class="return" href="/tags">‹　All topics</a>
+    <header><h1><i>{topicInitial(topic.name)} /</i> <BreakableText text={topic.name} /></h1></header>
+    {count(topic) > 0 ? <>
+      <nav aria-label="Filter by format">
+        <button data-filter="All" aria-pressed="true">All {count(topic)}</button>
+        {formats.map(f=>topic[f].length>0 && <button data-filter={f} aria-pressed="false">{f} {topic[f].length}</button>)}
+      </nav>
+      <Results topic={topic}/>
+    </> : <p>No posts, talks or projects for this topic yet.</p>}
   </div>
-</Layout>
+</Page>
+<script>
+  const buttons=document.querySelectorAll<HTMLButtonElement>("#detail [data-filter]")
+  buttons.forEach(btn=>btn.onclick=()=>{
+    const format=btn.dataset.filter
+    buttons.forEach(b=>b.setAttribute("aria-pressed",String(btn===b)))
+    document.querySelectorAll<HTMLElement>("#detail [data-format]").forEach(s=>s.hidden=format!=="All" && s.dataset.format!==format)
+  })
+</script>

@@ -1,0 +1,81 @@
+---
+import ArchiveSearch from "@/components/shared/ArchiveSearch.astro";
+import { getCollection, render } from "astro:content";
+import Cover from "@/components/blog/Cover.astro";
+import ArchiveEntry from "./ArchiveEntry.astro";
+import "./archive.css";
+
+const notes: Record<string,string> = {
+  "how-i-use-grok-bot":"One job per bot",
+  "building-ai-agents-that-refuse-to-guess":"When to stop and ask",
+  "how-i-self-host-gbrain-for-multiple-coding-agents":"One shared memory",
+  "building-a-simple-mcp-sandbox-for-poke":"A safer place to test",
+  "best-practices-for-writing-agent-skills":"Small skills that travel",
+  "moving-codex-app-history":"Taking context with me",
+  "how-i-run-openclaw-behind-traefik-and-tailscale-in-my-homelab":"Behind the proxy",
+  "how-i-actually-work-with-ai-opencode-antigravity-codex":"My daily setup"
+};
+const posts = (await getCollection("blog", p=>!p.data.draft)).sort((a,b)=>+b.data.date - +a.data.date);
+const primary = ["AI","Go","Homelab","Kubernetes"];
+const tags = new Map(primary.map(t=>[t.toLowerCase(),t]));
+const dateFormat = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const archive = await Promise.all(posts.map(async post=>{
+  const {id, data} = post;
+  const topics = data.tags.map(t=>{
+    const key = t.trim().toLowerCase();
+    if (!tags.has(key)) tags.set(key,t.trim());
+    return tags.get(key)!;
+  });
+  const {headings} = await render(post);
+  const sections = headings.filter(h=>h.depth<=3).slice(0,3);
+  const prose = (post.body || "").replace(/```[\s\S]*?```/g,"").split(/\n\s*\n/)
+    .map(p=>p.trim().replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[*`]/g,"").replace(/\s+/g," "))
+    .filter(p=>/^[A-Z].*[.!?]$/.test(p) && !/[<>{}\[\]]|https?:/.test(p) && p.length>=55 && p.length<230);
+  const quote = prose.find(p=>p.startsWith("The agent knew how to act")) || prose[0];
+  return {id, data, topics, sections, quote, dateLabel:dateFormat.format(data.date), href:"/blog/"+id};
+}));
+const pageSize = 8;
+const later = archive.slice(pageSize);
+const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
+const lastYear = posts[0]?.data.date.getUTCFullYear();
+const years = firstYear === lastYear ? String(firstYear ?? "") : `${firstYear}–${lastYear}`;
+const extra = [...tags.values()].filter(t=>!primary.includes(t)).sort((a,b)=>a.localeCompare(b));
+---
+<section class="archive" aria-labelledby="archive-title">
+  <header>
+    <h1 id="archive-title">My <span class="pair"><Cover index={0}/><Cover index={1}/></span> <i>writing.</i></h1>
+    <p>Field notes on building software.</p>
+  </header>
+  <div class="tools" hidden={!posts.length}>
+    <div class="topics" role="group" aria-label="Topics">
+      {["All",...primary].map(t=><button data-topic={t} aria-pressed={t==="All"}>{t}</button>)}
+      <button popovertarget="topics" aria-label="More topics"><span>More </span>+</button>
+      <div popover="auto" id="topics">
+        <input type="search" aria-label="Find a topic" placeholder="Find a topic…" />
+        <a href="/tags" style="display:block;padding:10px;color:var(--action)">Browse the topic index ›</a>
+        {["Kubernetes",...extra].map(t=><button data-topic={t} aria-pressed="false">{t}</button>)}
+        <p hidden>No matching topics</p>
+      </div>
+    </div>
+    <ArchiveSearch noun="posts" count={posts.length} />
+  </div>
+  <div class="stats" hidden={!posts.length}>
+    <output aria-live="polite" data-years={years}>{posts.length.toLocaleString("en-GB")} {posts.length === 1 ? "post" : "posts"}{years && ` / ${years}`}</output>
+    <button id="order">Newest first ↓</button>
+  </div>
+  <div class="entries" data-page-size={pageSize}>
+    {archive.slice(0, pageSize).map((post,i)=><ArchiveEntry post={post} index={i} note={notes[post.id]} />)}
+  </div>
+  <template id="later-posts">
+    {later.map((post,i)=><ArchiveEntry post={post} index={i+pageSize} note={notes[post.id]} />)}
+  </template>
+  <noscript>
+    {later.map(post=><article><div class="entry"><a href={post.href}><h2>{post.data.title}</h2></a></div></article>)}
+  </noscript>
+  {!posts.length && <p>No posts published yet.</p>}
+  <p id="empty" hidden>No posts match your search. <button>Clear filters</button></p>
+  <footer><button id="more" hidden={!later.length}>More posts</button><a href="/feed.xml">RSS</a></footer>
+</section>
+<script>
+  import "./archive";
+</script>

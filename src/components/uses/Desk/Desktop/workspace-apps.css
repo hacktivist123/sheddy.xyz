@@ -1,0 +1,547 @@
+.win.native {
+  container-type: inline-size;
+  background: #ffffffdf;
+  backdrop-filter: blur(30px) saturate(1.5);
+  border-radius: 20px;
+  color: #232427;
+  font:
+    13px -apple-system,
+    BlinkMacSystemFont,
+    Geist,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.win.native:not(.full) {
+  width: min(81%, 818px);
+}
+.native .titlebar {
+  height: 49px;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  padding: 0 15px;
+  gap: 16px;
+}
+.native .lights {
+  gap: 7px;
+}
+.native .lights button {
+  width: 12px;
+  height: 12px;
+}
+.tools,
+.pill,
+.lookup,
+.tools button,
+.native aside button,
+.note-list small,
+.path,
+.checks label {
+  display: flex;
+  align-items: center;
+}
+.tools {
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+.native svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.tools strong {
+  margin-right: auto;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tools button {
+  width: 31px;
+  height: 30px;
+  justify-content: center;
+  border-radius: 18px;
+}
+.tools button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.pill,
+.tools > button,
+.lookup {
+  background: #ffffffb0;
+  border: 1px solid #00000009;
+  border-radius: 24px;
+  box-shadow: 0 1px 4px #252b3612;
+}
+.tools button:enabled:hover,
+.tools button[aria-pressed="true"] {
+  background: #22263012;
+}
+.lookup {
+  gap: 5px;
+  cursor: text;
+  color: #777b83;
+  padding: 0 9px;
+  height: 31px;
+}
+.lookup input {
+  width: 98px;
+  min-width: 0;
+  outline: 0;
+  background: none;
+  border: none;
+  font-size: 12px;
+}
+.lookup:focus-within {
+  box-shadow: 0 0 0 2px #398df977;
+}
+.native .content {
+  flex-direction: row;
+  overflow: hidden;
+}
+.native aside,
+.note-list {
+  flex: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0 5px 5px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #ffffff75;
+  width: 159px;
+}
+.native aside small,
+.note-list > small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #676970;
+  display: block;
+  padding: 5px 8px;
+}
+.native aside button {
+  width: 100%;
+  gap: 8px;
+  text-align: left;
+  padding: 8px;
+  border-radius: 9px;
+  font-weight: 500;
+}
+.native aside button:hover {
+  background: #00000009;
+}
+.native aside [aria-pressed="true"] {
+  color: #006ad8;
+  background: #1527440c;
+}
+.native .browser,
+.sheet {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  border-radius: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+}
+.items {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 10px;
+}
+.icons-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  align-content: start;
+  gap: 10px 5px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+.item img {
+  width: 61px;
+  height: 61px;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 9px;
+}
+.item span {
+  padding: 2px 5px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.item:focus {
+  outline: none;
+}
+.item:focus img,
+.item:hover img {
+  background: #212a3b0e;
+}
+.icons-view .item {
+  flex-direction: column;
+  gap: 4px;
+}
+.icons-view small {
+  display: none;
+}
+.icons-view .item:focus span,
+.list-view .item:focus {
+  background: #1878ed;
+  color: white;
+}
+.list-view .item {
+  width: 100%;
+  text-align: left;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.list-view .item:nth-child(odd):not(:focus) {
+  background: #00000009;
+}
+.list-view img {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+.list-view small {
+  margin-left: auto;
+  opacity: 0.75;
+}
+.path {
+  font-size: 11px;
+  gap: 6px;
+  padding: 8px 13px;
+  border-top: 1px solid #0001;
+  color: #606269;
+}
+.path span {
+  margin-left: auto;
+}
+.path button:hover,
+.source-link:hover {
+  text-decoration: underline;
+}
+.note-list {
+  width: 206px;
+  background: #ffffff90;
+}
+.note-list button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border-radius: 10px;
+}
+.note-list :is(span, strong) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note-list span,
+.note-list small {
+  font-size: 12px;
+  color: #5a5b60;
+  margin-top: 4px;
+  gap: 4px;
+}
+.note-list small svg {
+  width: 13px;
+  height: 13px;
+}
+.note-list button[aria-pressed="true"] {
+  background: #191b2414;
+}
+.note-list button:focus,
+.note-list button:active {
+  background: #ffdc78;
+  outline: none;
+}
+.note-list button:hover:not([aria-pressed="true"]) {
+  background: #20202a09;
+}
+.sheet {
+  padding: 16px 23px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sheet small {
+  color: #767679;
+  text-align: center;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.sheet > input,
+.sheet textarea {
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0;
+  width: 100%;
+  resize: none;
+  caret-color: #b27c00;
+}
+.sheet > input {
+  font-size: 21px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  flex: none;
+}
+.sheet textarea {
+  flex: 1;
+  min-height: 94px;
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    Geist,
+    sans-serif;
+  margin: 10px 0;
+  user-select: text;
+}
+.checks label {
+  cursor: pointer;
+  gap: 8px;
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+.checks input[type="checkbox"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  border: 1.5px solid #b9b9bd;
+  border-radius: 50%;
+  flex: none;
+  cursor: pointer;
+}
+.checks input[type="checkbox"]:checked {
+  background: #e9ac13;
+  border-color: #e9ac13;
+  color: white;
+  text-align: center;
+}
+.checks input[type="checkbox"]:checked:after {
+  content: "✓";
+  font-weight: 700;
+  font-size: 12px;
+}
+.checks label:has(:checked) {
+  color: #757579;
+}
+.source-link {
+  color: #976600;
+  text-align: left;
+  align-self: flex-start;
+  font-weight: 500;
+}
+@container (max-width:690px) {
+  .lookup input {
+    width: 60px;
+  }
+  .native aside {
+    width: 134px;
+  }
+  .note-list {
+    width: 170px;
+  }
+  .folders:not([hidden]) + .note-list {
+    display: none;
+  }
+  .tools {
+    gap: 5px;
+  }
+}
+@container (max-width:519px) {
+  .native .titlebar {
+    gap: 7px;
+    padding: 0 10px;
+  }
+  .native .lights {
+    gap: 4px;
+  }
+  .native .lights button {
+    width: 10px;
+    height: 10px;
+  }
+  .native .tools strong {
+    font-size: 12px;
+    flex: 1;
+  }
+  .tools button {
+    width: 28px;
+  }
+  .lookup {
+    padding: 0 7px;
+  }
+  .lookup input {
+    width: 1px;
+    padding: 0;
+  }
+  .lookup:focus-within {
+    position: absolute;
+    inset: 5px 8px 5px 66px;
+    background: white;
+    height: auto;
+    z-index: 1;
+  }
+  .lookup:focus-within input {
+    flex: 1;
+  }
+  .native .content {
+    flex-direction: column;
+  }
+  .native aside {
+    display: flex;
+    width: auto;
+    padding: 2px;
+    overflow-x: auto;
+    margin: 0 5px 4px;
+  }
+  .native aside button {
+    flex: none;
+    width: auto;
+    padding: 7px 9px;
+  }
+  .native aside small,
+  .note-list,
+  .choosing .sheet {
+    display: none;
+  }
+  .choosing .note-list {
+    display: block;
+    width: auto;
+  }
+  .sheet {
+    padding: 12px 16px;
+  }
+  .sheet > input {
+    font-size: 18px;
+  }
+  .icons-view {
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  }
+  .item img {
+    width: 51px;
+    height: 51px;
+  }
+  .browser {
+    min-height: 0;
+  }
+  .path {
+    font-size: 10px;
+    gap: 3px;
+  }
+}
+
+.checks div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 9px;
+}
+.checks input[type="text"] {
+  border: 0;
+  outline: 0;
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+}
+.checks input:checked + input {
+  color: #78787c;
+  text-decoration: line-through;
+}
+@container (max-width:600px) {
+  .win.native:not(.full) {
+    width: calc(100% - 12px);
+  }
+}
+@container (max-width:519px) {
+  .native aside button {
+    flex: 1;
+    justify-content: center;
+    min-width: 37px;
+    gap: 4px;
+    flex-direction: column;
+    font-size: 11px;
+    padding: 6px 0;
+  }
+  .native aside button:nth-of-type(n + 4) {
+    display: none;
+  }
+  .native aside button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .note-list button {
+    min-height: 58px;
+  }
+}
+
+:host([data-night]) .win.native {
+  background:#17243ae6;
+  color:#e2eaf6;
+  :is(.pill,.tools>button,.lookup,.lookup:focus-within) {
+    background:#ffffff10;
+    color:#d5e0f0;
+    border-color:#ffffff1a;
+  }
+  :is(.tools button:enabled:hover,.tools button[aria-pressed=true],aside button:hover,.note-list button:hover) {background:#ffffff19}
+  :is(aside,.note-list) {background:#ffffff08}
+  :is(aside small,.note-list small,.note-list span,.path,.sheet small,.checks label:has(:checked),.checks input:checked+input) {color:#afbed3}
+  aside [aria-pressed=true] {background:#4870a244;color:#add1ff}
+  :is(.browser,.sheet) {background:#121d30}
+  .list-view .item:nth-child(odd):not(:focus) {background:#ffffff06}
+  .note-list button:is([aria-pressed=true],:focus,:active) {background:#80622d88}
+  .source-link {color:#ffd28c}
+  .path {border-color:#ffffff20}
+}
+
+/* Only this pinned sheet is shared across visitors. */
+.guestbook {
+  --gold: #916000;
+  --secondary: #696761;
+  --rule: #e9e6df;
+  flex: none;
+  font-size: 14px;
+  line-height: 1.44;
+  user-select: text;
+  overflow-wrap: anywhere;
+  padding-bottom: 10px;
+  & h2 {font-size: clamp(21px, 3.5cqw, 28px); line-height:1.15; letter-spacing:-.04em; margin:12px 0 7px}
+  & p {margin:0;color:var(--secondary)}
+  & .guest-row {display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--secondary);font-size:13px}
+  & button {color:var(--gold);font-size:14px;min-height:34px;font-weight:550}
+  & button:disabled {opacity:.5;cursor:default}
+  & button:hover:enabled {text-decoration:underline}
+  & form,.guest-message {border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
+  & form p, [role="status"] {font-size:13px;margin-top:12px}
+  & [role="status"] {color:var(--gold)}
+  & [role="status"]:empty {display:none}
+  & textarea {min-height:78px;font-size:16px;margin:0 0 6px;color:inherit}
+  & input {background:transparent;border:0;padding:0;min-width:0;flex:1;height:34px;font-size:14px;color:inherit;user-select:text}
+  & :is(input,textarea):focus-visible {outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+  & .guest-row:last-child {margin-top:10px}
+  & button[type="submit"] {background:#ffda6b;color:#352b12;border-radius:20px;padding:5px 14px}
+  & .guest-message p {color:inherit;font-size:15px;white-space:pre-wrap}
+  & .guest-message div {color:var(--secondary);margin-top:7px;font-size:12px}
+  & .older {margin-top:12px}
+}
+:host([data-night]) .guestbook {
+  --gold:#ffda82;
+  --secondary:#b8c6dc;
+  --rule:#ffffff24;
+}
+:host(:not([data-night])) .note-list button[data-pinned][aria-pressed="true"] {background:#ffe59b}
+@container (max-width:519px) {
+  .guestbook:has(form:not([hidden])) {
+    & > .guest-row, & > h2 + p {display:none}
+    & h2 {margin-top:0}
+    & form {margin-top:10px;padding-top:10px}
+    & textarea {min-height:62px}
+    & input {font-size:16px}
+    & .guest-row:last-child {margin-top:6px}
+  }
+}

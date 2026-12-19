@@ -1,0 +1,19 @@
+<!-- Opt in before the browser checks the incoming document on its first paint. -->
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
+</style>
+<script is:inline>
+  window.addEventListener("pagereveal", ({ viewTransition }) => {
+    if (!viewTransition) return;
+    const root = document.documentElement;
+    const nav = window.navigation;
+    const back = nav?.activation?.navigationType === "traverse"
+      ? nav.activation.from?.index > nav.currentEntry.index
+      : location.pathname === "/";
+    root.toggleAttribute("data-ink-back", back);
+    delete root.dataset.assembly;
+    viewTransition.finished.finally(() => root.removeAttribute("data-ink-back"));
+  });
+</script>

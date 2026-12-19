@@ -1,0 +1,173 @@
+import portrait from "@/assets/portrait.jpg";
+import { gsap } from "gsap";
+import { motionOK } from "@/lib/motion";
+export function cameraRoll(root: HTMLElement) {
+  const photos = [
+    [portrait.src, "On the clock", "Black shirt, arms folded"],
+    ["/home/fitness-profile.jpg", "After hours", "Blue running glasses"],
+    ["/home/headshot.webp", "Brick by brick", "A portrait by a brick wall"],
+    ["/home/photo.webp", "Short hair", "A portrait in a denim jacket"],
+  ];
+  const count = photos.length;
+  const wrap = (n: number) => ((n % count) + count) % count;
+  const num = (i: number) => String(i + 1).padStart(2, "0");
+  let active = 0,
+    drag: {
+      start: number;
+      last: number;
+      t: number;
+      id: number;
+      v: number;
+    } | null = null,
+    skip = false;
+  try {
+    const frame = Number(sessionStorage.getItem("roll-frame"));
+    if (Number.isInteger(frame) && frame >= 0 && frame < count) active = frame;
+  } catch {}
+  root.innerHTML = `<section class="roll" aria-label="Camera roll">
+    <div class="rr-nav"><span class="rr-name">Camera roll</span></div>
+    <div class="rr-field">
+      ${photos.map(([src, title, alt]) => `<button class="print" aria-label="View ${title}"><img draggable="false" src="${src}" alt="${alt}"></button>`).join("")}
+      <svg class="rr-ticks" viewBox="0 0 800 460" aria-hidden="true">
+        ${Array.from({ length: 67 }, (_, i) => `<path d="M400 399v${i % 5 ? 8 : 16}" transform="rotate(${(i - 33) * 2} 400 752)" stroke="#24345b" opacity=".5"/>`).join("")}
+        <path d="M393 390l7 7 7-7Z" fill="#2e49ad"/>
+      </svg>
+    </div>
+    <div class="rr-footer">
+      <div aria-live="polite" aria-atomic="true"><span class="rr-count"></span><span class="rr-caption"></span></div>
+      <span class="rr-tip">Drag the arc</span>
+      <div class="rr-arrows"><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div>
+    </div></section>`;
+  const find = <E extends Element = HTMLElement>(s: string) =>
+      root.querySelector<E>(s)!,
+    all = <E extends Element = HTMLElement>(s: string) =>
+      Array.from(root.querySelectorAll<E>(s));
+  const field = find(".rr-field"),
+    cards = all(".print");
+  function caption() {
+    find(".rr-count").textContent =
+      "Frame " + num(active) + " / " + num(count - 1);
+    find(".rr-caption").textContent = photos[active][1];
+    cards.forEach((b, i) =>
+      b.setAttribute("aria-pressed", String(active === i)),
+    );
+    try {
+      sessionStorage.setItem("roll-frame", String(active));
+    } catch {}
+  }
+  function layout(duration = 0.29, dx = 0) {
+    const w = field.clientWidth,
+      h = field.clientHeight;
+    if (!w || !h) return;
+    const width = Math.min(h * 0.55, w * 0.42),
+      height = width * 1.24,
+      radius = width * 2.95;
+    const animate = duration && motionOK();
+    cards.forEach((b, i) => {
+      // Keep the fourth print behind the arc until it enters from either side.
+      const slot = wrap(i - active + 1) - 1,
+        hidden = slot > 1;
+      const angle = slot * 0.358 + dx / radius;
+      const x = w / 2 + Math.sin(angle) * radius - width / 2;
+      const y = h * 0.425 + (1 - Math.cos(angle)) * radius - height / 2;
+      b.style.zIndex = String(i === active ? 5 : 4 - wrap(i - active));
+      b.style.pointerEvents = hidden ? "none" : "";
+      b.tabIndex = hidden ? -1 : 0;
+      b.setAttribute("aria-hidden", String(hidden));
+      const end = {
+        x,
+        y,
+        rotation: (angle * 180) / Math.PI,
+        opacity: hidden ? 0 : 1,
+        overwrite: true,
+      };
+      if (!dx) Object.assign(end, { width, height });
+      if (!animate) {
+        gsap.set(b, end);
+        return;
+      }
+      if (Math.abs(Number(gsap.getProperty(b, "x")) - x) > width * 1.95)
+        gsap.set(b, { ...end, opacity: 0 });
+      gsap.to(b, { ...end, duration, ease: "power3.out" });
+    });
+  }
+  function choose(i: number) {
+    active = wrap(i);
+    if (
+      document.activeElement instanceof HTMLElement &&
+      cards.includes(document.activeElement)
+    )
+      cards[active].focus({ preventScroll: true });
+    caption();
+    layout();
+  }
+  cards.forEach(
+    (b, i) =>
+      (b.onclick = (e) => {
+        if (!skip || !e.detail) choose(i);
+      }),
+  );
+  all<HTMLButtonElement>(".rr-arrows button").forEach(
+    (b, i) => (b.onclick = () => choose(active + (i ? 1 : -1))),
+  );
+  function keys(e: Event) {
+    if (!(e instanceof KeyboardEvent)) return;
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      choose(active + (e.key === "ArrowLeft" ? -1 : 1));
+    }
+  }
+  const scope = root.closest("dialog") ?? document;
+  scope.addEventListener("keydown", keys);
+  field.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    skip = false;
+    drag = {
+      start: e.clientX,
+      last: e.clientX,
+      t: e.timeStamp,
+      id: e.pointerId,
+      v: 0,
+    };
+  };
+  field.onpointermove = (e) => {
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX - drag.start;
+    if (!skip && Math.abs(dx) < 5) return;
+    if (!skip) {
+      field.setPointerCapture(e.pointerId);
+      skip = true;
+    }
+    drag.v = (e.clientX - drag.last) / Math.max(1, e.timeStamp - drag.t);
+    drag.t = e.timeStamp;
+    drag.last = e.clientX;
+    if (motionOK()) layout(0, dx);
+  };
+  field.onpointerup = (e) => {
+    if (drag?.id !== e.pointerId) return;
+    const dx = e.clientX - drag.start,
+      v = e.timeStamp - drag.t < 90 ? drag.v : 0;
+    drag = null;
+    if (!skip) return;
+    if (
+      Math.abs(dx) > Math.min(60, field.clientWidth * 0.14) ||
+      Math.abs(v) > 0.48
+    )
+      choose(active + (dx < 0 ? 1 : -1));
+    else layout(0.18);
+  };
+  field.onpointercancel = () => {
+    drag = null;
+    layout(0.17);
+  };
+  caption();
+  layout(0);
+  const size = new ResizeObserver(() => layout(0));
+  size.observe(field);
+  return () => {
+    scope.removeEventListener("keydown", keys);
+    size.disconnect();
+    gsap.killTweensOf(cards);
+  };
+}

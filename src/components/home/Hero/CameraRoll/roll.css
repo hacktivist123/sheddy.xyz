@@ -1,0 +1,194 @@
+dialog:has(.roll) {
+  width: min(960px, 96vw);
+  padding: 0;
+  background: #e6eafa;
+  border-radius: 18px;
+  overflow: auto;
+}
+dialog:has(.roll) .bar {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 20;
+}
+dialog:has(.roll) #title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+dialog:has(.roll) #close {
+  background: #e2e2dd;
+  color: #171916;
+}
+.roll {
+  container-type: inline-size;
+  font:
+    16px/1.4 Geist,
+    Arial,
+    sans-serif;
+  color: #192653;
+  background: #e6eafa;
+  isolation: isolate;
+  overflow: hidden;
+  --g: clamp(14px, 3.7cqw, 38px);
+}
+.roll * {
+  box-sizing: border-box;
+}
+.roll button {
+  font: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+}
+.roll button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.roll .rr-nav,
+.roll .rr-footer,
+.roll .rr-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.roll .rr-nav,
+.roll .rr-footer {
+  justify-content: space-between;
+  padding: 18px var(--g);
+}
+.roll .rr-nav {
+  padding-right: 70px;
+  min-height: 68px;
+}
+.roll .rr-name {
+  font-size: 21px;
+  letter-spacing: -0.045em;
+  font-weight: 510;
+}
+.rr-field {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  overflow: hidden;
+  cursor: var(--drag, grab);
+  height: clamp(280px, 58cqw, 478px);
+}
+.rr-field .print {
+  cursor: var(--drag, grab);
+}
+.rr-field:active,
+.rr-field:active button {
+  cursor: var(--drag-active, grabbing);
+}
+.rr-field .print {
+  position: absolute;
+  transform-origin: center;
+  top: 0;
+  left: 0;
+  display: block;
+  overflow: hidden;
+  will-change: transform;
+}
+.rr-field img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.rr-field .print:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+.rr-field .print:nth-child(2) img {
+  object-position: center 42%;
+}
+.rr-field .print:nth-child(3) img {
+  object-position: center 18%;
+}
+.rr-field .print:nth-child(4) img {
+  object-position: center 26%;
+}
+.roll .rr-arrows button {
+  border: 1px solid #83837d77;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 21px;
+}
+.roll .rr-arrows button:hover {
+  background: #8e8d8226;
+}
+.rr-caption {
+  font:
+    italic clamp(23px, 4.4cqw, 44px)/1.12 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.rr-count,
+.rr-tip {
+  font:
+    11px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.rr-count {
+  display: block;
+  opacity: 0.7;
+  margin-bottom: 3px;
+}
+.rr-tip {
+  color: inherit;
+  opacity: 0.8;
+}
+.roll .rr-footer {
+  min-height: 96px;
+}
+.roll .print {
+  border: 5px solid #fff;
+  box-shadow: 0 6px 16px #11162c2b;
+  border-radius: 4px;
+}
+.roll .rr-ticks {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@container (max-width:610px) {
+  .roll .rr-name {
+    font-size: 18px;
+  }
+  .roll .rr-footer {
+    flex-wrap: wrap;
+    padding-block: 13px 18px;
+    gap: 7px;
+  }
+  .roll .rr-tip {
+    order: 3;
+    width: 100%;
+    font-size: 10px;
+  }
+  .roll .rr-caption {
+    font-size: 25px;
+  }
+  .roll .rr-arrows {
+    gap: 4px;
+  }
+}
+@container (max-width:345px) {
+  .roll .rr-caption {
+    font-size: 22px;
+  }
+}

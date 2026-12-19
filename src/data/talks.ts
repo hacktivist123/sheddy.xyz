@@ -29,7 +29,7 @@ export const talks: Talk[] = [
 		title:
 			"What Is Going On Within My Network? A Subtle Introduction to Cilium Hubble",
 		dek: "A ground-up tour of eBPF-based network observability: what Hubble sees, how it sees it, and what to do with the flows once you have them.",
-		event: "CNCF",
+		event: "KubeCon",
 		date: "2024-03-28",
 		seconds: 2153,
 		kind: "talk",

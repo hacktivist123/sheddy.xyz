@@ -1,44 +1,45 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
-
-const allPosts = await getCollection("blog", ({ data }) => !data.draft);
-const tags = [
-	...new Set(allPosts.flatMap((post) => post.data.tags || [])),
-].sort();
-
-// Calculate counts per tag (optional but nice)
-const tagCounts = tags.reduce(
-	(acc, tag) => {
-		acc[tag] = allPosts.filter((p) => p.data.tags?.includes(tag)).length;
-		return acc;
-	},
-	{} as Record<string, number>,
-);
+import {getTopics,count} from "../../data/topics";
+import {topicInitial} from "@/components/topics/TopicIndex/initial";
+import BreakableText from "@/components/shared/BreakableText.astro";
+import Page from "@/components/topics/TopicIndex/Page.astro";
+import Results from "@/components/topics/TopicIndex/Results.astro";
+const topics=await getTopics()
+const letters=["All",...new Set(topics.map(t=>topicInitial(t.name)))]
 ---
-
-<Layout title="Tags - Shedrack Akintayo">
-  <div class="mx-auto px-4 py-16 sm:py-24" style="max-width: var(--w-page)">
-    <header class="mb-12">
-      <p class="meta">Index</p>
-      <h1 class="mt-4 font-heading">Tags</h1>
-      <p class="mt-6 text-[length:var(--step-1)] leading-relaxed text-muted-foreground" style="max-width: 46ch">
-        Every topic covered across {allPosts.length} posts.
-      </p>
-    </header>
-
-    <div class="flex flex-wrap gap-4">
-      {tags.map((tag) => (
-        <a 
-          href={`/tags/${tag}`}
-          class="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 transition-colors hover:bg-accent/50 hover:text-accent-foreground"
-        >
-          <span class="font-medium">#{tag}</span>
-          <span class="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-            {tagCounts[tag]}
-          </span>
-        </a>
-      ))}
-    </div>
+<Page title="Topic index" href="/tags" description="Browse Shedrack Akintayo’s articles, talks and projects by topic, from AI and Go to Kubernetes and Linux.">
+  <header><h1>Topic <i>index.</i></h1>
+    <label hidden={!topics.length}>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg>
+      <input type="search" placeholder="Find a topic" aria-label="Find a topic" aria-keyshortcuts="/"/><small>/</small>
+    </label>
+  </header>
+  <nav aria-label="Filter by first letter" hidden={!topics.length}>
+    {letters.map(l=><button data-letter={l} aria-pressed={l==="All"?"true":"false"}>{l}</button>)}
+  </nav>
+  <div id="rows">
+    {topics.map((t,i)=>(
+      <div class="row" data-featured={!!t.note} data-initial={topicInitial(t.name)}>
+        <button class="trigger" aria-expanded="false" aria-controls={"list"+i}>
+          <span class="initial" aria-hidden="true">{topicInitial(t.name)}</span>
+          <span class="name"><BreakableText text={t.name} /></span><span class="note">{t.note}</span>
+          <span class="count">{count(t)} {count(t)===1?"result":"results"}</span><span class="mark" aria-hidden="true">+</span>
+        </button>
+        <section class="panel" id={"list"+i} aria-label={t.name+" results"} hidden>
+          <div class="caption"><span class="ink"><BreakableText text={t.name} /></span><button class="close" aria-label="Close results">×</button></div>
+          <div class="results"><Results topic={t}/></div>
+          <a class="bar" href={t.href}><span>Explore <BreakableText text={t.name} />　›</span></a>
+        </section>
+        <noscript><a href={t.href}>Explore {t.name}</a></noscript>
+      </div>
+    ))}
   </div>
-</Layout>
+  <p id="empty" hidden={topics.length > 0}>
+    {topics.length ? "No matching topics." : "No topics available yet."}
+    <button hidden={!topics.length}>Clear search</button>
+  </p>
+  <button id="more-topics" class="bar" hidden>Show all {topics.length} topics +</button>
+</Page>
+<script>
+  import "@/components/topics/TopicIndex/index"
+</script>

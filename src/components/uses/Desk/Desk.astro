@@ -1,0 +1,50 @@
+---
+import Projection from "./Projection/Projection.astro";
+import apps from "./Desktop/workspace-apps.css?inline";
+import styles from "./Desktop/desktop.css?inline";
+const items = [
+  ["mac", "MacBook Air", "Midnight"],
+  ["pad", "reMarkable 2", "Notes and reading"],
+  ["pod", "HomePod mini", "Blue"],
+  ["phones", "Nothing Headphone (1)", "White"],
+  ["track", "Magic Trackpad", "White"],
+  ["cup", "Coffee mug", "Ceramic"],
+];
+---
+<div id="desk-space">
+<script is:inline>
+  (() => {
+    const desk = document.currentScript.parentElement;
+    const syncDesk = () => desk.toggleAttribute("data-night", document.documentElement.classList.contains("dark"));
+    syncDesk();
+    window.addEventListener("theme:change", syncDesk);
+  })();
+</script>
+<template shadowrootmode="open">
+<style is:inline set:html={styles+apps}></style>
+<div class="world">
+  <div class="still">
+    {items.map(([id,name,detail])=>
+      <button class={'object '+id} data-object={id} data-name={name} data-detail={detail} aria-label={id==='mac' ? undefined : 'Inspect '+name}>
+        <img src={'/uses/'+id+'.webp'} draggable="false" alt="" />
+        {id==='mac' && <span id="wallpaper"><span class="today"></span><strong class="tick"></strong></span>}
+        <span class="tag">{id==='mac'?'Open my Mac':name}</span>
+      </button>
+    )}
+  </div>
+  <div class="inspect" hidden>
+    <button class="back">‹ Back to desk</button>
+    <img class="poster" alt=""/>
+    <canvas tabindex="0" aria-label="Drag or use the arrow keys to rotate the model"></canvas>
+    <button class="touch-cap" hidden aria-label="Toggle music"></button>
+    <Projection />
+    <button class="brew" hidden><img src="/uses/capsule.webp" width="32" height="32" alt=""/>Double Espresso Dolce</button>
+    <div class="rotation">
+      <button aria-label="Rotate left">↶</button><span role="status">Drag to rotate</span><button aria-label="Rotate right">↷</button>
+    </div>
+  </div>
+  <div class="desktop" tabindex="-1" hidden role="region" aria-label="Simulated Mac desktop"></div>
+</div>
+<button class="return" hidden>‹ Back to desk</button>
+</template>
+</div>

@@ -1,0 +1,79 @@
+---
+import TechStack from "./TechStack.astro";
+const roles = [
+  {
+    dates: "2026 – Present", company: "Cisco", title: "Engineering Document Control Manager",
+    text: "I write technical documentation and review guides written by engineers to make sure they meet Cisco and Isovalent documentation standards.",
+    tools: "GitHub · Claude · Codex · reStructuredText (RST) · Markdown · Go · Python",
+  },
+  {
+    dates: "2026", company: "50Hertz", title: "Senior Technical Writer",
+    text: "I worked with engineers on the Elia Digital Platform, a private cloud built on Kubernetes. I documented changes for developers and operators as the platform approached general availability.",
+  },
+  {
+    dates: "2024 – 2026", company: "Traefik Labs", title: "Senior Technical Writer",
+    text: "I led the work to make Traefik’s docs easier for AI coding assistants to search. I also maintained the publishing pipelines for Proxy and Hub.",
+    tools: "Traefik · Kubernetes",
+  },
+  {
+    dates: "2023 – 2024", company: "Isovalent / Cisco", title: "Technical Marketing Engineer",
+    text: "I wrote case studies with Bloomberg and DigitalOcean about how they use eBPF and Cilium in production. I stayed on through Cisco’s acquisition of Isovalent.",
+  },
+  {
+    dates: "2022 – 2023", company: "Wilco", title: "Developer Relations",
+    text: "I led developer relations, support, content and community at Wilco.",
+  },
+  {
+    dates: "2021 – 2022", company: "Platform.sh", title: "Developer Relations",
+    text: "I wrote more than 20 technical guides for Platform.sh, including the official beginner’s guide.",
+  },
+];
+const skills = [
+  ["AI agents", "I built Kontinuo to pass work between coding agents without losing context."],
+  ["Docs-as-code", "I manage documentation in Git and build publishing workflows for product teams."],
+  ["Technical writing", "I test APIs and Kubernetes configurations before writing the guide. My five articles for Smashing Magazine have passed a million views."],
+  ["Go development", "I build command-line tools and open-source software like Pullbase Agent."],
+  ["Editorial review", "I review engineering documentation for clarity and consistency across Cisco and Isovalent."],
+  ["Developer relations", "I built the Cloud Foundry Foundation’s developer relations program for a community of over 14,000 developers."],
+];
+const tabs = [
+  { name: "Experience", title: "Where I’ve", emphasis: "worked.", note: "Notes from the job", available: roles.length > 0 },
+  { name: "Skills", title: "What I", emphasis: "do.", note: "A few examples", available: skills.length > 0 },
+  { name: "Tools", title: "My", emphasis: "stack.", note: "Organised by task", available: true },
+].filter(tab => tab.available);
+---
+<section class="working-file" aria-label="My working file">
+  <div class="file-tabs" role="tablist" aria-label="Career" hidden>
+    {tabs.map(({name},i)=>
+      <button id={"tab-"+i} role="tab" aria-selected={i===0} aria-controls={"sheet-"+i} tabindex={i===0?0:-1}>
+        <span aria-hidden="true">0{i+1}</span> {name}
+      </button>
+    )}
+  </div>
+  <div class="file-pocket">
+    {tabs.map(({name, title, emphasis, note},i)=>(
+      <section class="sheet" role="tabpanel" tabindex="0" aria-labelledby={"tab-"+i} id={"sheet-"+i}>
+        <header>
+          <h2>{title} <i>{emphasis}</i></h2>
+          <span>{note}</span>
+        </header>
+        {name==="Experience" && roles.map((role,j)=>(
+          <details open={j===0}>
+            <summary>
+              <span class="metadata">{role.dates}</span>
+              <strong>{role.company}</strong>
+              <span class="job">{role.title}</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="role-detail">
+              <p>{role.text}</p>
+              {role.tools && <div class="role-tools"><span>{j===0?"Tools I use":"Tools I used"}</span>{role.tools}</div>}
+            </div>
+          </details>
+        ))}
+        {name==="Skills" && skills.map(([name,description])=><div class="file-row"><h3>{name}</h3><p>{description}</p></div>)}
+        {name==="Tools" && <TechStack />}
+      </section>
+    ))}
+  </div>
+</section>

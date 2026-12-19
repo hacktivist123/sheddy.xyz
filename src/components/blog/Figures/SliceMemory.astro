@@ -1,0 +1,98 @@
+<figure id="slice-memory" aria-label="Backing arrays and slice capacity">
+  <header><code>s := a[:2]</code><span>len 2　cap 3</span></header>
+  <div class="array" aria-label="Array A">
+    <b>A</b>
+    <div class="cells">
+      <span>10</span><span>20</span><span class="spare">0</span>
+    </div>
+  </div>
+  <div class="array" aria-label="Array B" hidden>
+    <b>B</b>
+    <div class="cells">
+      <span>10</span><span>20</span><span>30</span><span>40</span>
+      <span class="spare">0</span><span class="spare">0</span>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" id="append">append(s, 30)</button>
+    <button type="button" id="reset-slice">Reset</button>
+  </div>
+  <figcaption aria-live="polite">
+    <span>The slice sees two of the three slots in A.</span>
+    <small>Array B shows one possible capacity. Go can allocate more or less space.</small>
+  </figcaption>
+</figure>
+<script>
+  const figure = document.querySelector<HTMLElement>("#slice-memory")!;
+  const append = figure.querySelector<HTMLButtonElement>("#append")!;
+  const reset = figure.querySelector<HTMLButtonElement>("#reset-slice")!;
+  const [a, b] = figure.querySelectorAll<HTMLElement>(".array");
+  const last = a.querySelector<HTMLElement>(".cells span:last-child")!;
+  const notes = [
+    "The slice sees two of the three slots in A.",
+    "30 fits in A. The backing array stays the same.",
+    "The slice now points at a new array. A still holds 10, 20 and 30.",
+  ];
+  let step = 0;
+  function draw(next: number) {
+    step = next;
+    figure.querySelector("code")!.textContent = ["s := a[:2]", "s = append(s, 30)", "s = append(s, 40)"][step];
+    figure.querySelector("header span")!.textContent = "len " + (2 + step) + "　cap " + (step < 2 ? 3 : 6);
+    last.classList.toggle("spare", !step);
+    last.textContent = step ? "30" : "0";
+    a.classList.toggle("previous", step === 2);
+    b.hidden = step < 2;
+    figure.querySelector("figcaption span")!.textContent = notes[step];
+    append.textContent = step ? "append(s, 40)" : "append(s, 30)";
+    append.disabled = step === 2;
+    (step === 2 ? reset : append).focus({ preventScroll: true });
+  }
+  append.onclick = () => draw(step + 1);
+  reset.onclick = () => draw(0);
+</script>
+<style>
+  figure {
+    margin: 36px 0;
+    padding: 22px 0;
+    border-block: 1px solid var(--line);
+    color: var(--ink);
+    font: 16px/1.4 var(--mono);
+  }
+  header, .actions, .array { display: flex; align-items: center; gap: 12px; }
+  header, .actions { justify-content: space-between; flex-wrap: wrap; }
+  header span { font-size: 13px; color: var(--muted); }
+  .array[hidden] { display: none; }
+  .array { margin: 24px 0; }
+  b { font-weight: 550; }
+  .cells { display: grid; flex: 1; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+  .cells span {
+    background: #e7ebfa;
+    color: var(--blue);
+    padding-block: 16px;
+    text-align: center;
+    position: relative;
+    border-radius: 6px;
+    border: 1px solid #ced6f1;
+  }
+  .cells .spare { background: transparent; color: var(--muted); border: 1px dashed #aeb6b0; }
+  .array:not(.previous) .cells span:not(.spare)::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -5px;
+    top: -9px;
+    height: 4px;
+    border-top: 2px solid currentColor;
+  }
+  .cells span:first-child::before { border-left: 2px solid; }
+  .array:not(.previous) .cells span:is(:last-child,:has(+ .spare))::before { border-right: 2px solid; right: -1px; }
+  .previous .cells span { background: #ebeee8; border-color: var(--line); color: var(--muted); }
+  button { min-height: 44px; font: 550 16px var(--sans); color: var(--action); }
+  button:hover:enabled { text-decoration: underline; }
+  #append { background: var(--action); color: var(--paper); border-radius: 9px; padding-inline: 14px; font: 14px var(--mono); }
+  #append:disabled { background: var(--line); color: var(--muted); cursor: default; }
+  figcaption { margin-top: 14px; font: 24px/1.15 var(--hand); color: var(--blue); }
+  small { display: none; font: 14px/1.45 var(--sans); color: var(--muted); margin-top: 8px; }
+  .previous ~ figcaption small { display: block; }
+  :global(html.dark) .cells span:not(.spare) {background:var(--surface);border-color:var(--line)}
+</style>

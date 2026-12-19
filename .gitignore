@@ -27,3 +27,9 @@ pnpm-debug.log*
 .gstack/
 .superpowers/
 docs/
+
+# Local design research and article notes
+/taste/
+
+# Local Supabase CLI state
+/supabase/.temp/

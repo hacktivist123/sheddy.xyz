@@ -1,0 +1,37 @@
+---
+import BreakableText from "@/components/shared/BreakableText.astro";
+import "./books.css";
+import { getEntry } from "astro:content";
+interface Props {
+  href: string;
+  title: string;
+  date: string;
+  number: number;
+  note: string;
+}
+const { href, title, date, number, note } = Astro.props;
+const post = await getEntry("blog", href.replace("/blog/", ""));
+const opening = post?.body?.split(/\n\s*\n/)
+  .map(p => p.trim().replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"))
+  .find(p => /^[A-Z]/.test(p) && /[.!?]$/.test(p)) ?? post?.data.summary;
+const published = new Date(date).toLocaleDateString("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+---
+<article class="essay">
+  <button class="book" type="button" aria-label={`Nº ${String(number).padStart(2, "0")} · Preview ${title}`} aria-expanded="false" aria-controls={`opening-${number}`}>
+    <span class="cover" aria-hidden="true">
+      <span>Nº {String(number).padStart(2, "0")}</span>
+      <slot />
+    </span>
+  </button>
+  <a href={href}>
+    <time datetime={date}>{published}</time>
+    <h3><BreakableText text={title} /></h3>
+    <p class="margin-note">{note}<svg aria-hidden="true" viewBox="0 0 140 9" preserveAspectRatio="none"><path pathLength="1" d="M1 7Q60 0 138 4" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg></p>
+    <span class="opening" id={`opening-${number}`} hidden>{opening}</span>
+  </a>
+</article>
+<script>
+  import "./books";
+</script>

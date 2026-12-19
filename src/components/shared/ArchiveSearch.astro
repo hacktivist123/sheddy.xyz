@@ -1,0 +1,64 @@
+---
+interface Props {
+  noun: "posts" | "recordings";
+  count: number;
+}
+const { noun, count } = Astro.props;
+const label = count === 1 ? noun.slice(0, -1) : noun;
+---
+<label class="search">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <input type="search" aria-label={`Search ${noun}`} placeholder={`Search ${count.toLocaleString("en-GB")} ${label}…`} aria-keyshortcuts="/" />
+  <kbd>/</kbd>
+</label>
+<style>
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(29cqw, 320px);
+  border-bottom: 1px solid var(--action);
+  color: var(--action);
+  height: 45px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font-size: 20px;
+  padding: 0;
+}
+.search input::placeholder {
+  color: var(--muted);
+}
+.search:focus-within {
+  box-shadow: 0 1px var(--action);
+}
+.search:focus-within kbd,
+.search input:not(:placeholder-shown) + kbd {
+  display: none;
+}
+@container (max-width:850px) {
+  .search {
+    width: 100%;
+  }
+}
+@container (max-width:640px) {
+  .search input {
+    font-size: 17px;
+  }
+}
+</style>
+<script>
+  const search = document.querySelector<HTMLInputElement>(".search input[aria-keyshortcuts='/']");
+  document.addEventListener("keydown", (event) => {
+    if (!search || event.key !== "/" || event.altKey || event.ctrlKey || event.metaKey ||
+        event.defaultPrevented || event.isComposing || document.querySelector(":modal, :popover-open") ||
+        (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches("input, textarea, select")))) return;
+    event.preventDefault();
+    search.focus();
+  });
+</script>

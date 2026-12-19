@@ -7,11 +7,13 @@ tags:
   - Go
 ---
 
+import SliceMemory from "@/components/blog/Figures/SliceMemory.astro";
+
 ## Pointers
 
 When you pass a variable to a function, it is always passed by value, meaning a copy is made. Therefore, any changes made to the variable within the function will not affect the original variable. To modify the original variable in Go, you need to pass a pointer to it.
 
-Pointers are variables that store the memory address of another variable. They enable you to reference and manipulate the value stored at that address. This allows for more efficient memory usage and the ability to modify the values of variables and data structures that are located elsewhere in memory, typically in another scope or function.
+[Pointers](https://go.dev/tour/moretypes/1) are variables that store the memory address of another variable. They enable you to reference and manipulate the value stored at that address. This allows for more efficient memory usage and the ability to modify the values of variables and data structures that are located elsewhere in memory, typically in another scope or function.
 
 consider the following example:
 
@@ -63,6 +65,8 @@ Slices, Maps, and Channels in Go somewhat behave like pointers by default.
 Slices in Go are essentially references to arrays with additional metadata like length and capacity. When you pass a slice to a function, you are passing a copy of this reference, not a copy of the entire array.
 
 The `append()` function adds elements to a slice and returns a new slice. This new slice may have a different underlying array if the existing array does not have sufficient capacity to accommodate the new elements.
+
+<SliceMemory />
 
 ### Not an Alternative to Pointers
 Using `append()` is not an alternative to using pointers; rather, it is a convenient way to work with slices, which are reference types. Essentially,

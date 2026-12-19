@@ -1,0 +1,149 @@
+---
+import BreakableText from "@/components/shared/BreakableText.astro";
+import { projects, workbenchPrints } from "@/data/work";
+import articles from "@/data/external-articles.json";
+import "./work.css";
+
+const prints = workbenchPrints();
+const gitOps = articles.find(article => article.publisher === "Ambassador Labs");
+const articleCount = articles.length.toLocaleString("en-GB") + (articles.length === 1 ? " article" : " articles");
+const featured = [
+  {
+    index: 0,
+    heading: "Picking up the thread",
+    note: "When I switch from Claude to Codex, I want to pick up where I left off. Which decisions does the next agent need to know about?",
+    story: { title: "How I Self-Host GBrain for Multiple Coding Agents", url: "/blog/how-i-self-host-gbrain-for-multiple-coding-agents", publisher: "My writing" },
+    action: `Open ${projects[0][0]}`,
+    background: "#eeeee7",
+  },
+  {
+    index: 2,
+    heading: "After the git push",
+    note: "Git says one thing. Your server says another. How do you get them back in sync?",
+    story: gitOps,
+    action: "View code",
+    background: projects[2][4],
+  },
+];
+const more = [
+  ...[4,1,3,5].map(index => {
+    const [name,,summary,url,background] = projects[index];
+    return {name,summary,url,background,svg:prints[index]};
+  }),
+  {name:"Agent Session Resume", summary:"Resume a session across coding agents.", url:"https://github.com/hacktivist123/agent-session-resume", background:"#ebe7f3", image:"session"},
+  {name:"Auth Kit", summary:"A reusable authentication library for Go.", url:"https://github.com/hacktivist123/auth-kit", background:"#f5ecdb", image:"auth"},
+  {name:"Cilium Playground", summary:"Explore Cilium features in a sandbox.", url:"https://github.com/hacktivist123/cilium-playground", background:"#e3eef0", image:"cilium"},
+];
+const logo = (name: string) => "/work/publishers/" + name.toLowerCase().replaceAll(" ", "-") + (name === "Ambassador Labs" ? ".jpg" : ".png");
+const publishers = [...new Set(articles.map(article => article.publisher))];
+---
+<div class="work">
+  <div class="work-head">
+    <h1>From my <i>workbench.</i></h1>
+    <div class="counts">
+      <a href="#projects">{featured.length + more.length} projects</a>
+      {articles.length > 0 && <a href="#articles">{articleCount}</a>}
+    </div>
+  </div>
+  <div class="features">
+    {featured.map(({index,heading,note,story,action,background}) => (
+      <article class="pair">
+        <a class="tool" href={projects[index][3]} target="_blank" rel="noopener">
+          <div class="plate" style={{"--stock":background}}><Fragment set:html={prints[index]} /></div>
+          <div class="tool-title"><h2><BreakableText text={projects[index][0]} /></h2><span class="action"><BreakableText text={action} /></span></div>
+          <p>{projects[index][2]}</p>
+        </a>
+        <aside>
+          <div class="context"><strong>{heading}</strong><p>{note}</p></div>
+          {story && <a class="byline" href={story.url} target={index === 0 ? undefined : "_blank"} rel="noopener">
+            <img src={index === 0 ? "/favicon.svg" : logo(story.publisher)} alt="" width="36" height="36" />
+            <span>{story.publisher}</span>
+            <h3>{story.title}</h3>
+            <span class="action">Read article</span>
+          </a>}
+        </aside>
+      </article>
+    ))}
+  </div>
+  <section id="projects">
+    <h2>More <i>projects.</i></h2>
+    <div id="other-tools">
+      {more.map(project => (
+        <a href={project.url} target="_blank" rel="noopener">
+          <div class="thumb" style={{"--stock":project.background}}>
+            {"svg" in project ? <Fragment set:html={project.svg}/> : <img src={"/work/"+project.image+".svg"} width="90" height="80" alt="" />}
+          </div>
+          <div><h3><BreakableText text={project.name} /></h3><p>{project.summary}</p></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section id="articles" hidden={articles.length === 0}>
+    <details>
+      <summary>
+        <span class="publisher-strip">
+          <strong>More of my writing around the web</strong>
+          <span aria-hidden="true">{publishers.map(name => <img src={logo(name)} alt="" width="30" height="30" />)}</span>
+        </span>
+        <span class="closed">Browse {articleCount} +</span><span class="opened">Hide articles −</span>
+      </summary>
+      <template id="preview-art">
+        <svg viewBox="0 0 360 186" aria-hidden="true" class="data">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            {Array.from({length:10},(_,j)=>
+              <ellipse cx="180" cy={43+j*11} rx={76-j*2} ry="21" transform="rotate(-16 180 93)"/>
+            )}
+          </g>
+        </svg>
+      </template>
+      <div class="reading-margin">
+        <div id="stories">
+          {articles.map(({publisher,title,url,summary,image,art},i) => (
+            <div class="story">
+              <a href={url} target="_blank" rel="noopener">
+                <span><img src={logo(publisher)} width="28" height="28" alt=""/>{publisher}</span>
+                <h3>{title}</h3>
+                <span class="action">Read</span>
+              </a>
+              <button aria-expanded="false" aria-controls={`preview-${i}`} aria-label={`Preview ${title}`}>Preview</button>
+              <div class="story-preview" id={`preview-${i}`} hidden>
+                {image ? <img loading="lazy" src={image} alt=""/> : (
+                  <svg viewBox="0 0 360 186" aria-hidden="true" class={art || "data"}>
+                    <g fill="none" stroke="currentColor" stroke-width="1.6">
+                      {art === "keys" ? Array.from({length:9},(_,j)=>
+                        <path transform={`rotate(${j*6-24} 110 93)`} d="M148 88a38 38 0 1 0 0 10h85v16h12V98h15V88Z"/>
+                      ) : Array.from({length:10},(_,j)=>
+                        <ellipse cx="180" cy={43+j*11} rx={76-j*2} ry="21" transform="rotate(-16 180 93)"/>
+                      )}
+                    </g>
+                  </svg>
+                )}
+                <strong>{publisher}</strong>
+                <h4>{title}</h4>
+                <p>{summary}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <aside id="story-margin" aria-label="Article preview"></aside>
+      </div>
+    </details>
+  </section>
+</div>
+<script>
+  import { gsap } from "gsap";
+  import "./previews";
+  const details = document.querySelector<HTMLDetailsElement>("#articles details")!;
+  const openArticles = () => { if (location.hash === "#articles") details.open = true; };
+  openArticles();
+  window.addEventListener("hashchange", openArticles);
+  document.querySelector('.counts a[href="#articles"]')?.addEventListener("click", () => { details.open = true; });
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from(".pair .plate svg, .pair aside", {opacity:0, y:9, duration:0.26, stagger:0.035, ease:"power2.out", clearProps:"opacity,transform"});
+    const reveal = () => {
+      if (details.open) gsap.fromTo("#stories a", {opacity:0, y:6}, {opacity:1, y:0, duration:0.22, stagger:Math.min(0.015, 0.25 / Math.max(1, details.querySelectorAll(".story").length)), overwrite:true, clearProps:"opacity,transform"});
+    };
+    details.addEventListener("toggle", reveal);
+    return () => details.removeEventListener("toggle", reveal);
+  });
+</script>

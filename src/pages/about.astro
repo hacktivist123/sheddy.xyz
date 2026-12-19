@@ -1,193 +1,72 @@
 ---
-import TechStack from "../components/TechStack.astro";
-import Layout from "../layouts/Layout.astro";
+import portrait from "@/assets/portrait.jpg";
+import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
+import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
+import Canvas from "@/layouts/Canvas.astro";
+import Postcard from "@/components/shared/Footer/Postcard.astro";
+import WorkingFile from "@/components/about/WorkingFile/WorkingFile.astro";
+import "@/components/about/WorkingFile/about.css";
+
+const title = "About · Shedrack Akintayo";
+const description = "I build developer tools and write the docs that help people use them. I run Pullbase and work at Cisco as an Engineering Document Control Manager.";
+const bio = "Shedrack Akintayo is a developer and technical writer based in Manchester, UK. He runs Pullbase and works at Cisco as an Engineering Document Control Manager. He’s a CNCF Ambassador, founded DevRel Community Africa and contributed to the documentation for three Kubernetes releases.";
 ---
-
-<Layout title="About - Shedrack Akintayo">
-    <div class="mx-auto px-4 py-16 sm:py-24" style="max-width: var(--w-wide)">
-        <header class="mb-14 md:mb-20">
-          <p class="meta">Section 06</p>
-          <h1 class="mt-4 font-heading">About</h1>
-        </header>
-        <div class="grid gap-16 md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_380px] items-start">
-            <div class="order-first md:order-last">
-                <figure class="relative group md:sticky md:top-32">
-	                    <div class="absolute inset-0 -rotate-2 rounded-2xl bg-secondary transition-transform duration-[260ms] ease-out group-hover:-rotate-1"></div>
-	                    <div class="relative rounded-2xl bg-card p-2 ring-1 ring-border shadow-sm transition-transform duration-[260ms] ease-out group-hover:-translate-y-1">
-                        <img
-                            src="/me.jpg"
-                            alt="Shedrack Akintayo"
-                            class="w-full h-auto rounded-xl object-cover transition-[filter] duration-[260ms] grayscale-[0.15] group-hover:grayscale-0"
-                        />
-                    </div>
-                </figure>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <ThemeHead />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <PortfolioMeta card="about" title={title} description={description} />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <Canvas>
+      <div class="about">
+        <header class="intro">
+          <div class="intro-copy">
+            <div class="metadata">Shedrack Akintayo　/　Manchester, UK</div>
+            <h1>Call me <i>Sheddy.</i></h1>
+            <p class="lead">I build developer tools and write the docs that help people use them.</p>
+            <p>I run Pullbase, where we build AI and DevOps tools and write technical documentation.</p>
+            <div class="about-links">
+              <a href="https://pullbase.io">Visit Pullbase</a>
+              <a href="https://linkedin.com/in/shedrackakintayo">LinkedIn</a>
             </div>
-
-            <section class="prose prose-neutral dark:prose-invert prose-headings:font-medium prose-h2:text-2xl prose-h3:text-lg prose-p:leading-relaxed prose-a:underline-offset-4 hover:prose-a:text-neutral-600 dark:hover:prose-a:text-neutral-300 max-w-none">
-                <p class="text-xl text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                    I work at the intersection of developer experience, cloud-native
-                    systems, and AI context architecture. Across more than eight years
-                    in software engineering, DevRel, and technical writing, I have
-                    built the documentation, tools, and knowledge systems that help
-                    developers and coding agents understand complex products and act
-                    with confidence. I'm a CNCF Ambassador, a UK Global Talent, and
-                    most recently Senior Technical Writer at Traefik Labs.
-                </p>
-
-                <!-- Credentials rail -->
-                <dl class="not-prose my-12 grid gap-x-8 gap-y-6 border-y border-[color:var(--rule)] py-8 sm:grid-cols-2">
-                    <div>
-                        <dt class="meta">Ambassador</dt>
-                        <dd class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                            <span class="text-foreground">CNCF Ambassador</span> —
-                            recognised for sustained contribution to the cloud native
-                            community.
-                        </dd>
-                    </div>
-                    <div>
-                        <dt class="meta">Kubernetes</dt>
-                        <dd class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                            <span class="text-foreground">Release Team Contributor</span> —
-                            Docs team for releases v1.31, v1.32 and v1.33.
-                        </dd>
-                    </div>
-                    <div>
-                        <dt class="meta">Community</dt>
-                        <dd class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                            <span class="text-foreground">Founder, DevRel Community Africa</span> —
-                            founded in 2022.
-                        </dd>
-                    </div>
-                    <div>
-                        <dt class="meta">Visa</dt>
-                        <dd class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                            <span class="text-foreground">UK Global Talent</span> —
-                            endorsed for exceptional talent in digital technology.
-                        </dd>
-                    </div>
-                </dl>
-
-                <h2>Top Skills</h2>
-                <ul>
-                    <li>Docs-as-Code</li>
-                    <li>Technical documentation</li>
-                    <li>Agentic AI development</li>
-                    <li>Go</li>
-                    <li>Managing documentation at scale</li>
-                </ul>
-
-                <h2>What I Do</h2>
-
-                <h3>Context Architecture & AI Engineering</h3>
-                <ul>
-                    <li>
-                        Built <a
-                            href="https://kontinuo.dev"
-                            target="_blank"
-                            rel="noopener noreferrer">Kontinuo</a
-                        >, a local-first MCP server and CLI for verifiable handoffs
-                        between AI coding agents
-                    </li>
-                    <li>
-                        Designed Kontinuo schema-backed checkpoint model to combine explicit
-                        session intent with Git and workspace evidence, including
-                        provenance, freshness, and drift checks
-                    </li>
-                    <li>
-                        Led Traefik's agentic-docs initiative, restructuring product
-                        documentation into a high-fidelity, machine-readable context
-                        layer for RAG and AI coding assistants
-                    </li>
-                    <li>
-                        Built internal Claude tooling that generates codebase
-                        documentation from implementation pull requests
-                    </li>
-                </ul>
-
-                <h3>Technical Writing & Documentation Architecture</h3>
-                <ul>
-                    <li>
-                        Design and maintain documentation systems for cloud-native
-                        products and open-source communities
-                    </li>
-                    <li>
-                        Create product documentation, tutorials, release notes, and
-                        enterprise case studies for technical audiences
-                    </li>
-                    <li>
-                        Validate product behavior through source code, API, Kubernetes,
-                        and configuration reviews before documenting it
-                    </li>
-                    <li>
-                        Build docs-as-code workflows that improve onboarding, adoption,
-                        and machine retrieval
-                    </li>
-                </ul>
-
-                <h3>Developer Relations & Cloud-Native Experience</h3>
-                <ul>
-                    <li>
-                        Built a developer relations program from scratch for the Cloud
-                        Foundry Foundation, serving 14,000+ individual developers and
-                        enterprise users including VMware, IBM, SAP, and UK Government
-                        Digital Services
-                    </li>
-                    <li>
-                        Wrote five articles for Smashing Magazine that together passed
-                        one million page views
-                    </li>
-                    <li>
-                        Wrote technical case studies with enterprise users including
-                        Bloomberg and DigitalOcean, showing production architectures
-                        built on eBPF and Cilium at Isovalent — acquired by Cisco for
-                        $650M in April 2024, where I continued through the integration
-                    </li>
-                    <li>
-                        Created 20+ technical guides at Platform.sh for a developer base
-                        of 5,000+ active users and enterprise customers including Orange,
-                        Adobe, and the British Council, and wrote the official beginners
-                        guide used in pitches to technical investors
-                    </li>
-                    <li>
-                        Led Developer Relations, Support, Content and Community at Wilco
-                    </li>
-                    <li>
-                        Work hands-on with Kubernetes, Go, Docker, Terraform,
-                        eBPF/Cilium, and CI/CD to explain real product behavior
-                    </li>
-                </ul>
-
-                <h2>Tech Stack</h2>
-	                <div class="not-prose my-8 rounded-2xl bg-muted/60 p-6 sm:p-8 ring-1 ring-border/70">
-                    <TechStack />
-                </div>
-
-                <h2>Beyond the Screen</h2>
-                <p>
-                    When I'm not architecting cloud systems or writing
-                    documentation, I'm a dedicated athlete. I cross-train in
-                    strength, Muay Thai, running, and football. I believe the
-                    discipline and resilience built in sports directly translate
-                    to engineering excellence.
-                </p>
-
-                <h2>Let's Connect</h2>
-                <p>
-                    I'm always interested in discussing context architecture for AI
-                    coding agents, MCP integrations and agentic documentation,
-                    documentation strategy for complex products, and cloud-native
-                    developer experience.
-                </p>
-                <p>
-                    Feel free to reach out through <a
-                        href="https://linkedin.com/in/shedrackakintayo"
-                        >LinkedIn</a
-                    > or check out my <a
-                        target="_blank"
-                        href="https://sheddy.work">projects</a
-                    >.
-                </p>
-            </section>
-        </div>
-    </div>
-</Layout>
+          </div>
+          <figure>
+            <img src={portrait.src} fetchpriority="high" alt="Shedrack Akintayo in a black shirt, arms folded" />
+            <figcaption>Sheddy, Manchester</figcaption>
+          </figure>
+          <div class="speaker">
+            <span class="metadata">Speaker bio</span>
+            <button id="copy-bio" aria-live="polite" hidden>Copy bio</button>
+            <a href="/talks">View talks</a>
+          </div>
+          <p id="bio" tabindex="-1">{bio}</p>
+        </header>
+        <WorkingFile />
+        <section class="beyond" aria-labelledby="beyond-title">
+          <h2 id="beyond-title">Beyond <i>work.</i></h2>
+          <div class="about-links">
+            <a href="https://www.strava.com/athletes/172219754">Strava</a>
+            <a href="https://www.instagram.com/sheddydoesstuff/">@sheddydoesstuff</a>
+            <a href="https://open.spotify.com/playlist/5i6Iz1yYQbLgSbPJaDWFXm">Spotify</a>
+          </div>
+          <div>
+            <h3><img src="/home/reels/2.jpg" loading="lazy" alt="" />In the community</h3>
+            <p>I’m a CNCF Ambassador. I founded DevRel Community Africa in 2022 and contributed to the docs for three Kubernetes releases.</p>
+          </div>
+          <div>
+            <h3><img src="/home/fitness-profile.jpg" loading="lazy" alt="" />In training</h3>
+            <p>I run, lift weights, play football and train Muay Thai. You can follow my runs on Strava or find me on Instagram.</p>
+          </div>
+        </section>
+      </div>
+    </Canvas>
+    <Postcard />
+    <script>
+      import "@/components/about/WorkingFile/about";
+    </script>
+  </body>
+</html>

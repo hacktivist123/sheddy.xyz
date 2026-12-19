@@ -1,0 +1,31 @@
+:is(#talks .slot, .talk-page .poster) button.preview-audio {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  background: #141516b8;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+  cursor: pointer;
+  svg { width: 21px; height: 21px; pointer-events: none; }
+  &:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 160ms ease-out;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(#talks .slot, .talk-page .poster):not(:hover) button.preview-audio:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (max-width: 560px) {
+  #talks .slot:not([data-diff="0"]) .preview-audio { display: none; }
+}

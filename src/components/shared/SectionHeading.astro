@@ -1,0 +1,7 @@
+---
+interface Props { id: string }
+---
+<header class="portfolio-heading">
+  <h2 id={Astro.props.id}><slot /></h2>
+  <slot name="action" />
+</header>

@@ -1,0 +1,846 @@
+{
+  "ai": [
+    {
+      "title": "The Anatomy of an Agent Harness",
+      "link": "https://www.langchain.com/blog/the-anatomy-of-an-agent-harness#filesystems-for-durable-storage-and-context-management",
+      "created": "2026-06-13"
+    },
+    {
+      "title": "Welcome to Learn Harness Engineering | Learn Harness Engineering",
+      "link": "https://walkinglabs.github.io/learn-harness-engineering/en/",
+      "created": "2026-05-18"
+    },
+    {
+      "title": "We rebuilt Next.js in a week. No, really.",
+      "link": "https://x.com/cloudflare/status/2026415441149571095?s=12",
+      "created": "2026-02-25"
+    },
+    {
+      "title": "A Guide to Claude Code 2.0 and getting better at using coding agents",
+      "link": "https://sankalp.bearblog.dev/my-experience-with-claude-code-20-and-how-to-get-better-at-using-coding-agents/",
+      "created": "2026-01-06"
+    },
+    {
+      "title": "How to Learn to Build Apps in 2025",
+      "link": "https://medium.com/effortless-programming/how-to-learn-to-build-apps-in-2025-2293d340886b",
+      "created": "2025-12-19"
+    },
+    {
+      "title": "Writing a good CLAUDE.md",
+      "link": "https://www.humanlayer.dev/blog/writing-a-good-claude-md",
+      "created": "2025-12-01"
+    },
+    {
+      "title": "Popular posts",
+      "link": "https://www.seangoedecke.com/popular/",
+      "created": "2025-12-01"
+    },
+    {
+      "title": "The New Calculus of AI-based Coding",
+      "link": "https://blog.joemag.dev/2025/10/the-new-calculus-of-ai-based-coding.html",
+      "created": "2025-11-10"
+    },
+    {
+      "title": "Seaa",
+      "link": "https://seaa.resonatehq.io/",
+      "created": "2025-11-03"
+    },
+    {
+      "title": "How to Build an Agent - Amp",
+      "link": "https://ampcode.com/how-to-build-an-agent",
+      "created": "2025-10-29"
+    },
+    {
+      "title": "how to build a coding agent: free workshop",
+      "link": "https://ghuntley.com/agent/",
+      "created": "2025-10-29"
+    },
+    {
+      "title": "Just Talk To It - the no-bs Way of Agentic Engineering | Peter Steinberger",
+      "link": "https://steipete.me/posts/just-talk-to-it",
+      "created": "2025-10-14"
+    },
+    {
+      "title": "Superpowers: How I'm using coding agents in October 2025",
+      "link": "https://blog.fsck.com/2025/10/09/superpowers/",
+      "created": "2025-10-12"
+    },
+    {
+      "title": "90%",
+      "link": "https://lucumr.pocoo.org/2025/9/29/90-percent/",
+      "created": "2025-10-05"
+    },
+    {
+      "title": "Why LLMs Can't Really Build Software",
+      "link": "https://zed.dev/blog/why-llms-cant-build-software",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Mastering AI Coding: The Universal Playbook of Tips, Tricks, and Patterns",
+      "link": "https://www.siddharthbharath.com/mastering-ai-coding-the-universal-playbook-of-tips-tricks-and-patterns/",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Understanding MCP Authorization, Step by Step, Part One",
+      "link": "https://blog.christianposta.com/understanding-mcp-authorization-step-by-step/",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "From Design doc to code: the Groundhog AI coding assistant (and new Cursor vibecoding meta)",
+      "link": "https://ghuntley.com/specs/",
+      "created": "2025-06-26"
+    },
+    {
+      "title": "Highlights from the Claude 4 system prompt",
+      "link": "https://simonwillison.net/2025/May/25/claude-4-system-prompt/",
+      "created": "2025-05-26"
+    },
+    {
+      "title": "Claude Code Best Practices \\ Anthropic",
+      "link": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "created": "2025-04-19"
+    },
+    {
+      "title": "GitHub - automata/aicodeguide: AI Code Guide is a roadmap to start coding with AI",
+      "link": "https://github.com/automata/aicodeguide",
+      "created": "2025-04-19"
+    }
+  ],
+  "backend": [
+    {
+      "title": "Everything I know about good API design",
+      "link": "https://www.seangoedecke.com/good-api-design/",
+      "created": "2025-11-29"
+    }
+  ],
+  "devops": [
+    {
+      "title": "/bark",
+      "link": "https://arch.dog/bark",
+      "created": "2026-09-14"
+    },
+    {
+      "title": "Kubernetes Gateway API - Blog by Roman Glushko",
+      "link": "https://www.romaglushko.com/blog/k8s-gateway-api/",
+      "created": "2026-05-30"
+    },
+    {
+      "title": "The Infrastructure & Operations Academy",
+      "link": "https://infraopsacademy.com/",
+      "created": "2026-03-12"
+    },
+    {
+      "title": "Build Your Own Kubernetes based SaaS Cloud Platform with Kamaji and GitOps",
+      "link": "https://itnext.io/build-your-own-saas-cloud-platform-with-kamaji-and-gitops-aeec1b5f17fd",
+      "created": "2026-01-03"
+    },
+    {
+      "title": "How moving from AWS to Bare-Metal saved us $230,000 /yr.",
+      "link": "https://oneuptime.com/blog/post/2023-10-30-moving-from-aws-to-bare-metal/view",
+      "created": "2025-10-30"
+    },
+    {
+      "title": "Kubernetes Pod Scheduling: Tutorial and Best Practices",
+      "link": "https://www.cloudbolt.io/kubernetes-pod-scheduling/",
+      "created": "2025-10-05"
+    },
+    {
+      "title": "5 Core Distributed Concepts Every Developer Should Know - SWE Quiz",
+      "link": "https://www.swequiz.com/blog/5-core-distributed-concepts-every-developer-should-know",
+      "created": "2025-10-05"
+    },
+    {
+      "title": "Kubernetes the Hard Way Playground | iximiuz Labs",
+      "link": "https://labs.iximiuz.com/playgrounds/kubernetes-the-hard-way-7df4f945",
+      "created": "2025-07-17"
+    },
+    {
+      "title": "Kubernetes Failure Stories",
+      "link": "https://k8s.af/",
+      "created": "2025-07-15"
+    },
+    {
+      "title": "Build Your Own Private Cloud at Home With Docker",
+      "link": "https://thenewstack.io/build-your-own-private-cloud-at-home-with-docker/",
+      "created": "2025-07-06"
+    },
+    {
+      "title": "I use Zip Bombs to Protect my Server",
+      "link": "https://idiallo.com/blog/zipbomb-protection",
+      "created": "2025-04-22"
+    },
+    {
+      "title": "Managing multiple Git profiles in .gitconfig",
+      "link": "https://medium.com/@wichanart/managing-multiple-git-profiles-in-gitconfig-2538cd30aeb9",
+      "created": "2024-12-05"
+    }
+  ],
+  "golang": [
+    {
+      "title": "Articles - Blain Smith",
+      "link": "https://blainsmith.com/articles/",
+      "created": "2026-05-12"
+    },
+    {
+      "title": "Gist of Go: Goroutines",
+      "link": "https://antonz.org/go-concurrency/goroutines/",
+      "created": "2025-12-07"
+    },
+    {
+      "title": "Practical Go: Real world advice for writing maintainable Go programs",
+      "link": "https://dave.cheney.net/practical-go/presentations/qcon-china.html",
+      "created": "2025-11-16"
+    },
+    {
+      "title": "Backend from the Beginning, Pt 1: Introduction, TCP, DNS, HTTP",
+      "link": "https://eblog.fly.dev/backendbasics.html",
+      "created": "2025-10-12"
+    },
+    {
+      "title": "making regex from scratch in GO",
+      "link": "https://lewismetcalf.com/series/making-regex-from-scratch-in-go/",
+      "created": "2025-10-06"
+    },
+    {
+      "title": "Build Redis from scratch",
+      "link": "https://www.build-redis-from-scratch.dev/en/introduction",
+      "created": "2025-10-02"
+    },
+    {
+      "title": "Mrinal's Blog",
+      "link": "https://mrinalxdev.github.io/mrinalxblogs/blogs/blog.html",
+      "created": "2025-10-02"
+    },
+    {
+      "title": "Backend from first principles",
+      "link": "https://t.co/8DLZaXHhvf?ssr=true",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Go Engineering 10 week - Onboarding | Notion",
+      "link": "https://stream-wiki.notion.site/Stream-Go-10-Week-Backend-Eng-Onboarding-625363c8c3684753b7f2b7d829bcd67a",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Learn Go with Tests | Learn Go with tests",
+      "link": "https://quii.gitbook.io/learn-go-with-tests",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Practical Networking Patterns in Go - Go Optimization Guide",
+      "link": "https://goperf.dev/02-networking/",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Home - Practical Go Lessons Book",
+      "link": "https://www.practical-go-lessons.com/",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Common Go Mistakes - 100 Go Mistakes and How to Avoid Them",
+      "link": "https://100go.co/",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Go is a Well-Designed Language, Actually - Matt Hall",
+      "link": "https://mattjhall.co.uk/posts/go-is-well-designed-actually.html",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Native threading and multiprocessing in Go",
+      "link": "https://antonz.org/multi/",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Kubernetes CPU Limits and Go",
+      "link": "https://www.ardanlabs.com/blog/2024/02/kubernetes-cpu-limits-go.html",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "9781836205371-MODERN_REST_API_DEVELOPMENT_IN_GO.pdf",
+      "link": "https://api.raindrop.io/v2/raindrop/1324630578/file?type=application/pdf",
+      "created": "2025-09-04"
+    },
+    {
+      "title": "Making and using HTTP Middleware in Go - Alex Edwards",
+      "link": "https://www.alexedwards.net/blog/making-and-using-middleware",
+      "created": "2025-07-06"
+    },
+    {
+      "title": "How to manage configuration settings in Go web applications - Alex Edwards",
+      "link": "https://www.alexedwards.net/blog/how-to-manage-configuration-settings-in-go-web-applications",
+      "created": "2025-07-01"
+    },
+    {
+      "title": "Go Cookbook - Practical Go Code Snippets and Examples",
+      "link": "https://go-cookbook.com/",
+      "created": "2025-06-29"
+    },
+    {
+      "title": "This 150-Line Go Script Is Actually a Full-On Load Balancer | HackerNoon",
+      "link": "https://hackernoon.com/this-150-line-go-script-is-actually-a-full-on-load-balancer",
+      "created": "2025-04-27"
+    },
+    {
+      "title": "How I sent 500 million HTTP requests to 2.5 million hosts",
+      "link": "https://www.moczadlo.com/2024/how-i-sent-500-million-http-requests-in-under-24h?ref=dailydev",
+      "created": "2025-03-31"
+    },
+    {
+      "title": "Tiago Melo",
+      "link": "https://tiagomelo.info/",
+      "created": "2024-10-12"
+    }
+  ],
+  "homelab": [
+    {
+      "title": "How I do \"awesome selfhosted\" |・∀・",
+      "link": "https://geek-cookbook.funkypenguin.co.nz/",
+      "created": "2025-10-13"
+    },
+    {
+      "title": "Coolify Crash Course | Self Host 101 | Secure Set up",
+      "link": "https://www.youtube.com/watch?v=taJlPG82Ucw",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Created this beauty in 2days : r/selfhosted",
+      "link": "https://www.reddit.com/r/selfhosted/s/gWGKXJSsPj",
+      "created": "2025-07-06"
+    }
+  ],
+  "important": [
+    {
+      "title": "The Service Mesh: What Every Software Engineer Needs to Know about the World's Most Over-Hyped Technology",
+      "link": "https://servicemesh.io/",
+      "created": "2020-08-07"
+    },
+    {
+      "title": "J.K. Rowling Writes about Her Reasons for Speaking out on Sex and Gender Issues",
+      "link": "https://www.jkrowling.com/opinions/j-k-rowling-writes-about-her-reasons-for-speaking-out-on-sex-and-gender-issues/",
+      "created": "2020-06-11"
+    },
+    {
+      "title": "Hyperfocus by Chris Bailey: Summary and Lessons",
+      "link": "https://link.medium.com/f675lHIaH6",
+      "created": "2020-05-22"
+    },
+    {
+      "title": "The only introduction to Redux (and React-Redux) you’ll ever need",
+      "link": "https://medium.com/javascript-in-plain-english/the-only-introduction-to-redux-and-react-redux-youll-ever-need-8ce5da9e53c6",
+      "created": "2020-05-21"
+    },
+    {
+      "title": "Ping",
+      "link": "https://raindrop.io/ping",
+      "created": "2020-05-19"
+    },
+    {
+      "title": "Statistical Notes",
+      "link": "https://www.gwern.net/Statistical-notes#someone-should-do-something-wishlist-of-miscellaneous-project-ideas",
+      "created": "2020-05-19"
+    },
+    {
+      "title": "Gwern.net Index of Essays",
+      "link": "https://www.gwern.net/",
+      "created": "2020-05-19"
+    },
+    {
+      "title": "Setup · React TypeScript Cheatsheets",
+      "link": "https://react-typescript-cheatsheet.netlify.app/docs/basic/setup",
+      "created": "2020-05-15"
+    },
+    {
+      "title": "So how DO you make those cool diagrams? July 2019 update",
+      "link": "https://rmoff.net/2019/07/11/so-how-do-you-make-those-cool-diagrams-july-2019-update/",
+      "created": "2020-05-13"
+    },
+    {
+      "title": "How to Create and Fix Memory Leaks With Chrome DevTools",
+      "link": "https://medium.com/better-programming/build-me-an-angular-app-with-memory-leaks-please-36302184e658",
+      "created": "2020-05-10"
+    },
+    {
+      "title": "Don’t Use Boolean Arguments, Use Enums",
+      "link": "https://medium.com/better-programming/dont-use-boolean-arguments-use-enums-c7cd7ab1876a",
+      "created": "2020-05-09"
+    },
+    {
+      "title": "How to Design a Web Application: Software Architecture 101",
+      "link": "https://medium.com/better-programming/how-to-design-a-web-application-software-architecture-101-df568b88da76",
+      "created": "2020-05-09"
+    },
+    {
+      "title": "How to Become a Better Developer Without Writing Code",
+      "link": "https://medium.com/better-programming/how-to-become-a-better-developer-without-writing-code-61d606929b64",
+      "created": "2020-05-09"
+    },
+    {
+      "title": "Follow the Law of Demeter",
+      "link": "https://medium.com/better-programming/follow-the-law-of-demeter-bf9a683bb5fd",
+      "created": "2020-05-09"
+    },
+    {
+      "title": "How to Progress Rapidly as a Developer",
+      "link": "https://medium.com/better-programming/how-to-progress-rapidly-as-a-developer-39a282ead61e",
+      "created": "2020-05-09"
+    },
+    {
+      "title": "My Unconventional Path to Tech",
+      "link": "https://medium.com/better-programming/my-unconventional-path-to-tech-f477ca3681ca",
+      "created": "2020-05-09"
+    },
+    {
+      "title": "Bruno Sabot – Medium",
+      "link": "https://medium.com/@brunosabot",
+      "created": "2020-05-09"
+    },
+    {
+      "title": "An Opinionated Way to Structure React Apps",
+      "link": "https://medium.com/better-programming/an-opinionated-way-to-structure-react-apps-10f87bf29952",
+      "created": "2020-05-09"
+    }
+  ],
+  "lifestyle": [],
+  "linux": [
+    {
+      "title": "NET",
+      "link": "https://www.net.in.tum.de/fileadmin/TUM/NET/NET-2024-04-1/NET-2024-04-1_16.pdf",
+      "created": "2025-11-30"
+    }
+  ],
+  "personal-finance": [
+    {
+      "title": "How To (Not) Invest Life Changing Money",
+      "link": "https://sillymoney.com/p/how-to-not-invest-life-changing-money",
+      "created": "2025-08-21"
+    }
+  ],
+  "random-stuff": [
+    {
+      "title": "The Math of Why You Can't Focus at Work",
+      "link": "https://justoffbyone.com/posts/math-of-why-you-cant-focus-at-work/",
+      "created": "2025-11-29"
+    },
+    {
+      "title": "TheAuditorTool/Auditor: Antidote to VibeCoding",
+      "link": "https://github.com/TheAuditorTool/Auditor",
+      "created": "2025-10-02"
+    },
+    {
+      "title": "Chalino Sanchez: Death Note",
+      "link": "https://rebirthofthem1.medium.com/chalino-sanchez-death-note-49731fa12612",
+      "created": "2025-08-27"
+    }
+  ],
+  "software-engineer": [
+    {
+      "title": "Everything I know about good system design",
+      "link": "https://www.seangoedecke.com/good-system-design/",
+      "created": "2026-10-17"
+    },
+    {
+      "title": "techxiv",
+      "link": "https://www.techxiv.dev/",
+      "created": "2026-08-23"
+    },
+    {
+      "title": "CS146S: The Modern Software Developer - Stanford University",
+      "link": "https://themodernsoftware.dev/",
+      "created": "2025-12-31"
+    },
+    {
+      "title": "The highest quality codebase",
+      "link": "https://gricha.dev/blog/the-highest-quality-codebase",
+      "created": "2025-12-12"
+    },
+    {
+      "title": "Ludwig - Bookmarks",
+      "link": "https://ludwigabap.com/resources",
+      "created": "2025-12-02"
+    },
+    {
+      "title": "Phil Eaton",
+      "link": "https://eatonphil.com/",
+      "created": "2025-10-12"
+    },
+    {
+      "title": "Home - The XY Problem",
+      "link": "https://xyproblem.info/",
+      "created": "2025-10-06"
+    },
+    {
+      "title": "Microservices Are a Tax Your Startup Probably Can’t Afford",
+      "link": "https://nexo.sh/posts/microservices-for-startups/",
+      "created": "2025-10-05"
+    },
+    {
+      "title": "Redis 101",
+      "link": "https://mrinalxdev.github.io/mrinalxblogs/blogs/redis.html",
+      "created": "2025-10-02"
+    },
+    {
+      "title": "What nobody tells developers about documentation - PostHog",
+      "link": "https://posthog.com/newsletter/what-nobody-tells-devs-about-docs",
+      "created": "2025-09-29"
+    },
+    {
+      "title": "GitHub - practical-tutorials/project-based-learning: Curated list of project-based tutorials",
+      "link": "https://github.com/practical-tutorials/project-based-learning?tab=readme-ov-file#go",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Architecting LARGE software projects.",
+      "link": "https://m.youtube.com/watch?v=sSpULGNHyoI",
+      "created": "2025-09-27"
+    },
+    {
+      "title": "Artisanal Handcrafted Git Repositories | drew's dev blog",
+      "link": "https://drew.silcock.dev/blog/artisanal-git/",
+      "created": "2025-07-26"
+    },
+    {
+      "title": "📚 From Zero to Software Engineer: 100+ Resources I Wish I Had at 18",
+      "link": "https://strategizeyourcareer.com/p/from-zero-to-software-engineer-100?utm_campaign=post",
+      "created": "2025-05-01"
+    },
+    {
+      "title": "papers-we-love/papers-we-love",
+      "link": "https://github.com/papers-we-love/papers-we-love",
+      "created": "2020-05-05"
+    }
+  ],
+  "system-design": [
+    {
+      "title": "System Design",
+      "link": "https://karanpratapsingh.com/courses/system-design",
+      "created": "2025-12-29"
+    }
+  ],
+  "thought-leadership": [
+    {
+      "title": "Noah Zender",
+      "link": "https://www.noahzender.com/ideas",
+      "created": "2026-05-21"
+    },
+    {
+      "title": "George Mack",
+      "link": "https://www.highagency.com/",
+      "created": "2025-07-20"
+    },
+    {
+      "title": "Imprisonment for Irresponsible Coding!",
+      "link": "https://www.yegor256.com/2015/11/24/imprisonment-for-irresponsible-coding.html",
+      "created": "2025-04-10"
+    },
+    {
+      "title": "Essays",
+      "link": "http://www.paulgraham.com/articles.html",
+      "created": "2020-05-05"
+    },
+    {
+      "title": "How to Get Rich: Every Episode",
+      "link": "https://nav.al/rich",
+      "created": "2020-05-05"
+    },
+    {
+      "title": "The Person I Call Most for Startup Advice (#97)",
+      "link": "https://tim.blog/2015/08/18/the-evolutionary-angel-naval-ravikant",
+      "created": "2020-04-22"
+    },
+    {
+      "title": "Naval Ravikant: The Angel Philosopher",
+      "link": "https://fs.blog/knowledge-project/naval-ravikant",
+      "created": "2020-04-22"
+    }
+  ],
+  "unread": [
+    {
+      "title": "Ideas | Pioneer",
+      "link": "https://pioneer.app/ideas",
+      "created": "2020-02-10"
+    },
+    {
+      "title": "How to get experience as a software engineer",
+      "link": "https://kentcdodds.com/blog/how-to-get-experience-as-a-software-engineer?ck_subscriber_id=363848639",
+      "created": "2019-08-13"
+    },
+    {
+      "title": "A Codebase is an Organism",
+      "link": "https://meltingasphalt.com/a-codebase-is-an-organism",
+      "created": "2019-07-30"
+    },
+    {
+      "title": "How does Shazam work? Music Recognition Algorithms, Fingerprinting, and Processing",
+      "link": "https://www.toptal.com/algorithms/shazam-it-music-processing-fingerprinting-and-recognition",
+      "created": "2019-07-15"
+    },
+    {
+      "title": "How to Push Through a Coding Rut and Begin Loving Learning Again",
+      "link": "https://learntocodewith.me/posts/coding-rut",
+      "created": "2019-01-05"
+    },
+    {
+      "title": "Blog · Benedikt Meurer",
+      "link": "https://benediktmeurer.de",
+      "created": "2018-12-30"
+    },
+    {
+      "title": "The Developer’s Edge: How To Become A Senior Developer",
+      "link": "https://medium.com/zerotomastery/developers-edge-how-to-become-a-senior-developer-f1ec1738cf45?_referrer=twitter",
+      "created": "2018-12-21"
+    },
+    {
+      "title": "Three Keys to Being a Productive Software Engineer — SitePoint",
+      "link": "https://www.sitepoint.com/productive-software-engineer",
+      "created": "2018-12-05"
+    },
+    {
+      "title": "Web Architecture 101 – VideoBlocks Product & Engineering",
+      "link": "https://engineering.videoblocks.com/web-architecture-101-a3224e126947",
+      "created": "2018-07-20"
+    },
+    {
+      "title": "How Operating Systems Work: 10 Concepts you Should Know as a Developer",
+      "link": "https://codeburst.io/how-operating-systems-work-10-concepts-you-should-know-as-a-developer-8d63bb38331f",
+      "created": "2018-04-20"
+    },
+    {
+      "title": "How JavaScript works: the mechanics of Web Push Notifications",
+      "link": "https://blog.sessionstack.com/how-javascript-works-the-mechanics-of-web-push-notifications-290176c5c55d",
+      "created": "2018-03-07"
+    },
+    {
+      "title": "The Blockchain Explained to Web Developers, Part 2: In Practice",
+      "link": "https://marmelab.com/blog/2016/05/20/blockchain-for-web-developers-in-practice.html",
+      "created": "2018-01-11"
+    },
+    {
+      "title": "The Blockchain Explained to Web Developers, Part 1: The Theory",
+      "link": "https://marmelab.com/blog/2016/04/28/blockchain-for-web-developers-the-theory.html",
+      "created": "2018-01-11"
+    },
+    {
+      "title": "A blockchain in 200 lines of code – Lauri Hartikka – Medium",
+      "link": "https://medium.com/@lhartikk/a-blockchain-in-200-lines-of-code-963cc1cc0e54",
+      "created": "2018-01-11"
+    }
+  ],
+  "youtube": [
+    {
+      "title": "Harness Engineering Full Course: Claude Code From First Principles",
+      "link": "https://www.youtube.com/watch?v=dHJxhvKIMlU",
+      "created": "2026-11-27"
+    },
+    {
+      "title": "Hyperextension (KNOW THE DIFFERENCE!)",
+      "link": "https://www.youtube.com/watch?v=8rXdAAwm8Rs",
+      "created": "2026-11-17"
+    },
+    {
+      "title": "AI Engineering Full Course for Beginners | LLMs RAG LangChain Agents & GenAI",
+      "link": "https://www.youtube.com/watch?v=QPMqFh-kn3g",
+      "created": "2026-10-25"
+    },
+    {
+      "title": "JEV Breakdown: The First AI Model Built For Code",
+      "link": "https://www.youtube.com/watch?v=2Bs0Ink_-Uo",
+      "created": "2026-09-18"
+    },
+    {
+      "title": "AI DevOps and Kubernetes: Kelsey Hightower on Whats Next",
+      "link": "https://www.youtube.com/watch?v=HdUbTyvrfKo",
+      "created": "2026-09-01"
+    },
+    {
+      "title": "Kubernetes and retiring at the top with Kelsey Hightower",
+      "link": "https://www.youtube.com/watch?v=UlXpOGIpITM",
+      "created": "2026-09-01"
+    },
+    {
+      "title": "Salfords food left me STUNNED",
+      "link": "https://www.youtube.com/watch?v=hJX_aUI6Ot8",
+      "created": "2026-08-28"
+    },
+    {
+      "title": "James Blunt - Goodbye My Lover (Live at Oxford Union 2016)",
+      "link": "https://www.youtube.com/watch?v=MfYx2Yg8imw",
+      "created": "2026-08-25"
+    },
+    {
+      "title": "How to Build a Personal Brand (Full Course)",
+      "link": "https://www.youtube.com/watch?v=Ch4Sl0POBhU",
+      "created": "2026-08-07"
+    },
+    {
+      "title": "Fall Asleep To How EVERYTHING CONNECTS In Avengers Doomsday",
+      "link": "https://www.youtube.com/watch?v=UMD1SvGp0RA",
+      "created": "2026-08-06"
+    },
+    {
+      "title": "GitHub stacked PRs are now available",
+      "link": "https://www.youtube.com/watch?v=kzQzmL2o8vk",
+      "created": "2026-07-30"
+    },
+    {
+      "title": "So You Still Wanna Be A Fighter?",
+      "link": "https://www.youtube.com/watch?v=Igs5Dknhlms",
+      "created": "2026-06-26"
+    },
+    {
+      "title": "Every Cloud Engineer Should Know These 5 Concepts",
+      "link": "https://www.youtube.com/watch?v=rFRTXdbN-pY",
+      "created": "2026-06-19"
+    },
+    {
+      "title": "Fundamentals of Backend Architecture - How to Design Scalable Software",
+      "link": "https://www.youtube.com/watch?v=Qa-7iWxDz1A",
+      "created": "2026-06-12"
+    },
+    {
+      "title": "Agent Harness explained in 8min..",
+      "link": "https://www.youtube.com/watch?v=1a1VXDdIyrk",
+      "created": "2026-05-25"
+    },
+    {
+      "title": "The New Code Sean Grove OpenAI",
+      "link": "https://www.youtube.com/watch?v=8rABwKRsec4",
+      "created": "2026-05-25"
+    },
+    {
+      "title": "\"Software Fundamentals Matter More Than Ever\" Matt Pocock",
+      "link": "https://www.youtube.com/watch?v=v4F1gFy-hqg",
+      "created": "2026-05-25"
+    },
+    {
+      "title": "GIBRALTAR TRAVEL GUIDE | Best Things To Do In Gibraltar For The Day ( Tips)",
+      "link": "https://www.youtube.com/watch?v=u3ceTR0N2OY",
+      "created": "2026-05-21"
+    },
+    {
+      "title": "I was laid off by Atlassian",
+      "link": "https://www.youtube.com/watch?v=55pTFVoclvE",
+      "created": "2026-05-13"
+    },
+    {
+      "title": "Your brain wasn't built to hold this much information | Richard Cytowic",
+      "link": "https://www.youtube.com/watch?v=t0qq9R__XiQ",
+      "created": "2026-05-02"
+    },
+    {
+      "title": "System Design Concepts Course and Interview Prep",
+      "link": "https://www.youtube.com/watch?v=F2FmTdLtb_4",
+      "created": "2026-04-08"
+    },
+    {
+      "title": "A45 Live from the Compound Open House (Afro House Afrobeat Remixes & House Set)",
+      "link": "https://www.youtube.com/watch?v=DFNsZduwPYg",
+      "created": "2026-04-05"
+    },
+    {
+      "title": "Multi-Cloud Infrastructure Without Leaving Your Kubernetes cluster",
+      "link": "https://www.youtube.com/watch?v=bPL6ciY_1nk",
+      "created": "2026-03-26"
+    },
+    {
+      "title": "Dmitry Bivol UNLEASHES 7-Punch Boxing Combination",
+      "link": "https://www.youtube.com/watch?v=JLdRDNaUaNc",
+      "created": "2026-02-26"
+    },
+    {
+      "title": "Computer Networking Fundamentals Course",
+      "link": "https://www.youtube.com/watch?v=fQbBPa0ADvs",
+      "created": "2026-02-20"
+    },
+    {
+      "title": "Focus now feel proud later",
+      "link": "https://www.youtube.com/watch?v=6ch20anAJsM",
+      "created": "2026-02-16"
+    },
+    {
+      "title": "From Beginner to Intermediate Runner (9 Habits I Wish I Knew Sooner)",
+      "link": "https://www.youtube.com/watch?v=OrHOGruY-eQ",
+      "created": "2025-12-17"
+    },
+    {
+      "title": "Advanced Context Engineering for Agents",
+      "link": "https://www.youtube.com/watch?v=IS_y40zY-hc",
+      "created": "2025-12-15"
+    },
+    {
+      "title": "Spac Nation Mariam Mola Exposed: Everyone Go Submit Your Salaries",
+      "link": "https://www.youtube.com/watch?v=6GhyAZtA8lA",
+      "created": "2025-11-23"
+    },
+    {
+      "title": "Cloud Computing Explained: The Most Important Concepts To Know",
+      "link": "https://www.youtube.com/watch?v=ZaA0kNm18pE",
+      "created": "2025-11-02"
+    },
+    {
+      "title": "Full Body Strength & Hypertrophy Workout",
+      "link": "https://www.youtube.com/watch?v=Rwu7qAO5ZBw",
+      "created": "2025-10-26"
+    },
+    {
+      "title": "Full Body Athlete Training | Power & Strength Workout",
+      "link": "https://www.youtube.com/watch?v=4cW5IO7gUWw",
+      "created": "2025-10-19"
+    },
+    {
+      "title": "The Savings Expert: Passive Income Is A Scam! Post-Traumatic Broke Syndrome Is Controlling Millions!",
+      "link": "https://www.youtube.com/watch?v=jFlnRBO8mcg",
+      "created": "2025-10-07"
+    },
+    {
+      "title": "Amp: The Emperor Has No Clothes",
+      "link": "https://www.youtube.com/watch?v=b4rOVZWLW6E",
+      "created": "2025-10-02"
+    },
+    {
+      "title": "How I Tamed Chaotic AI Coding with Simple Workflow Commands",
+      "link": "https://www.youtube.com/watch?v=LUFJuj1yIik",
+      "created": "2025-09-29"
+    },
+    {
+      "title": "I'm Changing How I Manage My Money Because of AI",
+      "link": "https://www.youtube.com/watch?v=VZMFp-mEWoM",
+      "created": "2025-09-06"
+    },
+    {
+      "title": "Don't Follow Your Dreams Follow Your Tools",
+      "link": "https://www.youtube.com/watch?v=f_Rqf-vxBM8",
+      "created": "2025-09-06"
+    },
+    {
+      "title": "Why You Should Learn Everything.",
+      "link": "https://www.youtube.com/watch?v=2mdCSJ3kLmo",
+      "created": "2025-09-06"
+    },
+    {
+      "title": "WTF Happened to James Jani?",
+      "link": "https://www.youtube.com/watch?v=LGtitmMwsB8",
+      "created": "2025-09-06"
+    },
+    {
+      "title": "Kubernetes Zero to Hero: The Complete Beginners Guide (2025 Edition)",
+      "link": "https://www.youtube.com/watch?v=MTHGoGUFpvE",
+      "created": "2025-09-03"
+    },
+    {
+      "title": "Tuomas Artman - Linear",
+      "link": "https://www.youtube.com/watch?v=Vk15EYX6C8g",
+      "created": "2025-08-21"
+    },
+    {
+      "title": "How to get properly hacked! by Julien Topcu",
+      "link": "https://www.youtube.com/watch?v=ipM1_7uPC38",
+      "created": "2025-08-21"
+    },
+    {
+      "title": "Defining the Role of Distinguished Engineers at AWS | Amazon Web Services",
+      "link": "https://m.youtube.com/watch?v=1yxWbw0CxR4",
+      "created": "2025-04-22"
+    }
+  ]
+}

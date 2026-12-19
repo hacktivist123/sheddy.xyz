@@ -9,25 +9,25 @@ tags:
 ---
 This article was originally published by me on the [Cloud Foundry Foundation Blog](https://medium.com/cloud-foundry-foundation/approaching-developer-relations-in-an-open-source-foundation-77b1c660bf95)
 
-### Introduction
+## Introduction
 
 In this tutorial, we will be deploying a full-stack application on Cloud Foundry with a Node.js backend and a MongoDB database service. I'll demonstrate how to use a database service we will create in our application to read, write data to our application, and also persist data. We will also make a few changes to our deployed application and re-deploy our application to see how fast Cloud Foundry updates our application in the browser.
 
-### Prerequisites
+## Prerequisites
 
 1. Cloud Foundry CLI
 2. Any Cloud Foundry distribution account. (I'll be using [anynines](https://paas.anynines.com/) for the sake of this tutorial)
 3. A [Cloudinary](https://cloudinary.com/) account for storing images that'll be uploaded (API key and API Secret)
-4. Basic Knowledge MongoDB, Node.js, and [Cloud Foundry](https://katacoda.com/cloudfoundry-tutorials/scenarios/trycf)
+4. Basic Knowledge MongoDB, Node.js, and [Cloud Foundry](https://www.cloudfoundry.org/get-started/)
 
-### Tech Stack
+## Tech Stack
 
 * The client-side of the application is written with EJS.
 * The server-side of the application is written in Node.js.
 * Cloudinary handles the storing of images that are uploaded.
 * MongoDB handles the storing of the image URLs that are used to display the images on the client-side.
 
-### Setting Up Our Application
+## Setting Up Our Application
 
 To get started, we have to clone our application from Github and install its dependencies on our machine. Run the following command to clone the application to your machine:
 
@@ -71,7 +71,7 @@ While this works locally, we cannot use the local MongoDB server when we deploy 
 
 Let's test this theory by deploying our application on Cloud Foundry.
 
-### Deploying our Application
+## Deploying our Application
 
 You can deploy to the application by running the following command:
 
@@ -85,13 +85,13 @@ If you've not noticed already when we push the application initially, it throws 
 
 We are getting this error because Cloud Foundry cannot recognize or see any connection URI for our MongoDB database. We need to create a MongoDB database service to fix this error and use the connection URI it provides for us.
 
-### Creating our MongoDB Database Service
+## Creating our MongoDB Database Service
 
-#### Why do we need a database service?
+### Why do we need a database service?
 
 Well, we need a database service because we cannot use a local database server when we deploy our application live and also to persist data. When you ***cf push,*** an entirely new version of your application is deployed and all old data will be deleted. What a database service will do for us is to persist data we've uploaded into our application so that even if we push our application on Cloud Foundry over and over again, we'll still have access to the existing data we've uploaded into our application database.
 
-#### Creating the Service
+### Creating the Service
 
 It's very easy to create a database service with Cloud Foundry; we can do that by running the following command:
 
@@ -159,7 +159,7 @@ Now we need to grab the database URI and use it on our application. We can do th
 MONGO_URI = mongodb://a9s-brk-usr-5fce266678f7b5d5061399d079c7cb58e3541b95:a9sfa381ca6ba0d48f166c0299b1ce4d119ff6321e1@mod22bb57-mongodb-0.node.dc1.a9ssvc:27017/mod22bb57
 ```
 
-### Why is this working?
+## Why is this working?
 
 In our ***index.js file***, we are grabbing the MONGO_URI variable from the env file and using it to start the database connection like so:
 
@@ -174,7 +174,7 @@ try {
 }
 ```
 
-### Pushing our app live with the database service
+## Pushing our app live with the database service
 
 Now let's try to push our application again and see whether it throws an error. We can do that by running:
 
@@ -190,7 +190,7 @@ If we navigate to the route that was created after the deployment, we'll see our
 
 ![](https://cdn-images-1.medium.com/max/1600/0*-DjuIJZBOCVBrkWL)
 
-### Making a change in our application
+## Making a change in our application
 
 Now let's make a change to our application, redeploy and see if the images in the database will still remain the same. For the change, let's make the color of the header text “**mini-instagram**” blue.
 
@@ -222,7 +222,7 @@ In the above media, I uploaded a new photo and then refreshed the application ov
 
 You can find the supporting Repo for this tutorial, [here](https://github.com/hacktivist123/cloudfoundry-nodejs-tutorial-pt-3) and you can also find the video tutorial [here](https://youtu.be/qvso2fRKRy8) if you prefer watching videos instead.
 
-### Conclusion
+## Conclusion
 
 In this tutorial, we took an application, deployed it on Cloud Foundry, created a MongoDB database service for the application, and then re-deployed it on Cloud Foundry. We also made a few changes to the application and redeployed it to see if we would lose any data but we didn't, thanks to the power of the database service we used.
 

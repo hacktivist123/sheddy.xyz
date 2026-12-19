@@ -12,13 +12,11 @@ In today's blog post, I'll be introducing Blackfire and how you can use Blackfir
 
 [Blackfire](https://blackfire.io/docs/introduction) is a code performance and observability solution that helps improve web applications performance at various steps in a software development life cycle: from development to test, staging and production. It's the complete solution for the monitoring and profiling of your web applications.
 
-![](https://lh6.googleusercontent.com/cUILAxAlKDfx0xjcGpOFhjqtqF5wY1xRTTHndwWnKhbrundFHjMRUQcMXr8KCswbLrO8DnnH2iCmuARoRE3kPbi1TV-G-kRDuLvx2USlQ9IvRYRBQEMgigoaVa0Y9ktatOeanbzM)
-
 Blackfire provides support for PHP and Python monitoring and profiling. It also supports Go profiling. It can also be used to carry out performance testing anywhere in your QA process.
 
 In this blog post, I'll be demonstrating how to monitor and profile Django applications with Blackfire.
 
-### Blackfire Installation Process
+## Blackfire Installation Process
 
 Blackfire has a number of uses from monitoring to profiling to even testing. In this section, I'm going to explain how to profile a Django application on Blackfire.
 
@@ -36,7 +34,7 @@ blackfire-python
 
 After confirming if you haveblackfire-pythonmodule installed on your machine, the next thing needed is to set up the Django project.
 
-### Setting up the Django project
+## Setting up the Django project
 
 To set up the Django project on a machine, you need to follow these steps:
 
@@ -86,7 +84,7 @@ blackfire-python python manage.py runserver
 
 Navigate to http://127.0.0.1:8000/ to see the bigfoot project running live in your browser.
 
-### Profiling the Django Project
+## Profiling the Django Project
 
 Now that we have installed Blackfire and set up our project, the next thing to do is to profile our project. Blackfire can do more than just profiling, we can run test cases and create test scenarios. In order to do more with Blackfire, you'll need to create a.blackfire.ymlfile in the project folder to write test cases and scenarios. For the purpose of this tutorial, we are going to profile the Django application we have running on a local machine. The easiest way to profile a project is via the [Blackfire chrome extension](https://chrome.google.com/webstore/detail/blackfire-profiler/miefikpgahefdbcgoiicnmpbeeomffld?hl=en). Here is how to profile a Django project with the Blackfire:
 
@@ -112,6 +110,6 @@ If I make these improvements to my application code, i should have a more perfor
 
 There are so many other capabilities of Blackfire like profiling automation, performance testing, executing test scenarios etc. To see more capabilities of Blackfire, watch this short [video](https://youtu.be/ykpZlSjYmRk).
 
-### Conclusion
+## Conclusion
 
 In today's blog post of the 7days of Platform.sh series, I discussed what Blackfire is and the awesome capabilities that it has. I configured and set up a Django application for Blackfire and profiled it. On the next day of the series, I will be discussing how to set up and deploy a NextJS application on Platform.sh.

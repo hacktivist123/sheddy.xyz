@@ -1,0 +1,48 @@
+<button id="theme-toggle" type="button" aria-label="Switch to dark mode">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path class="moon" d="M21 14A9.4 9.4 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z" />
+    <g class="sun">
+      <circle cx="12" cy="12" r="4" />
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+    </g>
+  </svg>
+  <span id="theme-tip" aria-hidden="true"></span>
+</button>
+
+<script>
+  import {
+    applyTheme, readThemePreference, setThemePreference,
+    THEME_CHANGE_EVENT, THEME_STORAGE_KEY,
+  } from "@/lib/theme";
+
+  const button = document.getElementById("theme-toggle")!;
+  const tip = document.getElementById("theme-tip")!;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const isDark = () => document.documentElement.classList.contains("dark");
+
+  function sync() {
+    const label = isDark() ? "Switch to light mode" : "Switch to dark mode";
+    button.setAttribute("aria-label", label);
+    tip.textContent = label;
+    if (meta) meta.content = isDark() ? "#101827" : "#f8f8f5";
+  }
+
+  function refresh() {
+    // Older visits may have saved "system". Only an explicit choice enables dark mode.
+    const preference = readThemePreference() === "dark" ? "dark" : "light";
+    if (preference === document.documentElement.dataset.themePreference) return;
+    const detail = applyTheme(preference);
+    window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT, { detail }));
+  }
+
+  button.addEventListener("click", () => setThemePreference(isDark() ? "light" : "dark"));
+  window.addEventListener(THEME_CHANGE_EVENT, sync);
+  window.addEventListener("storage", e => {
+    if (e.key === THEME_STORAGE_KEY || e.key === null) refresh();
+  });
+  window.addEventListener("pageshow", e => {
+    if (e.persisted) refresh();
+  });
+  sync();
+</script>

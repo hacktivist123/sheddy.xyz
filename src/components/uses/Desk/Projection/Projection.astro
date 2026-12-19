@@ -1,0 +1,30 @@
+---
+import cover from "@/assets/playlist.jpg";
+import { getImage } from "astro:assets";
+import playlist from "@/data/desk-playlist.json";
+const label = await getImage({ src: cover, width: 192, format: "webp", quality: 80 });
+---
+<div class="projection" hidden>
+  <div class="beam"></div>
+  <section class="glass" aria-label="Playlist previews" data-tracks={JSON.stringify(playlist.tracks)}>
+    <header>
+      <a href={playlist.url} target="_blank" rel="noopener noreferrer" aria-label="Open the full playlist on Spotify">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M5 9Q12 6.5 19 10M6 12.6Q12 10.5 18 13.5M7 16Q12 14.5 17 16.7" stroke="white" stroke-linecap="round" stroke-width="1.7" fill="none"/></svg>
+        {playlist.name}
+      </a>
+      <button aria-label="Close player" class="dismiss"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 3l10 10M3 13L13 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="song">
+      <img src={label.src} width="58" height="58" alt="" loading="lazy"/>
+      <div aria-live="polite"><strong></strong><small></small></div>
+    </div>
+    <input type="range" min="0" max="100" step=".1" value="0" aria-label="Seek in preview"/>
+    <footer>
+      <span class="elapsed">0:00</span>
+      <button aria-label="Previous track" class="prev"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4v16L7 12z"/></svg></button>
+      <button aria-label="Play" class="toggle"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></button>
+      <button aria-label="Next track" class="next"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4v16l13-8z"/></svg></button>
+      <span class="count"></span>
+    </footer>
+  </section>
+</div>

@@ -1,0 +1,144 @@
+---
+import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
+import Canvas from "@/layouts/Canvas.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import Writing from "@/components/home/Writing/Writing.astro";
+const palette = [
+  ["paper", "Page"], ["ink", "Headings and copy"], ["action", "Links and actions"],
+  ["annotation", "Notes and reveals"], ["muted", "Descriptions and dates"],
+  ["surface", "Floating panels"], ["wash", "Hover and selection"],
+  ["line", "Row dividers"], ["link-hover", "Active links"], ["blue", "Focus rings"],
+];
+const formats = ["Books", "Index", "Shelf"];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <ThemeHead />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Design system · Sheddy</title>
+</head>
+<body>
+<Canvas>
+  <header class="opening">
+    <div class="metadata">SHEDDY.XYZ　 /　 DESIGN SYSTEM</div>
+    <h1>One voice.<br/><em>Many forms.</em></h1>
+    <p>Keep the controls familiar. Let the content decide what each page feels like.</p>
+    <nav aria-label="Guide sections">
+      {["Colour","Type","Layout","Patterns","Interaction"].map((label,i)=><a class="action-link" href={"#part"+i}>{label}</a>)}
+    </nav>
+  </header>
+  <section id="part0">
+    <SectionHeading id="colour">Colour <em>by role.</em><span slot="action" class="margin-note" id="copied" role="status">Tap a swatch to copy</span></SectionHeading>
+    <div class="palette">
+      {palette.map(([token,label])=><button data-colour={token}>
+        <span class="swatch" style={"background:var(--"+token+")"}></span>
+        <strong>{label}</strong><span class="metadata">--{token}</span><code></code>
+      </button>)}
+    </div>
+    <p>Use ink for reading, green for actions and blue for personal notes. Book covers, posters and photographs can bring their own colours. On dark artwork, use a light label with enough contrast.</p>
+  </section>
+  <section id="part1">
+    <SectionHeading id="type">Type <em>in context.</em></SectionHeading>
+    <div class="sample"><span class="metadata">GEIST　 /　 SECTION</span><strong>Selected <em>work.</em></strong></div>
+    <div class="sample"><span class="metadata">INSTRUMENT SERIF　 /　 ITALIC</span><em>and write about them.</em></div>
+    <div class="sample"><span class="metadata">GEIST　 /　 TITLE</span><b>Building AI Agents That Refuse to Guess</b></div>
+    <div class="sample"><span class="metadata">CAVEAT　 /　 MARGIN NOTE</span><span class="margin-note">When to stop and ask</span></div>
+    <div class="sample"><span class="metadata">SYSTEM MONO　 /　 METADATA</span><time class="metadata" datetime="2026-07-30">30 Jul 2026</time></div>
+    <div class="sample"><span class="metadata">GEIST　 /　 ACTION</span><a href="/blog" class="action-link">All posts</a></div>
+  </section>
+  <section id="part2">
+    <SectionHeading id="layout">Space <em>to read.</em></SectionHeading>
+    <div class="measure"><div>5vw through 680px</div><div>Up to 1450px of content</div><div>6.85vw on desktop</div></div>
+    <div class="scale">
+      {["space-xs","space-sm","space-md","space-lg","space-xl","target"].map(token=><div><i style={"width:var(--"+token+")"}></i><code>--{token}</code><span class="metadata"></span></div>)}
+    </div>
+    <p>Use a dark rule to start a section and a light rule between related items. Give interactive controls a 44px target. Let a long article sit in a narrower column than a gallery.</p>
+  </section>
+  <section id="part3">
+    <SectionHeading id="patterns">Same writing, <em>three ways.</em></SectionHeading>
+    <div class="switch" role="group" aria-label="Writing layout">
+      {formats.map((name,i)=><button aria-pressed={i===0} data-view={name}>{name}</button>)}
+    </div>
+    <p id="reason" aria-live="polite">Books give each essay a cover and a handwritten thought. Use them for a short selection.</p>
+    <div id="example" data-layout="Books"><Writing /></div>
+  </section>
+  <section id="part4">
+    <SectionHeading id="interaction">How it <em>feels.</em></SectionHeading>
+    <dl>
+      <dt>First contact</dt><dd>Hover over Writing in the header or focus it with Tab. Ink draws in 240 ms. On a phone, Index puts the same notes beside the links.</dd>
+      <dt>Discovery</dt><dd>The <a href="/" class="action-link">sentence hero</a> waits 200 ms before revealing a hint. Keyboard focus skips the wait. A tap opens the object directly.</dd>
+      <dt>Sound</dt><dd>Sound starts off. The key clacks and the book turns a page. Browsing project cards stays silent. Keep every action clear with the speaker muted.</dd>
+      <dt>Motion</dt><dd>Keep the anchor still while the object moves. Honour reduced motion and give dragging a button or keyboard alternative. Play video only while visible.</dd>
+      <dt>Room to experiment</dt><dd>Start with the task. An archive might need a fast index. A talk might deserve a moving poster. Try the idea with real content and keep it if the page becomes easier to use or more memorable.</dd>
+    </dl>
+    <a href="/" class="action-link">Back to the portfolio</a>
+  </section>
+</Canvas>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-colour]")) {
+    const rgb = getComputedStyle(button.querySelector(".swatch")!).backgroundColor;
+    const hex = "#" + rgb.match(/\d+/g)!.slice(0,3).map(n=>Number(n).toString(16).padStart(2,"0")).join("").toUpperCase();
+    button.querySelector("code")!.textContent=hex;
+    button.onclick=async()=>{
+      const status=document.querySelector("#copied")!;
+      try {await navigator.clipboard.writeText(hex);status.textContent="Copied "+hex}
+      catch {status.textContent=hex}
+    };
+  }
+  document.querySelectorAll(".scale i").forEach(bar=>bar.parentElement!.querySelector("span")!.textContent=getComputedStyle(bar).width);
+  const reasons = [
+    document.querySelector("#reason")!.textContent,
+    "An index makes it easier to scan dates and titles in a long archive.",
+    "A shelf puts the covers first. Try it for a visual collection or a short series."
+  ];
+  const choices=document.querySelectorAll<HTMLButtonElement>("[data-view]");
+  choices.forEach((button,i)=>button.onclick=()=>{
+    for (const choice of choices) choice.setAttribute("aria-pressed",String(button===choice));
+    document.querySelector<HTMLElement>("#example")!.dataset.layout=button.dataset.view;
+    document.querySelector("#reason")!.textContent=reasons[i];
+  });
+</script>
+<style>
+.opening{padding:clamp(44px,7cqw,108px) 0;text-align:center}
+h1{font:400 clamp(58px,10cqw,144px)/.96 var(--sans);letter-spacing:-.075em;margin:32px 0}
+em{font:italic 1.14em/1 var(--serif);letter-spacing:-.03em}
+p,dd{font:clamp(17px,1.8cqw,22px)/1.5 var(--sans);letter-spacing:-.025em;color:var(--muted);max-width:60ch}
+.opening p{margin:auto;max-width:39ch}
+.opening nav,.switch{display:flex;gap:0 22px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+section{padding-bottom:clamp(50px,8cqw,116px);border-top:1px solid}
+section :global(.portfolio-heading){flex-wrap:wrap}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 14px;margin:16px 0 36px}
+.palette button,.scale div{display:grid;text-align:left;gap:5px;align-content:start}
+.swatch{height:clamp(68px,10cqw,140px);border-radius:6px;border:1px solid #191b1a16;margin-bottom:8px}
+strong,b,dt{font-weight:480;letter-spacing:-.035em}
+.sample,dl{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:16px}
+.sample{border-top:1px solid var(--line);padding:24px 0}
+.sample strong,.sample>em{font-size:var(--section-size);line-height:1.1;letter-spacing:-.055em}
+.sample b{font-size:var(--title-size);line-height:1.14}
+.sample a{justify-self:start}
+.measure{display:flex;justify-content:space-between;padding:20px 0;border-block:1px solid var(--action);gap:10px;color:var(--action);text-align:center}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 10px;margin:32px 0}
+.scale i{height:12px;background:var(--action);margin-bottom:8px}
+.switch{margin:0;justify-content:start;gap:4px}
+.switch button{min-height:var(--target);padding:0 18px;border-radius:50px;color:var(--action)}
+.switch [aria-pressed=true]{background:var(--action);color:var(--paper)}
+#reason{margin-bottom:36px}
+[data-layout=Index] :global(.book),[data-layout=Index] :global(.margin-note){display:none}
+[data-layout=Index] :global(.essay){display:block;padding:20px 0}
+[data-layout=Index] :global(.essay div){display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+[data-layout=Index] :global(h3){font-size:clamp(20px,2.5cqw,30px)}
+[data-layout=Shelf] :global(#writing){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+[data-layout=Shelf] :global(header){grid-column:1/-1}
+[data-layout=Shelf] :global(.essay){display:flex;flex-direction:column;text-align:center;gap:32px}
+[data-layout=Shelf] :global(.essay h3){font-size:26px}
+[data-layout=Shelf] :global(.essay p){margin:auto}
+dl{align-items:baseline;row-gap:28px}dt{font-size:24px}dd{margin:0}
+@container(max-width:780px){[data-layout=Shelf] :global(#writing){grid-template-columns:1fr}}
+@container(max-width:720px){.palette{grid-template-columns:repeat(2,1fr)}.sample,dl{grid-template-columns:1fr;gap:12px}dd{margin-bottom:20px}.scale{grid-template-columns:repeat(3,1fr)}code,.measure{font-size:12px}.switch button{padding:0 14px}[data-layout=Index] :global(.essay div){gap:0;flex-direction:column}}
+</style>
+
+</body>
+</html>

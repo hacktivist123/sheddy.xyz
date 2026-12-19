@@ -6,7 +6,9 @@ summary: "An agent that can take action is not automatically safe to trust. Thes
 tags: ['AI', 'Developer Experience']
 ---
 
-I recently worked on an agent workflow that could inspect a codebase, call an external API, modify application files, run tests, and write a report.
+import ApprovalDiff from "@/components/blog/Figures/ApprovalDiff.astro";
+
+I recently worked on an agent workflow that could inspect a codebase, call an [external API](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction "Introduction to web APIs"), modify application files, run tests, and write a report.
 
 On paper, it worked. The agent had the tools and knowledge it needed to complete the task.
 
@@ -51,7 +53,7 @@ An agent that begins with "What should I change?" gives the developer all the wo
 For a coding workflow, that inspection can include:
 
 - The package manifest and framework.
-- The current Git diff.
+- The current [Git diff](https://git-scm.com/docs/git-diff "git-diff reference").
 - Recently modified application files.
 - Existing SDKs and configuration names.
 - Nearby tests.
@@ -127,6 +129,8 @@ After approval, the agent can:
 - Edit application source.
 - Create configuration.
 - Run the implementation and verification workflow.
+
+<ApprovalDiff />
 
 This is more reliable than asking for confirmation as a courtesy while leaving all tools available. The workflow should make the boundary explicit:
 

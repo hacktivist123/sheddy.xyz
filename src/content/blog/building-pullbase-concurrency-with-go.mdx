@@ -9,7 +9,7 @@ images: ['/static/images/type-safe-database-operations.png']
 
 Go's concurrency model is a key reason many developers choose the language for systems programming. In Pull Base, I've leveraged Go's context package extensively to create a robust concurrency pattern for our long-running operations. This approach ensures our application can gracefully handle shutdowns, timeouts, and cancellations.
 
-Let's examine how [Pull Base](https://pullbase.io) implements context-based concurrency management in its `GitMonitor` component, and how this pattern, aligned with standard library practices, can be applied to your own Go applications.
+Let's examine how [Pull Base](https://pullbase.io) implements [context-based](https://pkg.go.dev/context) concurrency management in its `GitMonitor` component, and how this pattern, aligned with standard library practices, can be applied to your own Go applications.
 
 ## The Problem: Managing Long-Running Operations
 
