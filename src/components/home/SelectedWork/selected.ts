@@ -67,6 +67,7 @@ export function initSelected(root: HTMLElement) {
       '<svg aria-hidden="true" width="18" height="18" style="margin-left:7px;vertical-align:middle;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3C7 8 7 16 12 21C17 16 17 8 12 3M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg>',
     );
     visit.href = url;
+    visit.dataset.projectName = name;
     cards.forEach((el, j) => {
       el.setAttribute("aria-pressed", String(i === j));
       el.tabIndex = i === j ? 0 : -1;

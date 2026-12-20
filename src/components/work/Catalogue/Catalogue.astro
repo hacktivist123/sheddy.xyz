@@ -48,7 +48,7 @@ const publishers = [...new Set(articles.map(article => article.publisher))];
   <div class="features">
     {featured.map(({index,heading,note,story,action,background}) => (
       <article class="pair">
-        <a class="tool" href={projects[index][3]} target="_blank" rel="noopener">
+        <a class="tool" data-project-name={projects[index][0]} href={projects[index][3]} target="_blank" rel="noopener">
           <div class="plate" style={{"--stock":background}}><Fragment set:html={prints[index]} /></div>
           <div class="tool-title"><h2><BreakableText text={projects[index][0]} /></h2><span class="action"><BreakableText text={action} /></span></div>
           <p>{projects[index][2]}</p>
@@ -69,7 +69,7 @@ const publishers = [...new Set(articles.map(article => article.publisher))];
     <h2>More <i>projects.</i></h2>
     <div id="other-tools">
       {more.map(project => (
-        <a href={project.url} target="_blank" rel="noopener">
+        <a data-project-name={project.name} href={project.url} target="_blank" rel="noopener">
           <div class="thumb" style={{"--stock":project.background}}>
             {"svg" in project ? <Fragment set:html={project.svg}/> : <img src={"/work/"+project.image+".svg"} width="90" height="80" alt="" />}
           </div>

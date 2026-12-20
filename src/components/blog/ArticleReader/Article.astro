@@ -4,6 +4,7 @@ import {render, type CollectionEntry} from "astro:content";
 import {existsSync} from "node:fs";
 import Canvas from "@/layouts/Canvas.astro";
 import Cover from "@/components/blog/Cover.astro";
+import MarginMarks from "./MarginMarks.astro";
 import "./reader.css";
 type Post = CollectionEntry<"blog">;
 interface Props {post:Post; index:number; older?:Post; newer?:Post; preview?:boolean}
@@ -82,6 +83,7 @@ const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"
           {!preview && post.data.tags.length > 1 && <div class="article-tags">
             {post.data.tags.map(tag=><a href={"/blog?topic="+encodeURIComponent(tag)}>{tag}</a>)}
           </div>}
+          {!preview && <MarginMarks page={"/blog/"+post.id} />}
           {!preview && <div class="more-writing">
             {older && <a href={"/blog/"+older.id}><span class="metadata">OLDER</span>{older.data.title}</a>}
             {newer && <a href={"/blog/"+newer.id}><span class="metadata">NEWER</span>{newer.data.title}</a>}

@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
+import Signature from "@/components/shared/Signature.astro";
+import "@/styles/portfolio.css";
+import "@/components/analytics/report.css";
+
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+const titles = Object.fromEntries(posts.map(post => ["/blog/" + post.id, post.data.title]));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <ThemeHead />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Private analytics · Shedrack Akintayo</title>
+  </head>
+  <body>
+    <main id="analytics">
+      <header>
+        <a href="/" aria-label="Sheddy, home"><Signature /></a>
+        <span class="meta">Private<span id="environment"></span></span>
+        <button id="lock" hidden>Lock report</button>
+      </header>
+      <h1>Site <em>activity</em></h1>
+      <form method="post" id="unlock">
+        <input hidden autocomplete="username" value="Sheddy" />
+        <label for="password">Analytics password</label>
+        <div class="entry">
+          <input id="password" type="password" autocomplete="current-password" required />
+          <button type="submit">View report</button>
+        </div>
+        <p role="status"></p>
+        <noscript>Turn on JavaScript to open this report.</noscript>
+      </form>
+      <div id="report" hidden data-titles={JSON.stringify(titles)}>
+        <p id="period" class="meta" tabindex="-1"></p>
+        <div class="pair">
+          <section>
+            <h2>Page views <span id="views"></span></h2>
+            <div class="plot">
+              <div id="bars" aria-hidden="true"></div>
+              <input type="range" min="0" id="day" aria-label="Page views by day" />
+            </div>
+            <output for="day" id="daily"></output>
+          </section>
+          <section>
+            <h2>Reading depth</h2>
+            <div id="depth"></div>
+          </section>
+        </div>
+        <section>
+          <h2>Articles</h2>
+          <p>“Reached the end” means 95% of the article came into view.</p>
+          <div id="articles"></div>
+        </section>
+        <div class="pair">
+          <section>
+            <h2>Traffic sources</h2>
+            <div id="sources"></div>
+          </section>
+          <section>
+            <h2>Project clicks</h2>
+            <div id="projects"></div>
+            <p>Each project counts once per page view.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script>import "@/components/analytics/report";</script>
+  </body>
+</html>

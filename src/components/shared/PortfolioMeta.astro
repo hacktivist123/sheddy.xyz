@@ -1,5 +1,6 @@
 ---
 const cards = {
+  "design-system": "Design system, a field guide by Shedrack Akintayo.",
   "at-my-desk": "Sheddy’s desk with the words “I build developer tools and write about them.”",
   writing: "My writing, a field guide by Shedrack Akintayo.",
   topics: "Topic index, a field guide by Shedrack Akintayo.",
@@ -79,3 +80,4 @@ const page = {
 <meta name="twitter:image" content={image} />
 <meta name="twitter:image:alt" content={alt} />
 <script type="application/ld+json" is:inline set:html={JSON.stringify(page).replaceAll("<", "\\u003c")} />
+<script>import "./activity";</script>

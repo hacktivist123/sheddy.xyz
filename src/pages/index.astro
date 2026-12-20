@@ -1,4 +1,5 @@
 ---
+import "@/components/home/scroll.css";
 import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
 import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
 import Canvas from "@/layouts/Canvas.astro";
@@ -47,6 +48,7 @@ const description = "I build developer tools and write about them. Selected open
     <script>
       import "@/components/home/Hero/hero";
       import { loadPostcard } from "@/components/shared/Footer/load-postcard";
+      import { mobileQuery, scrollFlow } from "@/components/home/scroll";
       import { enter } from "@/components/home/Hero/assembly";
       import { initSelected } from "@/components/home/SelectedWork/selected";
       import { createReels } from "@/components/home/Talks/reels";
@@ -62,18 +64,28 @@ const description = "I build developer tools and write about them. Selected open
           reels.step(event.key === "ArrowRight" ? 1 : -1);
         }
       });
-      // Load scroll effects on intent, or immediately for restored positions.
+      // Install the sticky layout before the first swipe. Keep the city
+      // artwork and weather code off the initial loading path.
+      let ready = false;
+      let tram: ((ready: boolean) => void) | undefined;
+      const mobile = matchMedia(mobileQuery).matches;
+      function setupMotion() {
+        scrollFlow((value) => {
+          ready = value;
+          tram?.(value);
+        });
+      }
+      if (mobile) setupMotion();
       const intent = new AbortController();
       function startScroll() {
         intent.abort();
-        const effects = import("@/components/home/motion").catch(() => null);
-        loadPostcard().then(async ({ setTramReady }) => {
-          const motion = await effects;
-          if (motion) motion.scrollFlow(setTramReady);
-          else setTramReady(true);
+        if (!mobile) setupMotion();
+        loadPostcard().then(({ setTramReady }) => {
+          tram = setTramReady;
+          tram(ready);
         });
       }
-      if (scrollY || location.hash || document.getElementById("manchester")!.getBoundingClientRect().top <= innerHeight) startScroll();
+      if (scrollY || location.hash || document.querySelector(".canvas")!.getBoundingClientRect().bottom <= innerHeight) startScroll();
       else for (const event of ["wheel", "touchmove", "scroll", "focusin"]) {
         window.addEventListener(event, startScroll, { passive: true, signal: intent.signal });
       }

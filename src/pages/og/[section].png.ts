@@ -3,6 +3,7 @@ import { fieldGuide } from "@/lib/field-guide";
 
 export function getStaticPaths() {
   return [
+    { params: { section: "design-system" }, props: { title: "Design system" } },
     { params: { section: "writing" }, props: { title: "My writing" } },
     { params: { section: "topics" }, props: { title: "Topic index" } },
   ];

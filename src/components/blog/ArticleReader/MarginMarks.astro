@@ -1,0 +1,165 @@
+---
+interface Props { page?: string }
+const marks = [
+  ["love", "Loved it", "M12 21S2 15 2 8.5C2 3 9 2 12 7C15 2 22 3 22 8.5C22 15 12 21 12 21Z"],
+  ["learn", "Learned", "M9 18C9 14 5 14 5 9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-6m-2-2 2 2 2-2"],
+  ["try", "Tried it", "M2 12 8 18 22 4M13 17l3 3 6-7"],
+];
+---
+<div data-marks={Astro.props.page ?? ""} hidden>
+  <span id="marks-prompt">What stayed with you?</span>
+  <div role="group" aria-labelledby="marks-prompt">
+    {marks.map(([value, label, path]) => (
+      <button type="button" value={value} aria-pressed="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
+          fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d={path} />
+        </svg>
+        {label}
+      </button>
+    ))}
+  </div>
+  <span role="status"></span>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-marks]");
+  if (root && (!root.dataset.marks || typeof crypto.randomUUID === "function")) {
+    const page = root.dataset.marks!;
+    const key = "mark:" + page;
+    const buttons = root.querySelectorAll("button");
+    const notice = root.querySelector('[role="status"]')!;
+    let timer: number;
+    let id: string = page ? crypto.randomUUID() : "";
+    let value = "";
+
+    function show(selected: string) {
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.value === selected));
+      }
+    }
+
+    function restore() {
+      try {
+        const saved = localStorage.getItem(key);
+        if (!saved) return;
+        const mark = JSON.parse(saved);
+        if (typeof mark.id === "string" && typeof mark.value === "string") {
+          id = mark.id;
+          value = mark.value;
+          show(value);
+        }
+      } catch {}
+    }
+
+    function persist() {
+      try { localStorage.setItem(key, JSON.stringify({ id, value })); } catch {}
+    }
+
+    if (page) restore();
+    root.hidden = false;
+    window.addEventListener("storage", event => {
+      if (page && event.key === key) restore();
+    });
+    window.addEventListener("pageshow", restore);
+
+    for (const button of buttons) {
+      button.addEventListener("click", async () => {
+        if (root.ariaBusy === "true") return;
+        root.ariaBusy = "true";
+        clearTimeout(timer);
+        notice.textContent = "";
+        const next = button.value === value ? "" : button.value;
+        // Keep the same ID if navigation interrupts a successful first request.
+        if (!page) {
+          value = next;
+          show(value);
+          root.ariaBusy = "false";
+          return;
+        }
+        if (!value) persist();
+        show(next);
+        try {
+          const response = await fetch("/api/activity", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ kind: "mark", page, id, value: next }),
+            keepalive: true,
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!response.ok) throw new Error();
+          value = next;
+          persist();
+          notice.textContent = value ? "Thank you!" : "Reaction removed.";
+          timer = window.setTimeout(() => { notice.textContent = ""; }, 2500);
+        } catch {
+          show(value);
+          notice.textContent = "Couldn’t save your reaction. Try again.";
+        } finally {
+          root.ariaBusy = "false";
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  [data-marks] {
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+    padding-top: 15px;
+    container-type: inline-size;
+  }
+  [data-marks]:not([hidden]) + :global(.more-writing) {
+    margin-top: 8px;
+  }
+  #marks-prompt {
+    color: var(--blue);
+    font: 500 24px/1.15 var(--hand);
+  }
+  [role="group"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 370px;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--action);
+    touch-action: manipulation;
+  }
+  svg, button:is([aria-pressed="true"], :focus-visible) {
+    color: var(--blue);
+  }
+  button[aria-pressed="true"] {
+    box-shadow: inset 0 -2px currentColor;
+  }
+  button[aria-pressed="true"]:not([value="try"]) svg {
+    fill: color-mix(in srgb, currentColor 24%, transparent);
+  }
+  [role="status"] {
+    display: block;
+    min-height: 1.5em;
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (hover: hover) {
+    button:hover { color: var(--blue); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition: transform 160ms ease-out, color 160ms; }
+    button:active { transform: scale(.95); }
+  }
+  @container (max-width: 268px) {
+    button { flex-direction: column; gap: 2px; min-height: 56px; }
+  }
+</style>

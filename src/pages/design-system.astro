@@ -1,4 +1,6 @@
 ---
+import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
+import MarginMarks from "@/components/blog/ArticleReader/MarginMarks.astro";
 import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
 import Canvas from "@/layouts/Canvas.astro";
 import SectionHeading from "@/components/shared/SectionHeading.astro";
@@ -18,7 +20,9 @@ const formats = ["Books", "Index", "Shelf"];
   <ThemeHead />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>Design system · Sheddy</title>
+  <PortfolioMeta card="design-system" title="Design system · Sheddy"
+    description="Explore the colours, type, layouts and interactions behind Shedrack Akintayo’s portfolio. Switch themes, copy colours and try the components." />
+  <link rel="icon" href="/favicon.svg" />
 </head>
 <body>
 <Canvas>
@@ -38,7 +42,7 @@ const formats = ["Books", "Index", "Shelf"];
         <strong>{label}</strong><span class="metadata">--{token}</span><code></code>
       </button>)}
     </div>
-    <p>Use ink for reading, green for actions and blue for personal notes. Book covers, posters and photographs can bring their own colours. On dark artwork, use a light label with enough contrast.</p>
+    <p>Actions use deep green on paper and soft white in Blue Hour. Handwritten notes stay blue in both themes. Switch themes in the header to compare the colours.</p>
   </section>
   <section id="part1">
     <SectionHeading id="type">Type <em>in context.</em></SectionHeading>
@@ -67,7 +71,17 @@ const formats = ["Books", "Index", "Shelf"];
   </section>
   <section id="part4">
     <SectionHeading id="interaction">How it <em>feels.</em></SectionHeading>
+    <div class="marks-demo">
+      <div>
+        <h3>Margin Marks</h3>
+        <p>At the end of an article, readers can leave one reaction. Only the writer sees the totals.</p>
+        <p>Try a mark here. Choose another to change it, or tap it again to undo. This example saves nothing.</p>
+      </div>
+      <MarginMarks />
+    </div>
     <dl>
+      <dt>Page transitions</dt><dd>Follow a link and a thin ink line traces the change of page. With reduced motion on, the page changes immediately.</dd>
+      <dt>Reading aloud</dt><dd>On <a class="action-link" href="/blog/building-pullbase-concurrency-with-go">an article</a>, press play to hear the narration. The highlighted words follow the voice, and you can change the speed without losing your place.</dd>
       <dt>First contact</dt><dd>Hover over Writing in the header or focus it with Tab. Ink draws in 240 ms. On a phone, Index puts the same notes beside the links.</dd>
       <dt>Discovery</dt><dd>The <a href="/" class="action-link">sentence hero</a> waits 200 ms before revealing a hint. Keyboard focus skips the wait. A tap opens the object directly.</dd>
       <dt>Sound</dt><dd>Sound starts off. The key clacks and the book turns a page. Browsing project cards stays silent. Keep every action clear with the speaker muted.</dd>
@@ -78,7 +92,11 @@ const formats = ["Books", "Index", "Shelf"];
   </section>
 </Canvas>
 <script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-colour]")) {
+  import { THEME_CHANGE_EVENT } from "@/lib/theme";
+
+  function refreshPalette() {
+    document.querySelector("#copied")!.textContent = "Tap a swatch to copy";
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-colour]")) {
     const rgb = getComputedStyle(button.querySelector(".swatch")!).backgroundColor;
     const hex = "#" + rgb.match(/\d+/g)!.slice(0,3).map(n=>Number(n).toString(16).padStart(2,"0")).join("").toUpperCase();
     button.querySelector("code")!.textContent=hex;
@@ -87,7 +105,10 @@ const formats = ["Books", "Index", "Shelf"];
       try {await navigator.clipboard.writeText(hex);status.textContent="Copied "+hex}
       catch {status.textContent=hex}
     };
+    }
   }
+  refreshPalette();
+  window.addEventListener(THEME_CHANGE_EVENT, refreshPalette);
   document.querySelectorAll(".scale i").forEach(bar=>bar.parentElement!.querySelector("span")!.textContent=getComputedStyle(bar).width);
   const reasons = [
     document.querySelector("#reason")!.textContent,
@@ -128,16 +149,21 @@ strong,b,dt{font-weight:480;letter-spacing:-.035em}
 #reason{margin-bottom:36px}
 [data-layout=Index] :global(.book),[data-layout=Index] :global(.margin-note){display:none}
 [data-layout=Index] :global(.essay){display:block;padding:20px 0}
-[data-layout=Index] :global(.essay div){display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+[data-layout=Index] :global(.essay > a){display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
 [data-layout=Index] :global(h3){font-size:clamp(20px,2.5cqw,30px)}
 [data-layout=Shelf] :global(#writing){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
 [data-layout=Shelf] :global(header){grid-column:1/-1}
 [data-layout=Shelf] :global(.essay){display:flex;flex-direction:column;text-align:center;gap:32px}
 [data-layout=Shelf] :global(.essay h3){font-size:26px}
 [data-layout=Shelf] :global(.essay p){margin:auto}
+.marks-demo{display:grid;grid-template-columns:1fr 1fr;gap:16px 7%;align-items:center;padding:24px 0;border-block:1px solid var(--line);margin-bottom:48px}
+.marks-demo h3{font:480 var(--title-size)/1.15 var(--sans);letter-spacing:-.045em;margin:0}
+.marks-demo p{margin:12px 0}
+.marks-demo :global([data-marks]){margin:0;border:0}
+@container(max-width:780px){.marks-demo{grid-template-columns:1fr}}
 dl{align-items:baseline;row-gap:28px}dt{font-size:24px}dd{margin:0}
 @container(max-width:780px){[data-layout=Shelf] :global(#writing){grid-template-columns:1fr}}
-@container(max-width:720px){.palette{grid-template-columns:repeat(2,1fr)}.sample,dl{grid-template-columns:1fr;gap:12px}dd{margin-bottom:20px}.scale{grid-template-columns:repeat(3,1fr)}code,.measure{font-size:12px}.switch button{padding:0 14px}[data-layout=Index] :global(.essay div){gap:0;flex-direction:column}}
+@container(max-width:720px){.palette{grid-template-columns:repeat(2,1fr)}.sample,dl{grid-template-columns:1fr;gap:12px}dd{margin-bottom:20px}.scale{grid-template-columns:repeat(3,1fr)}code,.measure{font-size:12px}.switch button{padding:0 14px}[data-layout=Index] :global(.essay > a){gap:0;flex-direction:column}}
 </style>
 
 </body>

@@ -1,0 +1,74 @@
+/* Pin the postcard behind the page. The bottom inset cancels changes
+   in browser chrome. Tall postcards release early enough to scroll. */
+@media (prefers-reduced-motion: no-preference) and ((max-width: 768px) or (pointer: coarse)) {
+  #manchester[data-defer-reveal] {
+    position: sticky;
+    bottom: calc(100% - max(100lvh, var(--postcard-height) + 9svh));
+  }
+}
+
+/* Keep progress tied to the swipe in both directions. The fan and
+   the reels retain their own horizontal gesture transforms. */
+@supports (animation-timeline: view()) and (animation-range: entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and ((max-width: 768px) or (pointer: coarse)) {
+    /* Keep the timeline separate from the animation shorthand for Chrome. */
+    #stage h1, #writing .essay .book, #moving-posters, #rotation .sleeve {
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view(block);
+    }
+    #stage h1 {
+      animation-name: home-exit;
+      animation-range: exit 0% exit 100%;
+    }
+
+    #writing .essay .book {
+      animation-name: home-cover;
+      animation-range: entry 0% cover 32%;
+    }
+    #writing .essay:nth-of-type(even) .book { --angle: 10deg; }
+
+    #moving-posters, #rotation .sleeve {
+      animation-name: home-rise;
+      animation-range: entry 0% cover 33%;
+    }
+
+    /* Follow the exposed half of the fourth lane, from the top of the
+       sleeve to the bottom. The record covers the other half. */
+    #rotation .sleeve {
+      view-timeline-name: --sleeve;
+      view-timeline-inset: 0px calc(100% - 100lvh);
+    }
+    #runner, #record {
+      animation-timeline: --sleeve;
+      animation-range: cover 10% cover 88%;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    #runner {
+      cx: 0;
+      cy: 0;
+      offset-path: path("M259 38 H150 A112 112 0 0 0 150 262 H259");
+      offset-rotate: 0deg;
+      animation-name: track-run;
+    }
+    #record {
+      transform-origin: 390px 150px;
+      animation-name: record-turn;
+    }
+    @keyframes track-run { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    @keyframes record-turn { from { rotate: -165deg; } to { rotate: 0deg; } }
+
+    @keyframes home-exit {
+      to { translate: 0 -36px; opacity: 0.4; }
+    }
+    @keyframes home-cover {
+      from { translate: 0 40px; rotate: var(--angle, -10deg); }
+      to { translate: 0 0; rotate: 0deg; }
+    }
+    @keyframes home-rise {
+      from { translate: 0 54px; scale: 0.94; opacity: 0.68; }
+      to { translate: 0 0; scale: 1; opacity: 1; }
+    }
+  }
+}

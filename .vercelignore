@@ -5,3 +5,6 @@ docs/
 .env
 .env.*
 supabase/.temp/
+
+/prototypes/
+/src/prototypes/

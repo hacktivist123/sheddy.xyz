@@ -9,6 +9,7 @@ import { loadEnv } from "vite";
 import { mkdirSync } from "node:fs";
 import { localGuestbook } from "./dev/local-guestbook.ts";
 import { notesApi } from "./api/notes.ts";
+import { localActivity } from "./dev/local-activity.ts";
 import contact from "./api/contact.ts";
 import { remarkReadingTime } from "./remark-reading-time.ts";
 
@@ -17,8 +18,9 @@ function serveApi(server: import("vite").ViteDevServer) {
   const env = loadEnv(server.config.mode, server.config.root, [
     "RESEND_",
     "CONTACT_",
+    "ANALYTICS_PASSWORD",
   ]);
-  for (const name of ["RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO"]) {
+  for (const name of ["ANALYTICS_PASSWORD", "RESEND_API_KEY", "CONTACT_FROM", "CONTACT_TO"]) {
     if (env[name]) process.env[name] ??= env[name];
   }
   // Never write development messages to the live guestbook.
@@ -34,13 +36,23 @@ function serveApi(server: import("vite").ViteDevServer) {
     }
     return notes;
   }
+  let activity: ReturnType<typeof localActivity> | undefined;
   server.middlewares.use(async (req, res, next) => {
     const path = req.url?.split("?")[0];
-    if (path !== "/api/contact" && path !== "/api/notes") return next();
+    if (path !== "/api/activity" && path !== "/api/contact" && path !== "/api/notes") return next();
     try {
       const request = createRequestFromNodeRequest(req, {
         bodySizeLimit: 8192,
       });
+      if (path === "/api/activity") {
+        if (!activity) {
+          mkdirSync(".astro", { recursive: true });
+          activity = localActivity(".astro/activity-pg");
+          server.httpServer?.once("close", () => activity?.db.close());
+        }
+        await writeResponse(await activity.handle(request), res);
+        return;
+      }
       const response = path === "/api/notes"
         ? await guestbook()(request, req.socket.remoteAddress ?? "local")
         : await contact.fetch(request);
@@ -62,7 +74,24 @@ export default defineConfig({
     prefetchAll: false,
     defaultStrategy: "hover",
   },
-  integrations: [react(), mdx()],
+  integrations: [
+    react(),
+    mdx(),
+    {
+      name: "local-prototypes",
+      hooks: {
+        "astro:config:setup"({ command, injectRoute }) {
+          if (command !== "dev") return;
+          for (const name of ["between-the-lines", "reader", "work"]) {
+            injectRoute({
+              pattern: "/prototypes/" + name,
+              entrypoint: "./src/prototypes/pages/" + name + ".astro",
+            });
+          }
+        },
+      },
+    },
+  ],
 
   vite: {
     plugins: [

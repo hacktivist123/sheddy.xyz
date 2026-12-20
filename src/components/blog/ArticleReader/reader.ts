@@ -140,6 +140,7 @@ function listen() {
   voices();
   if (audio) {
     audio.volume = volume.valueAsNumber;
+    audio.onplaying = () => document.dispatchEvent(new Event("article:playing"));
     audio.onplay = () => {
       current = audio;
       display();
@@ -187,6 +188,7 @@ function listen() {
       synth.getVoices().find((v) => v.voiceURI === selected) || null;
     utterance.rate = rate;
     utterance.volume = volume.valueAsNumber;
+    utterance.onstart = () => document.dispatchEvent(new Event("article:playing"));
     utterance.onend = () => {
       if (current !== utterance) return;
       current = null;
