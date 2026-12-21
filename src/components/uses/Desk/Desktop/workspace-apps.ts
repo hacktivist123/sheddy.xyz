@@ -1,3 +1,4 @@
+import { arrow } from "@/components/shared/arrow";
 import { guestbook } from "./guestbook";
 const paths = {
   back: "M15 5l-7 7 7 7",
@@ -149,7 +150,7 @@ export function workspaceApps({
             ? [name]
             : ["Desktop", name];
       $(".path").innerHTML =
-        path.map((n) => `<button data-place="${n}">${n}</button>`).join(" › ") +
+        path.map((n) => `<button data-place="${n}">${n}</button>`).join(arrow("forward")) +
         `<span>${rows.length} item${rows.length === 1 ? "" : "s"}</span>`;
       body
         .querySelectorAll<HTMLElement>("[data-place]")

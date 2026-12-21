@@ -1,3 +1,4 @@
+import { arrow } from "@/components/shared/arrow";
 import { talks } from "@/data/reels";
 import { gsap } from "gsap";
 export function createReels(stage: HTMLElement) {
@@ -29,7 +30,7 @@ export function createReels(stage: HTMLElement) {
     cleanup?.();
 
     stage.innerHTML =
-      '<div class="reel-window" role="group" tabindex="0" aria-label="Talk previews. Use left or right arrow keys to browse."></div><div class="controls"><div class="actions"><button class="toggle"></button><button aria-label="Previous talk">←</button><button aria-label="Next talk">→</button></div></div>';
+      `<div class="reel-window" role="group" tabindex="0" aria-label="Talk previews. Use left or right arrow keys to browse."></div><div class="controls"><div class="actions"><button class="toggle"></button><button aria-label="Previous talk">${arrow("left")}</button><button aria-label="Next talk">${arrow("right")}</button></div></div>`;
     const $ = <E extends Element = HTMLElement>(s: string) =>
         stage.querySelector<E>(s)!,
       roll = $(".reel-window"),

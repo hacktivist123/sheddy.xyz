@@ -1,4 +1,5 @@
 ---
+import { arrow } from "@/components/shared/arrow";
 import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
 import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
 import Canvas from "@/layouts/Canvas.astro";
@@ -46,8 +47,8 @@ const tags = ["#e8e4d8","#dbe4f7","#dbe8de","#ede4f7","#f3e6c7"];
           <button id="expand" aria-controls="folders" aria-expanded="false">All folders</button>
           <div class="arrows">
             <small id="range"></small>
-            <button id="prev" aria-label="Previous folders">←</button>
-            <button id="next" aria-label="Next folders">→</button>
+            <button id="prev" aria-label="Previous folders"><Fragment set:html={arrow("left")} /></button>
+            <button id="next" aria-label="Next folders"><Fragment set:html={arrow("right")} /></button>
           </div>
         </div>
         <section aria-labelledby="folder-title">

@@ -1,3 +1,4 @@
+import { arrow } from "@/components/shared/arrow";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
 export function challenge(root: HTMLElement) {
@@ -127,7 +128,7 @@ export function challenge(root: HTMLElement) {
   panel.innerHTML = `<div class="row spread stamp"><span class="topic"></span><span class="count"></span></div>
     <div class="question" tabindex="-1"></div><div class="options"></div>
     <div class="reply" role="status"></div>
-    <div class="row spread foot"><button type="button" class="share" aria-live="polite">Copy challenge</button><button type="button" class="solid">Next challenge →</button></div>
+    <div class="row spread foot"><button type="button" class="share" aria-live="polite">Copy challenge</button><button type="button" class="solid">Next challenge ${arrow("right")}</button></div>
     <textarea readonly hidden aria-label="Challenge to copy"></textarea>`;
   const share = get(".share"),
     field = get<HTMLTextAreaElement>("textarea"),

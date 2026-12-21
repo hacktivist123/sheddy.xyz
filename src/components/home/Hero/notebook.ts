@@ -1,3 +1,4 @@
+import { arrow } from "@/components/shared/arrow";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
 
@@ -96,7 +97,7 @@ export function notebook(root: HTMLElement) {
               p,
             ) => `<button type="button" class="np-pick" data-do="${posts.indexOf(p)}"><span>
             ${p === saved ? `<small>Resume · ${Math.round(lastRead!.ratio * 100)}% read</small>` : meta(p)}
-            ${p.title}</span><span aria-hidden="true">→</span></button>`,
+            ${p.title}</span><span aria-hidden="true">${arrow("right")}</span></button>`,
           )
           .join(""),
       focus,
@@ -111,7 +112,7 @@ export function notebook(root: HTMLElement) {
     show(
       `${meta(p)}<progress max="1" value="0" aria-label="Reading progress"></progress>
         <article tabindex="0" aria-label="${p.title}"><div class="np-title">${p.title}</div>${p.body}</article>
-        <div class="np-foot">${button("← Back", "back")}<a target="_blank" rel="noopener noreferrer" href="/blog/${p.slug}">Full page</a></div>`,
+        <div class="np-foot">${button(arrow("left") + " Back", "back")}<a target="_blank" rel="noopener noreferrer" href="/blog/${p.slug}">Full page</a></div>`,
       "article",
     );
     const article = panel.querySelector("article")!;

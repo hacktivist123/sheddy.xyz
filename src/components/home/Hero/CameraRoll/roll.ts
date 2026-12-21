@@ -1,3 +1,4 @@
+import { arrow } from "@/components/shared/arrow";
 import portrait from "@/assets/portrait.jpg";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
@@ -36,7 +37,7 @@ export function cameraRoll(root: HTMLElement) {
     <div class="rr-footer">
       <div aria-live="polite" aria-atomic="true"><span class="rr-count"></span><span class="rr-caption"></span></div>
       <span class="rr-tip">Drag the arc</span>
-      <div class="rr-arrows"><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div>
+      <div class="rr-arrows"><button aria-label="Previous photo">${arrow("left")}</button><button aria-label="Next photo">${arrow("right")}</button></div>
     </div></section>`;
   const find = <E extends Element = HTMLElement>(s: string) =>
       root.querySelector<E>(s)!,

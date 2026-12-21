@@ -1,3 +1,4 @@
+import { arrow } from "@/components/shared/arrow";
 import { projects, workbenchPrints } from "@/data/work";
 import { wordParts } from "@/lib/word-parts";
 import { gsap } from "gsap";
@@ -20,9 +21,9 @@ export function initSelected(root: HTMLElement) {
   root.innerHTML = `<div class="sw-heading"><h2>Selected <em>work.</em></h2>
     <div class="sw-tools"><button class="sw-shuffle" aria-label="Shuffle projects"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.5-1.3 5-3.4M14 9c1.5-2 3-3 5-3h2m-4-4 4 4-4 4"/></svg> Shuffle</button><small></small></div></div>
     <div class="sw-fan" role="group" aria-label="Project cards">${controls}</div>
-    <div class="sw-summary"><button type="button" aria-label="Previous project">←</button>
+    <div class="sw-summary"><button type="button" aria-label="Previous project">${arrow("left")}</button>
     <div class="sw-caption" aria-live="polite" aria-atomic="true"><h3><span></span></h3><p></p><a target="_blank" rel="noopener"></a></div>
-    <button type="button" aria-label="Next project">→</button></div>`;
+    <button type="button" aria-label="Next project">${arrow("right")}</button></div>`;
   const fan = root.querySelector<HTMLElement>(".sw-fan")!,
     cards = [...fan.children] as HTMLButtonElement[];
   const shuffle = root.querySelector<HTMLElement>(".sw-shuffle")!;

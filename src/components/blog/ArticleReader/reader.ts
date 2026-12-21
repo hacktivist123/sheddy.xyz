@@ -244,7 +244,7 @@ function listen() {
       rate = Number(button.value);
       for (const option of speed.children)
         option.setAttribute("aria-pressed", String(option === button));
-      $("#settings").textContent = $("#speed-text").textContent = rate + "×";
+      $("#settings span").textContent = $("#speed-text").textContent = rate + "×";
       $("#settings").setAttribute("aria-label", rate + "×, voice and playback settings");
       if (audio) audio.playbackRate = rate;
       else if (current) speak();

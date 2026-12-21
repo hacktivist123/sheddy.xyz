@@ -1,4 +1,5 @@
 ---
+import { arrow } from "@/components/shared/arrow";
 import "./detour.css";
 // A fictional GPS track, including the return legs along the same streets.
 const track = "346,320 349,290 350,267 351,248 355,199 355,186 359,150 360,119 364,87 363,78 359,77 347,88 313,126 295,144 259,184 249,192 220,227 196,253 195,257 201,258 247,255 307,251 352,248 399,244 417,241 447,228 459,226 461,204 463,169 465,125 469,108 493,83 504,80 556,77 586,76 617,73 630,79 654,101 659,113 661,159 663,181 664,225 666,259 662,278 634,307 625,312 569,317 526,318 503,320 495,317 465,289 458,277 459,249 459,226 456,250 456,277 462,291 494,320 504,323 564,319 627,315 638,309 665,280 679,269 694,265 720,241 731,234 784,230 827,227 870,224 929,221 935,222 932,225 871,227 830,229 784,233 734,237 728,234 737,222 775,181 801,152 823,127 852,96 873,72 878,71 879,78 877,108 876,139 873,187 871,226 870,241 869,279 866,316";
@@ -37,7 +38,7 @@ const track = "346,320 349,290 350,267 351,248 355,199 355,186 359,150 360,119 3
       <div class="km" aria-hidden="true">4.04 km</div>
       <small>Unplanned detour</small>
       <div class="links">
-        <a class="home" href="/">Back home <span aria-hidden="true">↵</span></a>
+        <a class="home" href="/">Back home <span aria-hidden="true"><Fragment set:html={arrow("enter")} /></span></a>
         <a href="https://www.strava.com/athletes/172219754" target="_blank" rel="noopener noreferrer">See my runs</a>
       </div>
     </div>

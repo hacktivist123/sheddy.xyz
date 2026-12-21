@@ -1,3 +1,4 @@
+import { arrow } from "@/components/shared/arrow";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
 
@@ -133,11 +134,11 @@ function refresh(reset = true) {
     (filtered ? "result" : "post") +
     (total === 1 ? "" : "s") +
     (suffix ? `   /   ${suffix}` : "");
-  order.textContent = filtered
+  order.innerHTML = filtered
     ? "Clear filter"
     : ascending
-      ? "Oldest first ↑"
-      : "Newest first ↓";
+      ? `Oldest first ${arrow("up")}`
+      : `Newest first ${arrow("down")}`;
   more.hidden = total <= limit;
   find("#empty").hidden = total !== 0 || !rows.length;
   save();

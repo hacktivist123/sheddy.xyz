@@ -1,4 +1,5 @@
 ---
+import { arrow } from "@/components/shared/arrow";
 import BreakableText from "@/components/shared/BreakableText.astro";
 import {render, type CollectionEntry} from "astro:content";
 import {existsSync} from "node:fs";
@@ -60,7 +61,7 @@ const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"
                 <div class="wave" aria-hidden="true"></div>
                 <input type="range" min="0" value="0" id="seek" aria-label="Article position"/>
               </div>
-              <button id="settings" popovertarget="voice-panel" aria-label="1×, voice and playback settings">1×</button>
+              <button id="settings" popovertarget="voice-panel" aria-label="1×, voice and playback settings"><span>1×</span> <Fragment set:html={arrow("expand")} /></button>
               <div popover id="voice-panel" role="dialog" aria-label="Playback settings">
                 <div class="panel-title"><strong>Reading voice</strong><button popovertarget="voice-panel" popovertargetaction="hide" aria-label="Close settings">×</button></div>
                 <div id="voices" role="group" aria-label="Reading voice"></div>

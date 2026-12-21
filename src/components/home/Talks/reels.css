@@ -195,7 +195,7 @@
     border-color: transparent;
     color: var(--paper);
   }
-  .actions svg {
+  .actions .toggle svg {
     width: 18px;
     height: 18px;
   }

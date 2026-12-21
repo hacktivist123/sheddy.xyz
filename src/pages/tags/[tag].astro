@@ -1,4 +1,5 @@
 ---
+import { arrow } from "@/components/shared/arrow";
 import {getTopics,formats,count,type Topic} from "../../data/topics";
 import {topicInitial} from "@/components/topics/TopicIndex/initial";
 import BreakableText from "@/components/shared/BreakableText.astro";
@@ -18,7 +19,7 @@ const {topic}=Astro.props
 ---
 <Page title={topic.name+" · Topics"} href={topic.href} description={`Explore ${topic.name} with Shedrack Akintayo. ${formats.flatMap(f => topic[f]).slice(0, 2).map(item => item.title).join(" · ")}`}>
   <div id="detail">
-    <a class="return" href="/tags">‹　All topics</a>
+    <a class="return" href="/tags"><Fragment set:html={arrow("back")} />All topics</a>
     <header><h1><i>{topicInitial(topic.name)} /</i> <BreakableText text={topic.name} /></h1></header>
     {count(topic) > 0 ? <>
       <nav aria-label="Filter by format">

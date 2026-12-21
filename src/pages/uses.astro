@@ -1,4 +1,5 @@
 ---
+import { arrow } from "@/components/shared/arrow";
 import PortfolioMeta from "@/components/shared/PortfolioMeta.astro";
 import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
 import Canvas from "@/layouts/Canvas.astro";
@@ -39,7 +40,7 @@ import "@/components/uses/Inventory/uses.css";
                 <div class="entry">
                   <b><SetupIcon name={typeof id==="number" ? tools[id][0] : id}/><span>{typeof id==="number" ? tools[id][0] : id}</span></b>
                   <p>{note}</p>
-                  {typeof id==="number" && <button data-id={id} aria-label={`${title === "Coffee" ? "View in 3D" : "On the desk"} · ${tools[id][0]}`}>{title==="Coffee"?"View in 3D":"On the desk"}　›</button>}
+                  {typeof id==="number" && <button data-id={id} aria-label={`${title === "Coffee" ? "View in 3D" : "On the desk"} · ${tools[id][0]}`}>{title==="Coffee"?"View in 3D":"On the desk"}<Fragment set:html={arrow("forward")} /></button>}
                 </div>
               ))}
               {title === "Coffee" && (

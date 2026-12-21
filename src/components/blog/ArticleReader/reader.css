@@ -169,10 +169,6 @@
   margin-bottom: 2px;
   anchor-name: --settings;
 }
-#settings:after {
-  content: "⌄";
-  margin-left: 8px;
-}
 .reader .prose {
   position: relative;
   font-size: clamp(18px, 1.85cqw, 21px);

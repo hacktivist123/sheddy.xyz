@@ -1,4 +1,5 @@
 ---
+import { arrow } from "@/components/shared/arrow";
 import {getTopics,count} from "../../data/topics";
 import {topicInitial} from "@/components/topics/TopicIndex/initial";
 import BreakableText from "@/components/shared/BreakableText.astro";
@@ -28,7 +29,7 @@ const letters=["All",...new Set(topics.map(t=>topicInitial(t.name)))]
         <section class="panel" id={"list"+i} aria-label={t.name+" results"} hidden>
           <div class="caption"><span class="ink"><BreakableText text={t.name} /></span><button class="close" aria-label="Close results">×</button></div>
           <div class="results"><Results topic={t}/></div>
-          <a class="bar" href={t.href}><span>Explore <BreakableText text={t.name} />　›</span></a>
+          <a class="bar" href={t.href}><span>Explore <BreakableText text={t.name} /><Fragment set:html={arrow("forward")} /></span></a>
         </section>
         <noscript><a href={t.href}>Explore {t.name}</a></noscript>
       </div>

@@ -1,4 +1,5 @@
 ---
+import { arrow } from "@/components/shared/arrow";
 import Projection from "./Projection/Projection.astro";
 import apps from "./Desktop/workspace-apps.css?inline";
 import styles from "./Desktop/desktop.css?inline";
@@ -33,18 +34,18 @@ const items = [
     )}
   </div>
   <div class="inspect" hidden>
-    <button class="back">‹ Back to desk</button>
+    <button class="back"><Fragment set:html={arrow("back")} /> Back to desk</button>
     <img class="poster" alt=""/>
     <canvas tabindex="0" aria-label="Drag or use the arrow keys to rotate the model"></canvas>
     <button class="touch-cap" hidden aria-label="Toggle music"></button>
     <Projection />
     <button class="brew" hidden><img src="/uses/capsule.webp" width="32" height="32" alt=""/>Double Espresso Dolce</button>
     <div class="rotation">
-      <button aria-label="Rotate left">↶</button><span role="status">Drag to rotate</span><button aria-label="Rotate right">↷</button>
+      <button aria-label="Rotate left"><Fragment set:html={arrow("counterclockwise")} /></button><span role="status">Drag to rotate</span><button aria-label="Rotate right"><Fragment set:html={arrow("clockwise")} /></button>
     </div>
   </div>
   <div class="desktop" tabindex="-1" hidden role="region" aria-label="Simulated Mac desktop"></div>
 </div>
-<button class="return" hidden>‹ Back to desk</button>
+<button class="return" hidden><Fragment set:html={arrow("back")} /> Back to desk</button>
 </template>
 </div>
