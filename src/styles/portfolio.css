@@ -42,7 +42,7 @@
   --mono: "Geist Mono", ui-monospace, monospace;
   --body-size: 16px;
   --meta-size: 13px;
-  --page-heading: clamp(42px, 7.1cqw, 88px);
+  --page-heading: clamp(min(12.5cqw, 46px), 7.1cqw, 88px);
   --page-top: clamp(30px, 5.8cqw, 72px);
   --action-size: 15px;
   --space-xs: 8px;

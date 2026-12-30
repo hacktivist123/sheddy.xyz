@@ -44,7 +44,7 @@ export function notebook(root: HTMLElement) {
       .np .np-main{background:var(--action);color:white;padding:10px 17px;border-radius:30px}
       .np button:active{opacity:.7}
       .np button:not(.np-main):hover,.np a:hover{color:var(--action)}
-      .np small{font:11px/1.6 ui-monospace,monospace;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+      .np small{font:var(--meta-size)/1.6 var(--mono);color:var(--muted);letter-spacing:.04em}
       .np .np-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:15px}
       .np .np-sheet{position:relative;padding:25px 19px;background:#fffcf2;color:#25261f;border:1px solid #e8e1cf;border-radius:3px 12px 5px 3px;box-shadow:0 3px 0 -1px #efe9d5,0 6px 0 -2px #ded9c7}
       .np .np-sheet small{color:#676554}
@@ -59,7 +59,7 @@ export function notebook(root: HTMLElement) {
       .np article h2,.np article h3{font:600 20px/1.3 Geist,sans-serif;margin:25px 0 12px}
       .np article p,.np article li{margin:0 0 16px}
       .np article ul{padding-left:22px}
-      .np article pre{background:#20231f;color:#fafaf6;padding:14px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font:13px/1.6 monospace}
+      .np article pre{background:#20231f;color:#fafaf6;padding:14px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font:var(--meta-size)/1.6 var(--mono)}
       .np article a,.np .np-foot a{text-decoration:underline;text-underline-offset:4px}
       .np progress{display:block;width:100%;height:4px;border:none;margin:12px 0 18px;accent-color:var(--blue)}
     </style><div class="np"></div>`;

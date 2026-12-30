@@ -2,8 +2,6 @@ body.composing {
   overflow: hidden;
 }
 .about {
-  max-width: 1104px;
-  margin: auto;
   letter-spacing: -0.028em;
   font-size: clamp(17px, 2cqw, 22px);
   line-height: 1.38;
@@ -20,7 +18,7 @@ body.composing {
   letter-spacing: -0.055em;
 }
 .about h1 {
-  font-size: min(6.88cqw, 76px);
+  font-size: var(--page-heading);
 }
 .about h2 {
   font-size: min(4.85cqw, 54px);
@@ -30,12 +28,9 @@ body.composing {
   letter-spacing: -0.027em;
 }
 .about .metadata {
-  font: 13px/1.45 var(--mono);
+  font: var(--meta-size)/1.45 var(--mono);
   letter-spacing: 0.04em;
   color: var(--muted);
-}
-.intro .metadata {
-  text-transform: uppercase;
 }
 .about a,
 #copy-bio {
@@ -52,15 +47,15 @@ body.composing {
 .intro {
   display: grid;
   grid-template-columns: 51% 44%;
-  grid-template-rows: auto auto;
+  grid-template-rows: auto 1fr;
   align-content: center;
   column-gap: 3%;
-  padding: clamp(56px, 5.55cqw, 62px) 0 min(11cqw, 124px);
+  padding: var(--page-top) 0 min(11cqw, 124px);
 }
 .intro-copy {
   display: flex;
   flex-direction: column;
-  align-self: end;
+  align-self: start;
   gap: min(3cqw, 34px);
 }
 .intro-copy .lead {
@@ -82,7 +77,9 @@ body.composing {
   grid-column: 2;
   grid-row: 1/3;
   position: relative;
-  align-self: center;
+  align-self: start;
+  max-width: 500px;
+  justify-self: end;
   transform: rotate(4deg);
   background: white;
   border-radius: 5px;
@@ -323,9 +320,6 @@ details[data-closing="true"] .plus:after {
   border-radius: 50%;
 }
 @container (max-width:850px) {
-  .about .metadata {
-    font-size: 11px;
-  }
   .intro-copy {
     gap: 18px;
   }
@@ -352,15 +346,12 @@ details[data-closing="true"] .plus:after {
   .intro {
     display: flex;
     flex-direction: column;
-    padding: 34px 0 52px;
+    padding: var(--page-top) 0 52px;
   }
   .intro-copy,
   .speaker {
     align-self: stretch;
     width: 100%;
-  }
-  .about h1 {
-    font-size: min(13.8cqw, 64px);
   }
   .about h2 {
     font-size: clamp(32px, 10.5cqw, 46px);
@@ -464,8 +455,8 @@ details[data-closing="true"] .plus:after {
   .file-tabs button span {
     display: none;
   }
-  .about .metadata {
-    font-size: 10px;
+  .intro-copy .metadata {
+    letter-spacing: 0;
   }
   .about a,
   #copy-bio {

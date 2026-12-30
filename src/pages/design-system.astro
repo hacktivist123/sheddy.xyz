@@ -27,8 +27,8 @@ const formats = ["Books", "Index", "Shelf"];
 <body>
 <Canvas>
   <header class="opening">
-    <div class="metadata">SHEDDY.XYZ　 /　 DESIGN SYSTEM</div>
     <h1>One voice.<br/><em>Many forms.</em></h1>
+    <div class="metadata">sheddy.xyz　 /　 Design system</div>
     <p>Keep the controls familiar. Let the content decide what each page feels like.</p>
     <nav aria-label="Guide sections">
       {["Colour","Type","Layout","Patterns","Interaction"].map((label,i)=><a class="action-link" href={"#part"+i}>{label}</a>)}
@@ -46,12 +46,12 @@ const formats = ["Books", "Index", "Shelf"];
   </section>
   <section id="part1">
     <SectionHeading id="type">Type <em>in context.</em></SectionHeading>
-    <div class="sample"><span class="metadata">GEIST　 /　 SECTION</span><strong>Selected <em>work.</em></strong></div>
-    <div class="sample"><span class="metadata">INSTRUMENT SERIF　 /　 ITALIC</span><em>and write about them.</em></div>
-    <div class="sample"><span class="metadata">GEIST　 /　 TITLE</span><b>Building AI Agents That Refuse to Guess</b></div>
-    <div class="sample"><span class="metadata">CAVEAT　 /　 MARGIN NOTE</span><span class="margin-note">When to stop and ask</span></div>
-    <div class="sample"><span class="metadata">SYSTEM MONO　 /　 METADATA</span><time class="metadata" datetime="2026-07-30">30 Jul 2026</time></div>
-    <div class="sample"><span class="metadata">GEIST　 /　 ACTION</span><a href="/blog" class="action-link">All posts</a></div>
+    <div class="sample"><span class="metadata">Geist　 /　 Section</span><strong>Selected <em>work.</em></strong></div>
+    <div class="sample"><span class="metadata">Instrument Serif　 /　 Italic</span><em>and write about them.</em></div>
+    <div class="sample"><span class="metadata">Geist　 /　 Title</span><b>Building AI Agents That Refuse to Guess</b></div>
+    <div class="sample"><span class="metadata">Caveat　 /　 Margin note</span><span class="margin-note">When to stop and ask</span></div>
+    <div class="sample"><span class="metadata">Geist Mono　 /　 Metadata</span><time class="metadata" datetime="2026-07-30">30 Jul 2026</time></div>
+    <div class="sample"><span class="metadata">Geist　 /　 Action</span><a href="/blog" class="action-link">All posts</a></div>
   </section>
   <section id="part2">
     <SectionHeading id="layout">Space <em>to read.</em></SectionHeading>
@@ -123,12 +123,13 @@ const formats = ["Books", "Index", "Shelf"];
   });
 </script>
 <style>
-.opening{padding:clamp(44px,7cqw,108px) 0;text-align:center}
-h1{font:400 clamp(58px,10cqw,144px)/.96 var(--sans);letter-spacing:-.075em;margin:32px 0}
+.opening{padding:var(--page-top) 0 clamp(44px,7cqw,108px)}
+h1{font:500 var(--page-heading)/1 var(--sans);letter-spacing:-.056em;margin:0 0 24px}
 em{font:italic 1.14em/1 var(--serif);letter-spacing:-.03em}
 p,dd{font:clamp(17px,1.8cqw,22px)/1.5 var(--sans);letter-spacing:-.025em;color:var(--muted);max-width:60ch}
-.opening p{margin:auto;max-width:39ch}
+.opening p{margin:24px 0;max-width:39ch}
 .opening nav,.switch{display:flex;gap:0 22px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.opening nav{justify-content:flex-start}
 section{padding-bottom:clamp(50px,8cqw,116px);border-top:1px solid}
 section :global(.portfolio-heading){flex-wrap:wrap}
 .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 14px;margin:16px 0 36px}

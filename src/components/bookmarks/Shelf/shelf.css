@@ -60,10 +60,9 @@
   opacity: 1;
 }
 .bookmarks :is(small, kbd, time) {
-  font: 13px/1.4 var(--mono);
+  font: var(--meta-size)/1.4 var(--mono);
   letter-spacing: 0.03em;
   color: var(--muted);
-  text-transform: uppercase;
 }
 #folders {
   --slots: 6;
@@ -263,15 +262,9 @@
   #saved .domain {
     font-size: 14px;
   }
-  #saved time {
-    font-size: 11px;
-  }
   #folders span {
     font-size: 16px;
     padding: 3px 5px;
-  }
-  #folders small {
-    font-size: 11px;
   }
   #folders svg {
     width: 90%;
@@ -281,7 +274,6 @@
   }
   #range {
     margin-right: 4px;
-    font-size: 11px;
   }
 }
 @container (max-width:330px) {

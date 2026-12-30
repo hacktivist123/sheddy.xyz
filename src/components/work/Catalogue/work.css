@@ -311,7 +311,6 @@
     margin-top: 13px;
   }
   .work h1 {
-    font-size: clamp(40px, 11.4cqw, 65px);
     text-wrap: balance;
   }
 }

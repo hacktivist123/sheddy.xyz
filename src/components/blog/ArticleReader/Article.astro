@@ -37,7 +37,7 @@ const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"
           </div>
           <div class="jacket"><Cover id={post.id} tag={post.data.tags[0]}/></div>
           <nav hidden={!sections.length} aria-label="In this article">
-            <a class="metadata" href="#start">IN THIS ARTICLE</a>
+            <a class="metadata" href="#start">In this article</a>
             {sections.map((h,i)=><a href={"#"+h.slug}><span>{String(i+1).padStart(2,"0")}</span>{h.text}</a>)}
           </nav>
         </aside>
@@ -86,8 +86,8 @@ const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"
           </div>}
           {!preview && <MarginMarks page={"/blog/"+post.id} />}
           {!preview && <div class="more-writing">
-            {older && <a href={"/blog/"+older.id}><span class="metadata">OLDER</span>{older.data.title}</a>}
-            {newer && <a href={"/blog/"+newer.id}><span class="metadata">NEWER</span>{newer.data.title}</a>}
+            {older && <a href={"/blog/"+older.id}><span class="metadata">Older</span>{older.data.title}</a>}
+            {newer && <a href={"/blog/"+newer.id}><span class="metadata">Newer</span>{newer.data.title}</a>}
           </div>}
           <footer><a href="/blog">All writing</a><a href="#start">Back to top</a></footer>
         </div>

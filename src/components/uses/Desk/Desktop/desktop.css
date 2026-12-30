@@ -263,9 +263,7 @@
 pre,
 code {
   font:
-    13px/1.6 ui-monospace,
-    Menlo,
-    monospace;
+    13px/1.6 var(--mono);
   letter-spacing: -0.02em;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -957,9 +955,7 @@ button:focus-visible {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font:
-    13px/1.65 ui-monospace,
-    Menlo,
-    monospace;
+    13px/1.65 var(--mono);
   tab-size: 2;
   letter-spacing: 0;
   margin: 0;

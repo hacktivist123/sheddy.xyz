@@ -65,11 +65,10 @@
   color: var(--muted);
 }
 .reader nav .metadata {
-  font-size: 12px;
   margin-bottom: 9px;
 }
 .reader nav span {
-  font: 12px var(--mono);
+  font: var(--meta-size) var(--mono);
 }
 .reader nav a:is([aria-current], :hover),
 .reader nav a[aria-current] span,
@@ -82,9 +81,6 @@
 .reader .column > header {
   padding: 5px 0 24px;
   border-bottom: 1px solid var(--line);
-}
-.reader .column > header .metadata {
-  text-transform: uppercase;
 }
 .reader h1 {
   overflow-wrap: anywhere;
@@ -275,9 +271,6 @@
     font-size: clamp(40px, 10.8cqw, 62px);
     margin: 20px 0 26px;
   }
-  .reader .metadata {
-    font-size: 11px;
-  }
   .player:not([hidden]) {
     gap: 10px;
   }
@@ -387,8 +380,7 @@
   outline-offset: -2px;
 }
 .control-label {
-  font: 12px var(--mono);
-  text-transform: uppercase;
+  font: var(--meta-size) var(--mono);
   color: var(--sub);
   letter-spacing: 0.05em;
 }

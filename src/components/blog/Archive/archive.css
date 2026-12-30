@@ -93,7 +93,7 @@ body.composing {
   top: calc(100% + 13px);
   left: 0;
   color: var(--muted);
-  font: 13px var(--mono);
+  font: var(--meta-size) var(--mono);
 }
 .spine[aria-pressed="true"] {
   box-shadow:
@@ -156,7 +156,7 @@ body.composing {
 }
 
 .duration {
-  font: 13px var(--mono);
+  font: var(--meta-size) var(--mono);
   color: var(--muted);
 }
 .library p {
@@ -168,9 +168,6 @@ body.composing {
   display: none;
 }
 @container (max-width:800px) {
-  .duration {
-    font-size: 11px;
-  }
   .library p {
     font-size: 14px;
   }
@@ -233,7 +230,7 @@ body.composing {
   height: 16px;
 }
 .topics small {
-  font: 13px var(--mono);
+  font: var(--meta-size) var(--mono);
   color: var(--muted);
 }
 .topics button:hover {
@@ -285,7 +282,7 @@ body.composing {
 .entry time,
 .spread small,
 .spread span {
-  font: 13px/1.4 var(--mono);
+  font: var(--meta-size)/1.4 var(--mono);
   color: var(--muted);
   white-space: pre-wrap;
 }
@@ -323,7 +320,7 @@ body.composing {
 }
 .year small {
   display: block;
-  font: 13px var(--mono);
+  font: var(--meta-size) var(--mono);
   color: var(--muted);
   margin-top: 12px;
   letter-spacing: 0;
@@ -500,9 +497,6 @@ body.composing {
   }
   .stats {
     font-size: 14px;
-  }
-  .stats output {
-    font-size: 11px;
   }
   .archive article {
     margin-left: 0;

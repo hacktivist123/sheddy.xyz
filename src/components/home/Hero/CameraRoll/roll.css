@@ -138,9 +138,8 @@ dialog:has(.roll) #close {
 .rr-count,
 .rr-tip {
   font:
-    11px/1.4 var(--mono);
+    var(--meta-size)/1.4 var(--mono);
   letter-spacing: 0.055em;
-  text-transform: uppercase;
 }
 .rr-count {
   display: block;
@@ -179,7 +178,6 @@ dialog:has(.roll) #close {
   .roll .rr-tip {
     order: 3;
     width: 100%;
-    font-size: 10px;
   }
   .roll .rr-caption {
     font-size: 25px;

@@ -34,7 +34,7 @@
   .tag,
   .slot small {
     font:
-      13px/1.35 var(--mono);
+      var(--meta-size)/1.35 var(--mono);
     letter-spacing: 0.015em;
   }
   #name {
@@ -99,7 +99,6 @@
   }
   .tag,
   .slot small {
-    text-transform: uppercase;
     font-size: clamp(10px, 3.7cqw, 14px);
   }
   .art {
