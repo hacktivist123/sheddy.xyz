@@ -1,29 +1,30 @@
 ---
+import Cover from "@/components/blog/Cover.astro";
 import BreakableText from "@/components/shared/BreakableText.astro";
 import "./books.css";
-import { getEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 interface Props {
-  href: string;
-  title: string;
-  date: string;
+  post: CollectionEntry<"blog">;
+  index: number;
   number: number;
   note: string;
 }
-const { href, title, date, number, note } = Astro.props;
-const post = await getEntry("blog", href.replace("/blog/", ""));
-const opening = post?.body?.split(/\n\s*\n/)
+const { post, index, number, note } = Astro.props;
+const href = "/blog/" + post.id;
+const {title} = post.data;
+const date = post.data.date.toISOString().slice(0,10);
+const opening = post.body?.split(/\n\s*\n/)
   .map(p => p.trim().replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"))
-  .find(p => /^[A-Z]/.test(p) && /[.!?]$/.test(p)) ?? post?.data.summary;
+  .find(p => /^[A-Z]/.test(p) && /[.!?]$/.test(p)) ?? post.data.summary;
 const published = new Date(date).toLocaleDateString("en-GB", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });
 ---
 <article class="essay">
   <button class="book" type="button" aria-label={`Nº ${String(number).padStart(2, "0")} · Preview ${title}`} aria-expanded="false" aria-controls={`opening-${number}`}>
-    <span class="cover" aria-hidden="true">
+    <Cover index={index}>
       <span>Nº {String(number).padStart(2, "0")}</span>
-      <slot />
-    </span>
+    </Cover>
   </button>
   <a href={href}>
     <time datetime={date}>{published}</time>

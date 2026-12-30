@@ -8,6 +8,7 @@ const motif = i % 8;
 const range = (n:number) => Array.from({length:n}, (_,j)=>j);
 ---
 <span class="cover" aria-hidden="true" style={{background:colors[i%colors.length], color:ink}}>
+  <slot />
   <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3">
     {motif===0 && range(11).map(j=><ellipse cx="100" cy="100" rx="87" ry={8+j*3} transform={`rotate(${j*14-55} 100 100)`} stroke-width="1.65"/>)}
     {motif===0 && <><circle cx="100" cy="100" r="21" fill="currentColor"/><circle cx="154" cy="56" r="12" fill={accent} stroke="none"/></>}

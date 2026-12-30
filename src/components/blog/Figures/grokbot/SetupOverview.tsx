@@ -63,7 +63,7 @@ function wideGeo(): Geo {
 		me: { x: 14, y: 194, w: 116, h: 68 },
 		panel: { x: 170, y: 20, w: 330, h: 420 },
 		rules: { x: 188, y: 52, w: 296, h: 44 },
-		lead: { x: 188, y: 352, w: 296, h: 56 },
+		lead: { x: 188, y: 352, w: 252, h: 56 },
 		tiles,
 		tools: { x: 562, y: 20, w: 222, h: 180 },
 		chips,
@@ -75,8 +75,8 @@ function wideGeo(): Geo {
 		toTools: [[500, 110], [562, 110]],
 		toAmp: [[484, 252], [562, 252]],
 		puck: [523, 252],
-		toServer: [[484, 380], [562, 380]],
-		tailscale: [523, 380],
+		toServer: [[440, 380], [562, 380]],
+		tailscale: [501, 380],
 		drafts: [[170, 300], [72, 300], [72, 262]],
 		draftsLabel: [80, 318],
 		seal: [118, 182],
@@ -106,13 +106,13 @@ function tallGeo(): Geo {
 		toServer: [[28, 454], [4, 454], [4, 704], [92, 704], [92, 724]],
 		tailscale: [50, 704],
 		drafts: [[300, 96], [300, 40], [250, 40]],
-		draftsLabel: [262, 30],
+		draftsLabel: [300, 30],
 		seal: [96, 20],
 	};
 }
 
 function Pill({ at, label, on }: { at: Pt; label: string; on: boolean }) {
-	const w = label.length * 7.4 + 18;
+	const w = label.length * 8.7 + 18;
 	return (
 		<g className="gbf-pill" data-on={on ? "true" : "false"}>
 			<rect x={at[0] - w / 2} y={at[1] - 11} width={w} height={22} rx={11} />

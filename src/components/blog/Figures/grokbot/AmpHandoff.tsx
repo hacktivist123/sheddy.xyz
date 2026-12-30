@@ -93,7 +93,7 @@ function Drawing({ step, layout }: { step: number; layout: Layout }) {
 			<Node {...g.bot} head align="start" title="Coding bot" sub="keeps small edits" state={st(botOn)}>
 				<g className="gbf-fade" data-show={ov || s === 0 ? "true" : "false"}>
 					{(() => {
-						const cx = g.bot.x + g.bot.w - 40;
+						const cx = g.bot.x + g.bot.w - 32;
 						const cy = g.bot.y + g.bot.h - 36;
 						return (
 							<g>
@@ -141,10 +141,10 @@ function Drawing({ step, layout }: { step: number; layout: Layout }) {
 						</g>
 					);
 				})}
-				<text className="gbf-mono-sm" x={g.amp.x + 16} y={g.amp.y + g.amp.h - 30} style={{ fontSize: 10.5 }}>
+				<text className="gbf-mono-sm" x={g.amp.x + 16} y={g.amp.y + g.amp.h - 30}>
 					uses my ChatGPT and
 				</text>
-				<text className="gbf-mono-sm" x={g.amp.x + 16} y={g.amp.y + g.amp.h - 15} style={{ fontSize: 10.5 }}>
+				<text className="gbf-mono-sm" x={g.amp.x + 16} y={g.amp.y + g.amp.h - 15}>
 					Claude plans
 				</text>
 			</Node>

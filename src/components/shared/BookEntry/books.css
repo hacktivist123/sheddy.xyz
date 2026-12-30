@@ -41,8 +41,8 @@
   height: 8px;
 }
 .essay p path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
 }
 .essay .book {
   position: relative;
@@ -53,7 +53,6 @@
   border-radius: 2px 5px 5px 2px;
   box-shadow: 0 3px 0 #bbb8a9, 0 6px 10px #15161022;
   --rest: -3deg;
-  --paper-cover: #f0ddad;
 }
 .essay .book::before {
   content: "";
@@ -78,17 +77,14 @@
     0 2px 0 #fff,
     0 3px 0 #bbb8a9,
     0 6px 10px #15161022;
-  background: var(--paper-cover);
+  aspect-ratio: auto;
+  height: 100%;
 }
 .essay .book svg {
   width: 90%;
 }
 .essay:nth-of-type(2) .book {
-  --paper-cover: #dfe5ff;
   --rest: 3deg;
-}
-.essay:nth-of-type(3) .book {
-  --paper-cover: #dfe7cf;
 }
 @container (min-width:520px) {
   .essay .book {
@@ -128,4 +124,4 @@
   .essay:has(.book[aria-expanded=true]) time { display: none; }
 }
 
-html.dark .essay .cover > span {color:#424a55}
+.essay .cover > span { color: inherit; }

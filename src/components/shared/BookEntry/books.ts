@@ -27,7 +27,7 @@ for (const row of document.querySelectorAll<HTMLElement>(".essay")) {
       "--lift": active && !reduced.matches ? "-4px" : "0px",
     });
     gsap.to(cover, { ...timing, rotationY: open ? -58 : 0 });
-    gsap.to(line, { ...timing, strokeDashoffset: active ? 0 : 1 });
+    gsap.to(line, { ...timing, strokeDashoffset: active ? 0 : 1.05 });
   }
   book.onpointerenter = (event) => {
     if (event.pointerType === "touch") return;

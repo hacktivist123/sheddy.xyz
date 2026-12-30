@@ -31,7 +31,7 @@ body.composing {
   align-items: center;
   justify-content: center;
   gap: 0.24em;
-  font: 500 min(14cqw, 100px)/1 var(--sans);
+  font: 500 min(14cqw, clamp(56px, 9cqw, 100px))/1 var(--sans);
   letter-spacing: -0.056em;
 }
 .archive i {

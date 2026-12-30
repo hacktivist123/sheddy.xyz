@@ -247,6 +247,14 @@ dialog::backdrop {
 #close:hover {
   background: #191a161a;
 }
+@container (min-width: 600.01px) and (max-width: 850px) {
+  .intro {
+    min-height: min(100svh, 130cqw);
+  }
+  h1 {
+    font-size: max(8.1cqw, min(9cqw, 68px));
+  }
+}
 @container (max-width:600px) {
   h1 {
     font-size: 12.65cqw;

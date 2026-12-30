@@ -27,25 +27,27 @@ export function useStepper(durations: number[]) {
 	React.useEffect(() => {
 		const el = rootRef.current;
 		if (!el || !("IntersectionObserver" in window)) return;
+		const threshold = 0.15;
+		let visible = false;
+		const sync = () => setInView(visible && !document.hidden);
 		const io = new IntersectionObserver(
-			([entry]) => setInView(entry.isIntersecting),
-			{ threshold: 0.4 },
+			([entry]) => {
+				visible = entry.intersectionRatio >= threshold;
+				sync();
+			},
+			{ threshold },
 		);
 		io.observe(el);
-		return () => io.disconnect();
-	}, []);
-
-	React.useEffect(() => {
-		const onVis = () => {
-			if (document.hidden) setInView(false);
+		document.addEventListener("visibilitychange", sync);
+		return () => {
+			io.disconnect();
+			document.removeEventListener("visibilitychange", sync);
 		};
-		document.addEventListener("visibilitychange", onVis);
-		return () => document.removeEventListener("visibilitychange", onVis);
 	}, []);
 
 	React.useEffect(() => {
 		if (!playing || !inView) return;
-		const wait = step === -1 ? 700 : durations[step];
+		const wait = step === -1 ? 2400 : durations[step];
 		const t = window.setTimeout(() => {
 			setStep((s) => (s + 1) % count);
 		}, wait);

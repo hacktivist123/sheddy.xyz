@@ -82,6 +82,9 @@
 	background-size: 18px 18px;
 	background-position: 9px 9px;
 }
+@container (max-width: 380px) {
+	.gbf-stage { padding-inline: 4px; }
+}
 .gbf-stage::after {
 	/* fade the dot grid toward the edges */
 	content: "";
@@ -101,7 +104,7 @@
 .gbf-draw--tall {
 	display: none;
 }
-@container (max-width: 560px) {
+@container (max-width: 640px) {
 	.gbf-draw--wide {
 		display: none;
 	}
@@ -124,14 +127,14 @@
 }
 .gbf svg .gbf-mono {
 	font-family: var(--font-mono);
-	font-size: 10.5px;
+	font-size: 13.5px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	fill: var(--gbf-muted);
 }
 .gbf svg .gbf-mono-sm {
 	font-family: var(--font-mono);
-	font-size: 11.5px;
+	font-size: 13.5px;
 	fill: var(--gbf-muted);
 }
 .gbf svg .gbf-hand {
@@ -163,22 +166,21 @@
 	transition: opacity 420ms var(--gbf-ease);
 }
 .gbf-node-title {
-	font-size: 14.5px;
+	font-size: 15.5px;
 	font-weight: 700;
 	letter-spacing: -0.005em;
 }
 .gbf-node-sub {
-	font-family: var(--font-mono) !important;
-	font-size: 10px;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	font-family: var(--font-sans) !important;
+	font-size: 14.5px;
+	letter-spacing: 0;
 	fill: var(--gbf-muted) !important;
 }
 .gbf-node {
 	transition: opacity 420ms var(--gbf-ease);
 }
 .gbf-node[data-state="dim"] {
-	opacity: 0.4;
+	opacity: 0.7;
 }
 .gbf-node[data-state="on"] .gbf-node-box {
 	fill: var(--gbf-accent-soft);
@@ -585,7 +587,7 @@
 }
 .gbf-pill text,
 .gbf-chip text {
-	font-size: 11.5px;
+	font-size: 13.5px;
 	font-weight: 700;
 	transition: fill 360ms var(--gbf-ease);
 }
