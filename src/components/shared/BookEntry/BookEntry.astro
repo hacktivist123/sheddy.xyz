@@ -5,11 +5,10 @@ import "./books.css";
 import type { CollectionEntry } from "astro:content";
 interface Props {
   post: CollectionEntry<"blog">;
-  index: number;
   number: number;
   note: string;
 }
-const { post, index, number, note } = Astro.props;
+const { post, number, note } = Astro.props;
 const href = "/blog/" + post.id;
 const {title} = post.data;
 const date = post.data.date.toISOString().slice(0,10);
@@ -22,7 +21,7 @@ const published = new Date(date).toLocaleDateString("en-GB", {
 ---
 <article class="essay">
   <button class="book" type="button" aria-label={`Nº ${String(number).padStart(2, "0")} · Preview ${title}`} aria-expanded="false" aria-controls={`opening-${number}`}>
-    <Cover index={index}>
+    <Cover id={post.id} tag={post.data.tags[0]}>
       <span>Nº {String(number).padStart(2, "0")}</span>
     </Cover>
   </button>

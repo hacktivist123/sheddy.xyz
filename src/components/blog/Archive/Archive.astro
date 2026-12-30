@@ -2,7 +2,8 @@
 import { arrow } from "@/components/shared/arrow";
 import ArchiveSearch from "@/components/shared/ArchiveSearch.astro";
 import { getCollection, render } from "astro:content";
-import Cover from "@/components/blog/Cover.astro";
+import Cover from "../Cover.astro";
+import { coverStyle, inks, subject } from "@/data/book";
 import ArchiveEntry from "./ArchiveEntry.astro";
 import "./archive.css";
 
@@ -17,8 +18,8 @@ const notes: Record<string,string> = {
   "how-i-actually-work-with-ai-opencode-antigravity-codex":"My daily setup"
 };
 const posts = (await getCollection("blog", p=>!p.data.draft)).sort((a,b)=>+b.data.date - +a.data.date);
-const primary = ["AI","Go","Homelab","Kubernetes"];
-const tags = new Map(primary.map(t=>[t.toLowerCase(),t]));
+const primary = Object.keys(inks) as (keyof typeof inks)[];
+const tags = new Map<string,string>(primary.map(t=>[t.toLowerCase(),t]));
 const dateFormat = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 const archive = await Promise.all(posts.map(async post=>{
   const {id, data} = post;
@@ -27,34 +28,59 @@ const archive = await Promise.all(posts.map(async post=>{
     if (!tags.has(key)) tags.set(key,t.trim());
     return tags.get(key)!;
   });
-  const {headings} = await render(post);
+  const group = subject(topics[0]);
+  if (!topics.includes(group)) topics.push(group);
+  const {headings,remarkPluginFrontmatter} = await render(post);
   const sections = headings.filter(h=>h.depth<=3).slice(0,3);
   const prose = (post.body || "").replace(/```[\s\S]*?```/g,"").split(/\n\s*\n/)
     .map(p=>p.trim().replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/[*`]/g,"").replace(/\s+/g," "))
     .filter(p=>/^[A-Z].*[.!?]$/.test(p) && !/[<>{}\[\]]|https?:/.test(p) && p.length>=55 && p.length<230);
   const quote = prose.find(p=>p.startsWith("The agent knew how to act")) || prose[0];
-  return {id, data, topics, sections, quote, dateLabel:dateFormat.format(data.date), href:"/blog/"+id};
+  return {id, data, group, minutes:parseInt(remarkPluginFrontmatter.minutesRead,10)||1, topics, sections, quote, dateLabel:dateFormat.format(data.date), href:"/blog/"+id};
 }));
-const pageSize = 8;
+const pageSize = 12;
+const shelf = [...archive].reverse();
+const latest = archive[0];
 const later = archive.slice(pageSize);
 const firstYear = posts.at(-1)?.data.date.getUTCFullYear();
 const lastYear = posts[0]?.data.date.getUTCFullYear();
 const years = firstYear === lastYear ? String(firstYear ?? "") : `${firstYear}–${lastYear}`;
-const extra = [...tags.values()].filter(t=>!primary.includes(t)).sort((a,b)=>a.localeCompare(b));
+const extra = [...tags.values()].filter(t=>!primary.some(name=>name===t)).sort((a,b)=>a.localeCompare(b));
 ---
 <section class="archive" aria-labelledby="archive-title">
   <header>
-    <h1 id="archive-title">My <span class="pair"><Cover index={0}/><Cover index={1}/></span> <i>writing.</i></h1>
+    <h1 id="archive-title">My <i>writing.</i></h1>
     <p>Field notes on building software.</p>
   </header>
+  {latest && <div class="library">
+    <div class="timeline" role="group" aria-label="Writing by year">
+      {shelf.map((post,i)=>{
+        const year=post.data.date.getUTCFullYear();
+        const first=year!==shelf[i-1]?.data.date.getUTCFullYear();
+        const short = first && i>0 && year!==shelf[i+1]?.data.date.getUTCFullYear();
+        return <button class="spine" data-post={post.id}
+          aria-label={post.data.title+", "+post.dateLabel+", "+post.group+", "+post.minutes+" min read"}
+          aria-pressed={post===latest} tabindex={post===latest?0:-1}
+          style={{"--ink-color":inks[post.group],"--weight":Math.min(20,post.minutes)+5}}>
+          {first && <span aria-hidden="true">{short ? "’"+String(year).slice(-2) : year}</span>}
+        </button>
+      })}
+    </div>
+    <a class="feature" href={latest.href}>
+      <div class="face" style={coverStyle(latest.topics[0])}><small>{latest.dateLabel}</small><strong>{latest.data.title}</strong><div class="print"><Cover id={latest.id} tag={latest.topics[0]}/></div></div>
+      <small class="duration">Latest / {latest.minutes} min</small>
+    </a>
+    <p><span class="shelf-guide">Each spine is one post. </span><span class="scroll-guide">Scroll the shelf. </span>Color shows the topic. Width shows reading time.</p>
+  </div>}
   <div class="tools" hidden={!posts.length}>
     <div class="topics" role="group" aria-label="Topics">
-      {["All",...primary].map(t=><button data-topic={t} aria-pressed={t==="All"}>{t}</button>)}
+      <button data-topic="All" aria-pressed="true">All <small>{archive.length}</small></button>
+      {primary.map(t=><button data-topic={t} data-group aria-pressed="false"><span style={{background:inks[t]}}></span>{t} <small>{archive.filter(p=>p.topics.includes(t)).length}</small></button>)}
       <button popovertarget="topics" aria-label="More topics"><span>More </span>+</button>
       <div popover="auto" id="topics">
         <input type="search" aria-label="Find a topic" placeholder="Find a topic…" />
         <a href="/tags" style="display:block;padding:10px;color:var(--action)">Browse the topic index <Fragment set:html={arrow("forward")} /></a>
-        {["Kubernetes",...extra].map(t=><button data-topic={t} aria-pressed="false">{t}</button>)}
+        {extra.map(t=><button data-topic={t} aria-pressed="false">{t}</button>)}
         <p hidden>No matching topics</p>
       </div>
     </div>

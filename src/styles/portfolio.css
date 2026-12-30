@@ -1,6 +1,11 @@
 @import "./ink-transition.css";
 
 @font-face {
+  font-family: "Geist Mono";
+  font-display: swap;
+  src: url(/home/fonts/geist-mono.woff2) format("woff2");
+}
+@font-face {
   font-display: swap;
   font-family: Geist;
   src: url(/home/fonts/geist-latin-wght-normal.woff2);
@@ -34,9 +39,11 @@
   --sans: Geist, Arial, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
   --hand: Caveat, cursive;
-  --mono: ui-monospace, monospace;
+  --mono: "Geist Mono", ui-monospace, monospace;
   --body-size: 16px;
-  --meta-size: 12px;
+  --meta-size: 13px;
+  --page-heading: clamp(42px, 7.1cqw, 88px);
+  --page-top: clamp(30px, 5.8cqw, 72px);
   --action-size: 15px;
   --space-xs: 8px;
   --space-sm: 12px;

@@ -9,7 +9,7 @@ import MarginMarks from "./MarginMarks.astro";
 import "./reader.css";
 type Post = CollectionEntry<"blog">;
 interface Props {post:Post; index:number; older?:Post; newer?:Post; preview?:boolean}
-const {post,index,older,newer,preview=false}=Astro.props;
+const {post,older,newer,preview=false}=Astro.props;
 const recording = `/audio/articles/${post.id}.mp3`;
 const hasRecording = existsSync("public" + recording);
 const {Content,headings,remarkPluginFrontmatter}=await render(post);
@@ -35,7 +35,7 @@ const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"
               <span>Resume</span>
             </button>
           </div>
-          <div class="jacket"><Cover index={index}/></div>
+          <div class="jacket"><Cover id={post.id} tag={post.data.tags[0]}/></div>
           <nav hidden={!sections.length} aria-label="In this article">
             <a class="metadata" href="#start">IN THIS ARTICLE</a>
             {sections.map((h,i)=><a href={"#"+h.slug}><span>{String(i+1).padStart(2,"0")}</span>{h.text}</a>)}
@@ -43,14 +43,14 @@ const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"
         </aside>
         <div class="column">
           <header>
-            {preview && <div class="front"><Cover index={index}/></div>}
+            {preview && <div class="front"><Cover id={post.id} tag={post.data.tags[0]}/></div>}
             <div class="metadata">{date}　/　{remarkPluginFrontmatter.minutesRead}{post.data.tags.slice(0,1).map(tag=><a href={"/blog?topic="+encodeURIComponent(tag)}>　/　{tag}</a>)}</div>
             <h1><BreakableText text={title} />{ending && <i><BreakableText text={ending} /></i>}</h1>
             {preview && <div class="margin-note subtitle">When to stop and ask</div>}
             <div class="audio-home"></div>
             <div class="player" hidden>
               {hasRecording && <audio id="narration" hidden preload="none" src={recording}></audio>}
-              {preview && <div class="album"><div><Cover index={index}/></div><span>LISTEN　/　11 MIN<i>The essay</i></span></div>}
+              {preview && <div class="album"><div><Cover id={post.id} tag={post.data.tags[0]}/></div><span>LISTEN　/　11 MIN<i>The essay</i></span></div>}
               <button id="play" aria-label="Play article">
                 <svg viewBox="0 0 24 24" width="22" fill="currentColor" aria-hidden="true">
                   <path d="M6 3L21 12L6 21Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/>

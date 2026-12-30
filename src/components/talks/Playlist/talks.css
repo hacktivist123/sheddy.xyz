@@ -1,7 +1,7 @@
 @import "../../shared/TalkPlayer/watch-talk.css";
 @import "../../shared/TalkPlayer/preview-audio.css";
 .talk-page {
-  padding: clamp(26px, 4vw, 66px) 0 110px;
+  padding: var(--page-top) 0 110px;
   letter-spacing: -0.032em;
   --gap: clamp(48px, 8cqw, 112px);
   [hidden] {
@@ -16,7 +16,7 @@
     letter-spacing: -0.06em;
   }
   h1 {
-    font-size: clamp(42px, 7.3cqw, 104px);
+    font-size: var(--page-heading);
   }
   i {
     font: italic 1.13em/1 var(--serif);

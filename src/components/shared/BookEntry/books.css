@@ -16,8 +16,7 @@
   display: block;
   color: var(--muted);
   font:
-    clamp(11px, 1.25cqw, 13px)/1.4 ui-monospace,
-    monospace;
+    clamp(11px, 1.25cqw, 13px)/1.4 var(--mono);
 }
 .essay h3 {
   font-weight: 460;

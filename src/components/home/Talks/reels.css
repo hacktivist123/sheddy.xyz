@@ -34,8 +34,7 @@
   .tag,
   .slot small {
     font:
-      12px/1.35 ui-monospace,
-      monospace;
+      13px/1.35 var(--mono);
     letter-spacing: 0.015em;
   }
   #name {

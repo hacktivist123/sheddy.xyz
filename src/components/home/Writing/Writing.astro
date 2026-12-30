@@ -14,7 +14,7 @@ const featured = [
   <SectionHeading id="writing-title">Writing<a slot="action" href="/blog">All posts</a></SectionHeading>
   {featured.map(({id, note}, i) => {
     const index = posts.findIndex(post => post.id === id);
-    return index >= 0 && <BookEntry post={posts[index]} index={index} number={i+1} note={note} />;
+    return index >= 0 && <BookEntry post={posts[index]} number={i+1} note={note} />;
   })}
 </section>
 <style>

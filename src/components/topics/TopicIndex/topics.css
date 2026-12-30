@@ -2,7 +2,7 @@
   --green: var(--action);
   --rule: var(--line);
   --sub: var(--muted);
-  padding: clamp(38px, 6cqw, 72px) 0 90px;
+  padding: var(--page-top) 0 90px;
   overflow-anchor: none;
   button,
   input,
@@ -38,7 +38,7 @@
   }
   h1 {
     font:
-      510 clamp(42px, 6.7vw, 80px)/1.1 Geist,
+      510 var(--page-heading)/1.1 Geist,
       sans-serif;
     letter-spacing: -0.06em;
     margin: 0;
@@ -69,8 +69,7 @@
   .count,
   .type {
     font:
-      12px ui-monospace,
-      monospace;
+      13px var(--mono);
     letter-spacing: 0.04em;
   }
   nav {
@@ -253,7 +252,7 @@
   .project {
     background: #233d35;
     color: #e3edb8;
-    font: 13px monospace;
+    font: 13px var(--mono);
   }
   .bar {
     width: 100%;

@@ -7,7 +7,7 @@ export type Item = {
   title: string;
   url: string;
   image?: string;
-  cover?: number;
+  cover?: { id: string; tag?: string };
 };
 export const formats = ["Articles", "Talks", "Projects"] as const;
 export type Topic = {
@@ -69,7 +69,7 @@ export async function getTopics() {
     if (tag === t.name) t.href = "/tags/" + encodeURIComponent(tag);
     return t;
   }
-  posts.forEach(({ id, data, body }, cover) => {
+  posts.forEach(({ id, data, body }) => {
     const tags = new Set(data.tags.map(topic));
     if (/kubernetes|^k8s-|^connecting-to-gke/.test(id))
       tags.add(topic("Kubernetes"));
@@ -99,7 +99,7 @@ export async function getTopics() {
           (src) => src.startsWith("/") && existsSync("public" + src),
         );
     for (const t of tags)
-      t.Articles.push({ title: data.title, url: "/blog/" + id, image, cover });
+      t.Articles.push({ title: data.title, url: "/blog/" + id, image, cover: {id, tag: data.tags[0]} });
   });
   const project = (i: number) => ({
     title: projects[i][0],

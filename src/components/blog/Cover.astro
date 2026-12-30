@@ -1,13 +1,14 @@
 ---
-const { index: i } = Astro.props;
-const colors = ['#f1dca8','#233d84','#d8e5bf','#e7a584','#cad7f2','#1e483d','#f1bfad','#d1c5dc','#cddcc9','#e7c77d','#253a65','#dcc2b9','#233f36','#dad7ff','#eeb588','#d0e4de','#c6d6fa','#f4dbb8'];
-const dark = [1,5,10,12].includes(i % colors.length);
-const ink = dark ? '#fff2cd' : '#1c342e';
-const accent = dark ? '#ffc075' : i===2 ? '#50653d' : '#3048a2';
-const motif = i % 8;
+import { coverStyle } from "@/data/book";
+interface Props { id: string; tag?: string }
+const {id,tag} = Astro.props;
+const style = coverStyle(tag);
+const ink = style.color;
+const accent = ink === "#fff2cd" ? "#ffc075" : "#3048a2";
+const motif = Array.from(id).reduce((hash,c) => (hash * 31 + c.charCodeAt(0)) >>> 0, 0) % 8;
 const range = (n:number) => Array.from({length:n}, (_,j)=>j);
 ---
-<span class="cover" aria-hidden="true" style={{background:colors[i%colors.length], color:ink}}>
+<span class="cover" aria-hidden="true" style={style}>
   <slot />
   <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3">
     {motif===0 && range(11).map(j=><ellipse cx="100" cy="100" rx="87" ry={8+j*3} transform={`rotate(${j*14-55} 100 100)`} stroke-width="1.65"/>)}

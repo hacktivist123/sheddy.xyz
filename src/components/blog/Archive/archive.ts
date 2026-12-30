@@ -114,13 +114,34 @@ function refresh(reset = true) {
   }
   const q = search.value.trim().toLowerCase();
   const filtered = topic !== "All" || !!q;
-  const matches = entries.filter(({ tags, text }) =>
-    (topic === "All" || tags.includes(topic)) && text.includes(q)
+  const matches = entries.filter(
+    ({ tags, text }) =>
+      (topic === "All" || tags.includes(topic)) && text.includes(q),
   );
   if (ascending) matches.reverse();
   const total = matches.length;
   const visible = matches.slice(0, limit).map(({ row }) => row);
+  const yearCounts = new Map<string, number>();
+  for (const { row } of matches) {
+    const year = row.dataset.year!;
+    yearCounts.set(year, (yearCounts.get(year) ?? 0) + 1);
+  }
+  visible.forEach((row, i) => {
+    const label = row.querySelector<HTMLElement>(".year")!;
+    const year = row.dataset.year!;
+    label.hidden = visible[i - 1]?.dataset.year === year;
+    if (!label.hidden) {
+      const n = yearCounts.get(year);
+      const small = document.createElement("small");
+      small.textContent = n + (n === 1 ? " post" : " posts");
+      label.replaceChildren(year, small);
+    }
+  });
   list.replaceChildren(...visible);
+  more.textContent =
+    "Show the other " +
+    (total - limit) +
+    (total - limit === 1 ? " post" : " posts");
   for (const button of topics)
     button.setAttribute("aria-pressed", String(topic === button.dataset.topic));
   trigger.classList.toggle(
@@ -167,7 +188,7 @@ order.onclick = () => {
 };
 more.onclick = () => {
   const first = list.childElementCount;
-  limit += size;
+  limit = rows.length;
   refresh(false);
   list.children[first]?.querySelector("a")?.focus({ preventScroll: true });
 };
@@ -226,3 +247,63 @@ document.addEventListener("keydown", (e) => {
 const initial = rows.find((row) => row.dataset.id === params.get("preview"));
 refresh(false);
 if (initial && list.contains(initial)) show(initial, false);
+
+const spines = [...archive.querySelectorAll<HTMLButtonElement>(".spine")];
+const feature = find<HTMLAnchorElement>(".feature");
+let selected = spines.at(-1);
+function selectSpine(spine: HTMLButtonElement) {
+  if (selected === spine) return;
+  if (selected) {
+    selected.tabIndex = -1;
+    selected.setAttribute("aria-pressed", "false");
+  }
+  selected = spine;
+  spine.tabIndex = 0;
+  spine.setAttribute("aria-pressed", "true");
+  const row = rows.find((item) => item.dataset.id === spine.dataset.post)!;
+  const cover = row.querySelector<HTMLElement>(".cover")!;
+  const face = find(".face");
+  face.style.background = cover.style.background;
+  face.style.color = cover.style.color;
+  find(".face small").textContent = row.dataset.date!;
+  find(".face strong").textContent = row.querySelector("h2")!.textContent;
+  find(".print").replaceChildren(cover.cloneNode(true));
+  feature.href = row.querySelector("a")!.href;
+  find(".duration").textContent =
+    (spine === spines.at(-1) ? "Latest / " : "") + row.dataset.minutes + " min";
+}
+let pinned = false;
+spines.forEach((spine, i) => {
+  spine.onpointerenter = (e) => {
+    if (
+      e.pointerType === "mouse" &&
+      !pinned &&
+      !spine.parentElement!.querySelector(":focus-visible")
+    )
+      selectSpine(spine);
+  };
+  spine.onfocus = () => selectSpine(spine);
+  spine.onclick = () => {
+    pinned = true;
+    selectSpine(spine);
+  };
+  spine.onkeydown = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const target = {
+      ArrowLeft: i - 1,
+      ArrowRight: i + 1,
+      Home: 0,
+      End: spines.length - 1,
+    }[e.key];
+    if (target === undefined) return;
+    e.preventDefault();
+    spines[target]?.focus();
+  };
+});
+if (spines.length) {
+  const timeline = find(".timeline");
+  timeline.onpointerleave = () => {
+    pinned = false;
+  };
+  timeline.scrollLeft = timeline.scrollWidth;
+}

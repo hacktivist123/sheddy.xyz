@@ -25,7 +25,7 @@
     justify-content: space-between;
   }
   .heading {
-    margin: 28px 0 32px;
+    margin: var(--page-top) 0 32px;
   }
   h1,
   h2,
@@ -41,7 +41,7 @@
     letter-spacing: -0.055em;
   }
   h1 {
-    font-size: clamp(42px, 6.3vw, 82px);
+    font-size: var(--page-heading);
   }
   i {
     font: italic 1.15em/1.05 var(--serif);
@@ -58,7 +58,7 @@
     justify-content: space-between;
   }
   .heading {
-    margin: 28px 0 32px;
+    margin: var(--page-top) 0 32px;
   }
   h1,
   h2,
@@ -74,7 +74,7 @@
     letter-spacing: -0.055em;
   }
   h1 {
-    font-size: clamp(42px, 6.3vw, 82px);
+    font-size: var(--page-heading);
   }
   i {
     font: italic 1.15em/1.05 var(--serif);
@@ -329,7 +329,7 @@
   }
   @media (max-width: 840px) {
     .heading {
-      margin: 12px 0 24px;
+      margin: var(--page-top) 0 24px;
       align-items: flex-start;
       gap: 6px;
       flex-direction: column;
