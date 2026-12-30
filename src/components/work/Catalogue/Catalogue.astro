@@ -42,7 +42,7 @@ const publishers = [...new Set(articles.map(article => article.publisher))];
     <h1>From my <i>workbench.</i></h1>
     <div class="counts">
       <a href="#projects">{featured.length + more.length} projects</a>
-      {articles.length > 0 && <a href="#articles">{articleCount}</a>}
+      {articles.length > 0 && <a href="#articles">{articleCount} elsewhere</a>}
     </div>
   </div>
   <div class="features">
@@ -59,14 +59,14 @@ const publishers = [...new Set(articles.map(article => article.publisher))];
             <img src={index === 0 ? "/favicon.svg" : logo(story.publisher)} alt="" width="36" height="36" />
             <span>{story.publisher}</span>
             <h3>{story.title}</h3>
-            <span class="action">Read article</span>
+            <span class="action">I wrote about it</span>
           </a>}
         </aside>
       </article>
     ))}
   </div>
   <section id="projects">
-    <h2>More <i>projects.</i></h2>
+    <h2>More <i>projects</i></h2>
     <div id="other-tools">
       {more.map(project => (
         <a data-project-name={project.name} href={project.url} target="_blank" rel="noopener">
@@ -85,7 +85,7 @@ const publishers = [...new Set(articles.map(article => article.publisher))];
           <strong>More of my writing around the web</strong>
           <span aria-hidden="true">{publishers.map(name => <img src={logo(name)} alt="" width="30" height="30" />)}</span>
         </span>
-        <span class="closed">Browse {articleCount} +</span><span class="opened">Hide articles −</span>
+        <span class="closed">All {articleCount} +</span><span class="opened">Hide articles −</span>
       </summary>
       <template id="preview-art">
         <svg viewBox="0 0 360 186" aria-hidden="true" class="data">

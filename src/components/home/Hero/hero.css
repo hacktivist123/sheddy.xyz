@@ -252,11 +252,11 @@ dialog::backdrop {
 @container (max-width:600px) {
   h1 > .line {
     min-height: 1.4em;
+    justify-content: center;
   }
   h1 .two,
   h1 .three {
     flex-direction: column;
-    align-items: flex-start;
     gap: 0;
   }
   h1 .two > .line,
