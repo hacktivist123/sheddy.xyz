@@ -75,12 +75,26 @@ function closeDetails() {
   inspector.close();
   desktop.leave();
 }
-function open(id: number, app?: string) {
-  const button = piece(id)!;
+function enterDetail(id: number) {
   closeDetails();
   model.hidden = caption.hidden = true;
   host.hidden = false;
   highlight(id);
+}
+function inspectPiece(button: HTMLButtonElement) {
+  const id = Number(button.dataset.piece);
+  enterDetail(id);
+  inspector.inspect({
+    object: button.dataset.object!,
+    name: button.dataset.name!,
+    detail: equipment[id]?.[2],
+    origin: button.querySelector("img")!.getBoundingClientRect(),
+    openMac: id === mac ? () => open(mac) : undefined,
+  });
+}
+function open(id: number, app?: string) {
+  if (id !== mac && id !== coffee) return inspectPiece(piece(id)!);
+  enterDetail(id);
   if (id === mac) desktop.launch(app);
   else if (id === coffee) {
     const capsule = app === "Double Espresso Dolce";
@@ -88,12 +102,7 @@ function open(id: number, app?: string) {
       object: capsule ? "capsule" : "station",
       name: capsule ? app : "Nespresso Vertuo Pop",
     });
-  } else
-    inspector.inspect({
-      object: button.dataset.object!,
-      name: button.dataset.name!,
-      detail: equipment[id]?.[2],
-    });
+  }
 }
 function show(id: number) {
   const focus = document.activeElement;
@@ -125,7 +134,13 @@ function select(id: number) {
   if (failed && id >= 0) open(id);
   else show(id);
 }
-for (const b of pieces) b.onclick = () => select(Number(b.dataset.piece));
+for (const button of pieces) {
+  const id = Number(button.dataset.piece);
+  button.onclick = () => {
+    if (id >= 0 && !model.hidden && id === current) inspectPiece(button);
+    else select(id);
+  };
+}
 function center() {
   (model.hidden ? host : model).scrollIntoView({
     block: "center",

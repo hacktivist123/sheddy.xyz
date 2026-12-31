@@ -913,6 +913,13 @@ button:focus-visible {
 .fallback canvas {
   display: none;
 }
+.fallback .poster {
+  height: calc(100% - 132px);
+  cursor: default;
+}
+.fallback .model-status {
+  padding-inline: 12px;
+}
 .model-status {
   position: absolute;
   bottom: 20px;
@@ -1172,7 +1179,7 @@ button:focus-visible {
     }
   }
 }
-.brew {
+:is(.brew, .open-mac) {
   display: flex;
   position: absolute;
   top: 14px;
@@ -1190,11 +1197,12 @@ button:focus-visible {
   font-weight: 550;
   min-height: 44px;
 }
-.brew:hover {
+.open-mac { padding-inline: 14px; color: var(--ink); }
+:is(.brew, .open-mac):hover {
   background: white;
 }
 @container (max-width:460px) {
-  .brew {
+  :is(.brew, .open-mac) {
     font-size: 12px;
     right: 8px;
     top: 10px;
@@ -1224,7 +1232,7 @@ button:focus-visible {
   background:radial-gradient(ellipse at 48% 38%,#344f77 0%,#1b2b43 53%,#121f34);
 }
 :host([data-night]) .return {color:var(--action)}
-:host([data-night]) .brew {background:#253b59;color:var(--ink)}
+:host([data-night]) :is(.brew, .open-mac) {background:#253b59;color:var(--ink)}
 :host([data-night]) .desktop {background-image:linear-gradient(#0a173544,#060e2666),url("/uses/lake.webp")}
 :host([data-night]) :is(.bar,.dock,.popup) {
   background:#111d32d9;color:#f1f3fa;border-color:#ffffff26;

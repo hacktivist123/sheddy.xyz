@@ -7,6 +7,7 @@ import { objects } from "./models";
 export type DeskViewer = ReturnType<typeof viewer>;
 type ObjectName = keyof typeof objects;
 const surfaces: Partial<Record<ObjectName, string>> = {
+  mac: "screen",
   pod: "touch",
   cup: "coffee",
   station: "dolce",

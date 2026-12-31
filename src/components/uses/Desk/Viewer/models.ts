@@ -209,7 +209,7 @@ async function laptop() {
     0,
     11.42,
     0.293,
-  );
+  ).name = "screen";
   slab(lid, 4.35, 0.67, 0.12, 0.06, ink, 0, 21.73, 0.31);
   const logo = texture(256, 256, (c) => {
     c.fillStyle = "#101421";

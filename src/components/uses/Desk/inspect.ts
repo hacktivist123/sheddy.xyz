@@ -14,9 +14,10 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     status = $(".model-status");
   let studio: Promise<typeof import("./Viewer/viewer")> | undefined,
     instance: DeskViewer,
-    current: { object: string } | null;
+    current: { object: string; openMac?: () => void } | null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const player = musicPlayer(panel, () => instance, reduced);
+  const openMac = $<HTMLButtonElement>(".open-mac");
   const brew = $(".brew");
   let busy = false,
     returnTimer: ReturnType<typeof setTimeout>;
@@ -50,8 +51,8 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     panel.classList.remove("brewing", "station");
     cancelAnimationFrame(frame);
     frame = dx = dy = 0;
-    gsap.killTweensOf(poster);
-    poster.style.transform = "";
+    gsap.killTweensOf([poster, canvas]);
+    gsap.set([poster, canvas], { clearProps: "transform" });
     player.close();
     current = null;
     panel.hidden = true;
@@ -61,16 +62,22 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     object: string;
     name: string;
     detail?: string;
+    origin?: DOMRect;
+    openMac?: () => void;
   }) {
     close();
     canvas.setAttribute(
       "aria-label",
-      data.object === "cup"
-        ? "Coffee mug. Use arrows to rotate or Enter to reveal the machine."
-        : data.object === "pod"
-          ? "HomePod mini. Use arrows to rotate or Enter to play music."
-          : "Drag or use the arrow keys to rotate the model",
+      data.object === "mac"
+        ? "MacBook Air. Use arrows to rotate or Enter to open my Mac."
+        : data.object === "cup"
+          ? "Coffee mug. Use arrows to rotate or Enter to reveal the machine."
+          : data.object === "pod"
+            ? "HomePod mini. Use arrows to rotate or Enter to play music."
+            : "Drag or use the arrow keys to rotate the model",
     );
+    openMac.hidden = !data.openMac;
+    openMac.onclick = data.openMac ?? null;
     current = data;
     panel.hidden = false;
     const { object, name = "", detail } = data;
@@ -82,6 +89,27 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     $(".touch-cap").hidden = true;
     panel.classList.remove("fallback");
     status.textContent = "Loading model…";
+    if (data.origin && !reduced.matches) {
+      const start = data.origin;
+      const end = canvas.getBoundingClientRect();
+      const startY = Math.min(start.y + start.height / 2, end.bottom - start.width / 2);
+      gsap.fromTo(
+        [poster, canvas],
+        {
+          x: start.x + start.width / 2 - end.x - end.width / 2,
+          y: startY - end.y - end.height / 2,
+          scale: start.width / Math.min(end.width, end.height),
+        },
+        {
+          scale: 1,
+          x: 0,
+          y: 0,
+          duration: 0.32,
+          ease: "power3.out",
+          clearProps: "transform",
+        },
+      );
+    }
     back.focus({ preventScroll: true });
     try {
       studio ??= import("./Viewer/viewer");
@@ -130,6 +158,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
   }
   async function activate() {
     if (busy || !current) return;
+    if (current.openMac) return current.openMac();
     if (current.object === "pod") {
       instance.reset();
       return player.activate();
@@ -177,7 +206,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       return player.visible() ? player.close(true) : backToDesk();
     if (
       e.target === canvas &&
-      ["pod", "cup", "station"].includes(current?.object ?? "") &&
+      ["mac", "pod", "cup", "station"].includes(current?.object ?? "") &&
       poster.hidden &&
       ["Enter", " "].includes(e.key)
     ) {
@@ -204,7 +233,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       if (
         !busy &&
         !glass.hidden &&
-        ["pod", "cup", "station"].includes(current?.object ?? "") &&
+        ["mac", "pod", "cup", "station"].includes(current?.object ?? "") &&
         instance.onTop(e.clientX, e.clientY)
       )
         void activate();
