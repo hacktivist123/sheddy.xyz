@@ -1,11 +1,5 @@
 /* Keep the full shared faces as fallback for characters outside the home subsets. */
 @font-face {
-  font-family: Geist;
-  font-display: swap;
-  src: url(/home/fonts/geist-home.woff2);
-  unicode-range: U+0020-007E,U+00A0,U+00B7,U+2010-2026,U+2191,U+2193;
-}
-@font-face {
   font-family: "Instrument Serif";
   font-style: italic;
   font-display: swap;
@@ -44,21 +38,24 @@ body { --edge: clamp(22px, 3vw, 48px); }
 .intro {
   display: flex;
   flex-direction: column;
-  padding-bottom: clamp(16px, 4cqw, 64px);
+  min-height: 100svh;
+}
+.intro-copy {
+  margin-block: auto;
 }
 #stage {
   position: relative;
-  padding: var(--page-top) 0 clamp(52px, 7cqw, 96px);
+  padding: clamp(36px, 8.25cqw, 122px) 0 clamp(44px, 7cqw, 96px);
 }
 h1 {
   font:
-    400 var(--page-heading)/1.18 var(--sans);
-  letter-spacing: -0.064em;
+    440 min(8.1cqw, 124px)/1.17 var(--sans);
+  letter-spacing: -0.051em;
   margin: 0;
   cursor: text;
 }
 .line {
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0.226em;
   white-space: nowrap;
 }
@@ -187,7 +184,7 @@ h1 em.line {
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
-  font: 500 clamp(14px, 2.1cqw, 19px)/1.45 Geist, Arial, sans-serif;
+  font: 500 clamp(14px, 2.1cqw, 19px)/1.45 Switzer, Arial, sans-serif;
   letter-spacing: -0.035em;
   color: var(--annotation);
   white-space: nowrap;
@@ -242,17 +239,21 @@ dialog::backdrop {
   background: #191a161a;
 }
 @container (min-width: 820.01px) {
-  .intro .credits { justify-content: flex-start; }
   .intro .credits > div {
     display: flex;
     width: auto;
     gap: clamp(20px, 3.6cqw, 60px);
   }
 }
-@container (max-width:600px) {
+@container (max-width: 820px) {
+  h1 { font-size: 8.8cqw; }
+}
+@media (max-width: 700px) {
+  h1 {
+    font-size: min(12.65cqw, 64px);
+  }
   h1 > .line {
     min-height: 1.4em;
-    justify-content: center;
   }
   h1 .two,
   h1 .three {

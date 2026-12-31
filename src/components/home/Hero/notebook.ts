@@ -36,7 +36,7 @@ try {
 } catch {}
 export function notebook(root: HTMLElement) {
   root.innerHTML = `<style>
-      .np{font:16px/1.5 Geist,sans-serif;color:var(--ink);text-align:left;letter-spacing:-.02em}
+      .np{font:16px/1.5 Switzer,sans-serif;color:var(--ink);text-align:left;letter-spacing:-.02em}
       .np *{box-sizing:border-box}
       .np button,.np a{color:inherit;font:inherit;letter-spacing:inherit;touch-action:manipulation}
       .np button{background:none;border:0;cursor:pointer;padding:0;min-height:44px}
@@ -56,7 +56,7 @@ export function notebook(root: HTMLElement) {
       .np .np-pick{display:flex;align-items:center;justify-content:space-between;width:100%;border-top:1px solid var(--line);padding:14px 0;gap:12px;text-align:left}
       .np .np-pick small{display:block;margin-bottom:4px}
       .np article{max-height:min(44dvh,380px);overflow:auto;overscroll-behavior:contain;padding-right:12px;scrollbar-width:thin;line-height:1.65;overflow-wrap:anywhere}
-      .np article h2,.np article h3{font:600 20px/1.3 Geist,sans-serif;margin:25px 0 12px}
+      .np article h2,.np article h3{font:600 20px/1.3 Switzer,sans-serif;margin:25px 0 12px}
       .np article p,.np article li{margin:0 0 16px}
       .np article ul{padding-left:22px}
       .np article pre{background:#20231f;color:#fafaf6;padding:14px;border-radius:8px;white-space:pre-wrap;word-break:break-word;font:var(--meta-size)/1.6 var(--mono)}

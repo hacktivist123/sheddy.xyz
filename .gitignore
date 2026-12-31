@@ -33,3 +33,6 @@ docs/
 
 # Local Supabase CLI state
 /supabase/.temp/
+
+# Self-hosted Fontshare webfont, fetched by Astro
+/public/home/fonts/switzer.woff2

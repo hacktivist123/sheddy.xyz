@@ -38,7 +38,7 @@
   }
   h1 {
     font:
-      510 var(--page-heading)/1.1 Geist,
+      510 var(--page-heading)/1.1 Switzer,
       sans-serif;
     letter-spacing: -0.06em;
     margin: 0;
@@ -277,7 +277,7 @@
     justify-content: flex-start;
     gap: 20px;
     font:
-      14px Geist,
+      14px Switzer,
       sans-serif;
   }
   [hidden] {

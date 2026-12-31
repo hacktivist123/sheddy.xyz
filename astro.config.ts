@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import { createRequestFromNodeRequest, writeResponse } from "astro/app/node";
 import { loadEnv } from "vite";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { localGuestbook } from "./dev/local-guestbook.ts";
 import { notesApi } from "./api/notes.ts";
 import { localActivity } from "./dev/local-activity.ts";
@@ -75,6 +75,23 @@ export default defineConfig({
     defaultStrategy: "hover",
   },
   integrations: [
+    {
+      name: "switzer",
+      hooks: {
+        async "astro:config:setup"({ config }) {
+          // Self-host the official font without redistributing it in the repository.
+          const file = new URL("home/fonts/switzer.woff2", config.publicDir);
+          if (existsSync(file)) return;
+          const response = await fetch(
+            "https://cdn.fontshare.com/wf/HJHZ26OECMTXRH7JXPFC7EVIHDSLT2RA/LJRNLR7WCPF3PY3SZ7B2LHNUTQMFNCHL/4MCJYGQDIOOXHWSIIB2OYNDBEALJSOGN.woff2",
+          );
+          if (!response.ok) throw new Error(`Switzer download failed: ${response.status}`);
+          const font = Buffer.from(await response.arrayBuffer());
+          if (font.toString("ascii", 0, 4) !== "wOF2") throw new Error("Invalid Switzer font");
+          writeFileSync(file, font);
+        },
+      },
+    },
     react(),
     mdx(),
     {

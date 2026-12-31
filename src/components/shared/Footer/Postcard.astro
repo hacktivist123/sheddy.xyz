@@ -3,12 +3,12 @@ import Signature from "@/components/shared/Signature.astro";
 interface Props { deferReveal?: boolean }
 ---
 <div id="manchester" data-defer-reveal={Astro.props.deferReveal}><template shadowrootmode="open"><style is:inline>*{box-sizing:border-box}body{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media(min-width:1500px){.hand{margin-top:22px}}footer{--sky:#233950;--ink:#fff2de;--gold:#ffce76;overflow:hidden;background:var(--sky);color:var(--ink);font:400 16px Geist,Arial;transition:color .3s}
+@media(min-width:1500px){.hand{margin-top:22px}}footer{--sky:#233950;--ink:#fff2de;--gold:#ffce76;overflow:hidden;background:var(--sky);color:var(--ink);font:400 16px Switzer,Arial;transition:color .3s}
 footer.light{--ink:#203e36;--gold:var(--action)}
 footer.light .hand{color:var(--annotation)}
 section,.end{margin:auto;padding:5.2% var(--gutter) 2.8%;display:flex;justify-content:space-between}
 article{width:58%;position:relative;height:clamp(183px,24vw,365px)}
-h2,p{margin:0}h2{font:500 min(5.9vw,89px)/1.13 Geist,Arial;letter-spacing:-.066em}i{display:block;font:italic min(8.2vw,124px)/1 'Instrument Serif',serif;letter-spacing:-.035em}
+h2,p{margin:0}h2{font:500 min(5.9vw,89px)/1.13 Switzer,Arial;letter-spacing:-.066em}i{display:block;font:italic min(8.2vw,124px)/1 'Instrument Serif',serif;letter-spacing:-.035em}
 .hand{font: min(3.2vw,48px)/1.15 Caveat,cursive;transform:rotate(-3deg);display:inline-block;color:var(--gold);margin-top:1.6vw}
 nav{width:32%;display:grid;grid-template-columns:55% 45%;align-content:start;gap:0}
 nav div{display:flex;align-items:flex-start;flex-direction:column}
@@ -37,11 +37,11 @@ body:has(dialog[open]){overflow:hidden}
 .card:before,.card:after{content:"";display:block;height:7px;background:repeating-linear-gradient(-50deg,#344e7b 0 10px,transparent 10px 20px,#be5746 20px 30px,transparent 30px 40px)}
 form{padding:24px 28px 19px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tiny,.fields label,.count{font:var(--meta-size)/1.4 var(--mono);letter-spacing:.05em}
 .air{border:1px solid;padding:4px 9px;transform:rotate(-3deg);color:var(--pen)}
-.close{font:24px/1 Geist;min-width:36px;height:36px;border-radius:50%;background:#273b5210}
+.close{font:24px/1 Switzer;min-width:36px;height:36px;border-radius:50%;background:#273b5210}
 .columns{display:grid;grid-template-columns:1.45fr 1fr;margin:16px 0 20px}
 .letter{padding-right:24px;border-right:1px solid var(--rule);min-width:0}
 .salute{font:36px/1.15 Caveat,cursive;transform:rotate(-2deg);color:var(--pen);margin:6px 0 14px}
-textarea,input{font:16px/1.4 Geist,sans-serif;display:block;color:var(--pen);border:0;border-radius:0;background:transparent;width:100%;min-width:0;padding:0;outline:none}
+textarea,input{font:16px/1.4 Switzer,sans-serif;display:block;color:var(--pen);border:0;border-radius:0;background:transparent;width:100%;min-width:0;padding:0;outline:none}
 textarea{resize:none;height:168px;line-height:28px;background:repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px)}
 textarea:focus{--rule:#27498b80}input:focus{border-color:var(--pen)}input{padding:6px 0;border-bottom:1px solid var(--rule)}
 input::placeholder,textarea::placeholder{color:#71747b}
@@ -52,7 +52,7 @@ input::placeholder,textarea::placeholder{color:#71747b}
 #pick:hover b svg{transform:translateY(-3px) rotate(9deg)}
 #imprint{position:absolute;width:112px;right:33px;top:17px;opacity:0;pointer-events:none}
 .actions{border-top:1px solid var(--rule);padding-top:16px;font-size:12px;color:#545b64}
-.primary{border-radius:30px;background:#243e68;color:white;font:500 14px Geist;padding:13px 21px;white-space:nowrap}
+.primary{border-radius:30px;background:#243e68;color:white;font:500 14px Switzer;padding:13px 21px;white-space:nowrap}
 .primary:hover{background:#304f82}.primary:active,.close:active{transform:scale(.96)}
 #delivery{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 #box{height:220px;width:160px;position:absolute;top:calc(50% - 56px)}
@@ -68,29 +68,29 @@ input::placeholder,textarea::placeholder{color:#71747b}
 .card:before,.card:after{display:none}
 form{padding:21px 32px 22px}
 .tiny,.count{color:var(--dim);font:var(--meta-size)/1.4 var(--mono);letter-spacing:.04em}
-.close{border:1px solid var(--rule);background:none;font:21px Geist;display:grid;place-items:center;color:var(--text)}
+.close{border:1px solid var(--rule);background:none;font:21px Switzer;display:grid;place-items:center;color:var(--text)}
 .close:hover{background:var(--rule)}
 .columns{display:block;margin:6px 0 24px}.letter{border:none;padding:0}
-.salute{font:500 clamp(34px,6vw,52px)/1.08 Geist;letter-spacing:-.06em;transform:none;color:var(--text);margin:0}
+.salute{font:500 clamp(34px,6vw,52px)/1.08 Switzer;letter-spacing:-.06em;transform:none;color:var(--text);margin:0}
 .salute em{font:italic 1.14em/1 'Instrument Serif';letter-spacing:-.04em}
 #pick{position:relative;top:auto;right:auto;width:auto;gap:9px;color:var(--accent);font:20px/1 Caveat}
 #pick span{transform:rotate(-5deg)}#pick b svg{width:59px;height:72px}#imprint{top:10px;right:23px;width:100px}
 .greetingRow{margin:10px 0 16px}
-textarea,input{font:400 16px/1.5 Geist;letter-spacing:-.012em;color:var(--text);border:none;border-radius:0;background:none;box-shadow:none}
+textarea,input{font:400 16px/1.5 Switzer;letter-spacing:-.012em;color:var(--text);border:none;border-radius:0;background:none;box-shadow:none}
 textarea{height:116px;line-height:29px;background:repeating-linear-gradient(transparent 0 28px,var(--rule) 28px 29px)}
 textarea:focus{--rule:color-mix(in srgb,var(--accent) 45%,transparent)}
 input{padding:6px 0 8px;border-bottom:1px solid var(--rule)}
 input:focus{border-color:var(--accent)}
 input::placeholder,textarea::placeholder{color:var(--dim)}
-.fields{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:0}.fields label{margin:0;font:500 14px/1.4 Geist;letter-spacing:-.012em;text-transform:none;color:var(--text)}
+.fields{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:0}.fields label{margin:0;font:500 14px/1.4 Switzer;letter-spacing:-.012em;text-transform:none;color:var(--text)}
 .field{position:relative;min-width:0}.count{margin-top:6px}
 #post{flex-shrink:0}#post:disabled{opacity:.65;cursor:wait}
 .actions{border:none;padding:0;gap:12px;color:var(--dim);font-size:12px}
-.primary,.primary:hover{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:0;border-radius:0;padding:0;color:var(--accent);font:500 16px/1.2 Geist;letter-spacing:-.025em;min-height:44px}
+.primary,.primary:hover{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:0;border-radius:0;padding:0;color:var(--accent);font:500 16px/1.2 Switzer;letter-spacing:-.025em;min-height:44px}
 .primary span{padding:7px 0;border-bottom:1px solid}.primary svg{width:19px;height:19px;transition:transform .17s}.primary:hover svg{transform:translate(2px,-2px) rotate(-9deg)}
 .card :focus-visible:not(input,textarea){outline-color:var(--accent)}
 #receipt p{color:var(--dim)}#receipt h2{font-size:42px}#edit{text-underline-offset:5px}
-#tip{position:absolute;bottom:calc(100% + 8px);left:0;background:var(--tip);color:var(--tipink);border-radius:9px;padding:10px 13px;z-index:3;font:450 14px/1.35 Geist;letter-spacing:-.015em;width:max-content;max-width:100%;box-shadow:0 4px 12px #10151c24;pointer-events:none;display:flex;gap:8px;align-items:center}
+#tip{position:absolute;bottom:calc(100% + 8px);left:0;background:var(--tip);color:var(--tipink);border-radius:9px;padding:10px 13px;z-index:3;font:450 14px/1.35 Switzer;letter-spacing:-.015em;width:max-content;max-width:100%;box-shadow:0 4px 12px #10151c24;pointer-events:none;display:flex;gap:8px;align-items:center}
 #tip:after{content:"";position:absolute;top:100%;left:19px;border:7px solid transparent;border-top-color:var(--tip);margin-top:-1px}
 #tip svg{flex:none;width:17px;height:17px}
 [aria-invalid=true]{border-color:var(--accent)}
@@ -138,7 +138,7 @@ footer:not(.light) .card{--sheet:#1b2b43;--text:#f1f3fa;--dim:#b1bed0;--accent:#
 <path fill="#e04a35" d="M8 25Q11 4 80 4T152 25Z"/><rect x="6" y="23" width="148" height="9" rx="4" fill="#942d26"/><rect x="6" y="21" width="148" height="6" rx="3" fill="#fa6b47"/>
 <rect x="25" y="46" width="110" height="18" rx="4" fill="#84251e"/><rect x="27" y="49" width="106" height="12" rx="3" fill="#241e28"/>
 <rect x="21" y="64" width="118" height="4" fill="#f86947"/>
-<text x="80" y="91" fill="#fff3d2" font-family="Geist" font-size="13" letter-spacing="2" text-anchor="middle">POST</text>
+<text x="80" y="91" fill="#fff3d2" font-family="Switzer" font-size="13" letter-spacing="2" text-anchor="middle">POST</text>
 <rect x="49" y="104" width="62" height="46" rx="2" fill="#fff4d9"/><path d="M56 115H104M56 123H96M56 131H103M56 139H78" stroke="#777775" stroke-width="2"/>
 <text x="80" y="176" fill="#ffe1af" font-size="17" font-family="Caveat" text-anchor="middle">Manchester</text>
 <rect x="18" y="187" width="124" height="23" rx="3" fill="#182630"/><path d="M23 192H135" stroke="#354452" stroke-width="3"/></svg>

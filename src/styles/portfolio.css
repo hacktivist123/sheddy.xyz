@@ -7,11 +7,9 @@
 }
 @font-face {
   font-display: swap;
-  font-family: Geist;
-  src: url(/home/fonts/geist-latin-wght-normal.woff2);
-  /* Exclude unsupported symbols such as ←, → and ＋ from fallback requests. */
-  unicode-range: U+0000-00FF, U+0102, U+0131, U+0152-0153, U+02BC-0323,
-    U+2013-2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+  font-family: Switzer;
+  font-weight: 100 900;
+  src: url(/home/fonts/switzer.woff2) format("woff2");
 }
 @font-face {
   font-display: swap;
@@ -36,7 +34,7 @@
   --ink: #191b1a;
   --line: #d5d8d4;
   --muted: #585f5c;
-  --sans: Geist, Arial, sans-serif;
+  --sans: Switzer, Arial, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
   --hand: Caveat, cursive;
   --mono: "Geist Mono", ui-monospace, monospace;

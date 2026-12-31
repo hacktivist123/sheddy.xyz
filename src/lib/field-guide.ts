@@ -9,7 +9,7 @@ function loadFont(name: string) {
   return font;
 }
 
-const sans = loadFont("geist-latin-wght-normal");
+const sans = loadFont("switzer");
 const italic = loadFont("instrument-serif-latin-400-italic");
 const column = 550;
 const height = 350;

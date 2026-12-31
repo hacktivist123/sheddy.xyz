@@ -5,7 +5,7 @@
   font:
     13px -apple-system,
     BlinkMacSystemFont,
-    Geist,
+    Switzer,
     sans-serif;
   letter-spacing: -0.014em;
 }
@@ -477,7 +477,7 @@ pre {
   font:
     14px -apple-system,
     BlinkMacSystemFont,
-    Geist,
+    Switzer,
     sans-serif;
   letter-spacing: normal;
   container-type: inline-size;
@@ -1188,7 +1188,7 @@ button:focus-visible {
   font:
     500 13px -apple-system,
     BlinkMacSystemFont,
-    Geist,
+    Switzer,
     sans-serif;
 }
 .glass:before {
