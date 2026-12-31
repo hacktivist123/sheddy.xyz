@@ -20,104 +20,34 @@ function move(elem: Element, props: gsap.TweenVars, duration = 0.21) {
     duration: motionOK() ? duration : 0,
   });
 }
-const cue = $("#cue"),
-  words = cue.firstElementChild!;
-const two = stage.querySelector(".two")!,
-  three = stage.querySelector(".three")!,
-  noun = $("#noun"),
-  ending = $("#ending");
-let active: number | null = null;
 let timer: ReturnType<typeof setTimeout>;
-let sequence: gsap.core.Timeline | undefined;
+let photosOpen = false;
 function clear() {
   clearTimeout(timer);
-  if (active !== null) hover(active, false);
+  if (photosOpen) spreadPhotos(false);
 }
-function hint(i: number | null) {
-  active = i;
-  sequence?.kill();
-  const speed = motionOK() ? 1 : 0;
-  const stacked = getComputedStyle(two).flexDirection === "column";
-  const gap = cue.offsetHeight + 3;
-  const shifts = [
-    i === 0,
-    i === 0 || i === 1,
-    i === 1 && stacked,
-    i === 2 && stacked,
-  ];
-  const timeline = gsap.timeline({
-    defaults: { ease: "power3.out", overwrite: "auto" },
+function spreadPhotos(on: boolean) {
+  if (photosOpen === on || (on && (dialog.open || !motionOK()))) return;
+  photosOpen = on;
+  move($(".photos .first"), {
+    xPercent: on ? -14 : 0,
+    rotation: on ? -9 : 0,
+    scale: on ? 0.89 : 1,
   });
-  sequence = timeline;
-  [two, three, noun, ending].forEach((node, k) =>
-    timeline.to(
-      node,
-      {
-        "--cue-offset": shifts[k] ? gap + "px" : "0px",
-        duration: (i === null ? 0.22 : 0.26) * speed,
-      },
-      0,
-    ),
-  );
-  if (i === null) {
-    timeline.to(
-      words,
-      { yPercent: -100, opacity: 0, duration: 0.11 * speed },
-      0,
-    );
-    return;
-  }
-  const el = buttons[i],
-    row = el.parentElement!;
-  words.textContent = el.getAttribute("aria-label");
-  const rect = stage.getBoundingClientRect(),
-    box = el.getBoundingClientRect();
-  const x = box.left + box.width / 2 - rect.left;
-  cue.style.left =
-    Math.max(
-      cue.offsetWidth / 2,
-      Math.min(rect.width - cue.offsetWidth / 2, x),
-    ) + "px";
-  cue.style.top =
-    el.closest<HTMLElement>("h1 > .line")!.offsetTop + row.offsetHeight + "px";
-  timeline.fromTo(
-    words,
-    { yPercent: -105, rotationX: -38, opacity: 0 },
-    { yPercent: 0, rotationX: 0, opacity: 1, duration: 0.23 * speed },
-    0.055 * speed,
-  );
-}
-function reveal(i: number) {
-  clearTimeout(timer);
-  if (active === i || dialog.open) return;
-  clear();
-  hover(i, true);
-}
-function hover(i: number, on: boolean) {
-  if (on) hint(i);
-  else hint(null);
-  if (!motionOK()) return;
-  if (i === 0) {
-    move($(".photos .first"), {
-      xPercent: on ? -14 : 0,
-      rotation: on ? -9 : 0,
-      scale: on ? 0.89 : 1,
-    });
-    move($(".photos .second"), {
-      xPercent: on ? 22 : 0,
-      yPercent: on ? -12 : 0,
-      rotation: on ? 8 : 0,
-      scale: on ? 1.25 : 1,
-    });
-    $(".photos .second").style.zIndex = on ? "1" : "0";
-  }
+  move($(".photos .second"), {
+    xPercent: on ? 22 : 0,
+    yPercent: on ? -12 : 0,
+    rotation: on ? 8 : 0,
+    scale: on ? 1.25 : 1,
+  });
+  $(".photos .second").style.zIndex = on ? "1" : "0";
 }
 let turn = 0;
 let volume = 0;
 function advance(i: number) {
   if (!motionOK()) return;
   if (i === 1) {
-    $(".cube").style.setProperty("--angle", (-24 - 90 * ++turn) + "deg");
+    $(".cube").style.setProperty("--angle", -24 - 90 * ++turn + "deg");
   } else if (i === 2) {
     const books = [...stage.querySelectorAll<HTMLElement>(".volumes > span")];
     volume = (volume + 1) % books.length;
@@ -218,19 +148,19 @@ function setup() {
       clearTimeout(timer);
       timer = setTimeout(() => {
         preload();
-        reveal(i);
+        if (i === 0) spreadPhotos(true);
       }, 200);
     };
     button.onpointerleave = (e) => {
       if (e.pointerType === "touch") return;
       clearTimeout(timer);
-      if (active === i && !button.matches(":focus-visible")) clear();
+      if (i === 0 && !button.matches(":focus-visible")) spreadPhotos(false);
     };
     button.onfocus = () => {
-      if (button.matches(":focus-visible")) reveal(i);
+      if (i === 0 && button.matches(":focus-visible")) spreadPhotos(true);
     };
     button.onblur = () => {
-      if (active === i) clear();
+      if (i === 0) clear();
     };
     button.onpointerdown = (event) => {
       if (event.pointerType === "touch") advance(i);

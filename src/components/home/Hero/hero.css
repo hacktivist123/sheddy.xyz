@@ -176,27 +176,6 @@ html.dark :is(.key, .book) .motion::after {
 .volumes > span:first-child {width:.56em}
 .volumes > span[data-open]:before {border:0}
 .volumes > span:first-child svg {opacity:1;transform:translate(-50%,-50%)}
-/* GSAP resets inline translate during the intro. Keep cue spacing independent. */
-#stage :is(.two, .three, #noun, #ending) {
-  --cue-offset: 0px;
-  translate: 0 var(--cue-offset) !important;
-}
-#cue {
-  position: absolute;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-  font: 500 clamp(14px, 2.1cqw, 19px)/1.45 Switzer, Arial, sans-serif;
-  letter-spacing: -0.035em;
-  color: var(--annotation);
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
-#cue span {
-  display: block;
-  min-height: 1.45em;
-  transform-origin: center top;
-}
 .guide {
   border-top: 1px solid var(--line);
   padding-top: 22px;
