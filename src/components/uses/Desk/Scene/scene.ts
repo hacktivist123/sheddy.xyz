@@ -15,6 +15,58 @@ import { room } from "./room";
 const nextFrame = () =>
   new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
+async function uploadMap(renderer: T.WebGLRenderer, map: T.Texture) {
+  const image = map.image;
+  if (
+    !window.scheduler?.yield ||
+    typeof ImageBitmap === "undefined" ||
+    !(image instanceof ImageBitmap) ||
+    image.width * image.height < 8_000_000 ||
+    Math.max(image.width, image.height) > renderer.capabilities.maxTextureSize
+  ) {
+    renderer.initTexture(map);
+    return;
+  }
+
+  const { width, height } = image;
+  const properties = renderer.properties;
+  const source = new T.Texture(image);
+  const mipmaps = map.generateMipmaps;
+  // ImageBitmap already has its final orientation. Copy each strip in source order.
+  map.flipY = false;
+  try {
+    map.source.dataReady = false;
+    renderer.initTexture(map);
+    map.source.dataReady = true;
+    for (let y = 0; y < height; y += 512) {
+      if (y) await window.scheduler.yield();
+      if (!image.width || renderer.getContext().isContextLost() || renderer.properties !== properties) return;
+      const end = Math.min(y + 512, height);
+      map.generateMipmaps = mipmaps && end === height;
+      renderer.copyTextureToTexture(
+        source,
+        map,
+        new T.Box2(new T.Vector2(0, y), new T.Vector2(width, end)),
+        new T.Vector2(0, y),
+      );
+    }
+  } finally {
+    map.generateMipmaps = mipmaps;
+    map.source.dataReady = true;
+    source.dispose();
+  }
+}
+
+async function loadWallpaper() {
+  const url = "/uses/lake.webp";
+  try {
+    const image = await new T.ImageBitmapLoader().loadAsync(url);
+    return new T.CanvasTexture(image);
+  } catch {
+    return new T.TextureLoader().loadAsync(url).catch(() => null);
+  }
+}
+
 async function loadSky(day: boolean) {
   if (typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined") {
     let worker: Worker | undefined;
@@ -293,7 +345,7 @@ export async function mountScene(
         .parseAsync(data, "/uses/"))
       .finally(() => MeshoptDecoder.useWorkers(0)),
     certificates(),
-    new T.TextureLoader().loadAsync("/uses/lake.webp").catch(() => null),
+    loadWallpaper(),
     loadSky(daytime),
     lighting,
   ]).catch(async (error) => {
@@ -585,8 +637,8 @@ export async function mountScene(
   for (const map of maps) {
     const { width, height } = map.image;
     if (width * height < 1_500_000) continue;
-    renderer.initTexture(map);
-    await nextFrame();
+    await uploadMap(renderer, map);
+    await (window.scheduler?.yield?.() ?? nextFrame());
   }
   await renderer.compileAsync(scene, cam);
   compiled = true;
