@@ -92,16 +92,19 @@ export function initSelected(root: HTMLElement) {
       const d = wrap(i - position + n / 2) - n / 2,
         depth = Math.abs(d);
       const edge = Math.min(1, Math.max(0, depth - 2.4) / 0.55);
-      const yaw = d * 8;
-      const x = d * gap * (1 + 0.003 * d * d);
+      const yaw = -12 * d;
+      const x = d * gap * (1 + 0.017 * d * d);
+      const scaleX = 1 + 0.05 * d * d;
+      const scaleY = 1 + 0.024 * d * d;
       card.style.visibility = edge === 1 ? "hidden" : "visible";
       card.style.opacity = String(1 - edge);
-      card.style.transform = `translate(-50%,-50%) translateX(${x}px) perspective(${width * 4}px) rotateY(${yaw}deg) scale(${1 + depth * depth * 0.012})`;
+      card.style.transform = `translate(-50%,-50%) translateX(${x}px) perspective(${width * 4.5}px) rotateY(${yaw}deg) scale(${scaleX},${scaleY})`;
     });
   }
   function resize() {
+    fan.style.marginInline = `-${root.getBoundingClientRect().left}px`;
     width = cards[0].offsetWidth;
-    gap = width + Math.max(8, width * 0.033);
+    gap = width + Math.max(6, width * 0.02);
     paint();
   }
   function settle() {
@@ -255,7 +258,7 @@ export function initSelected(root: HTMLElement) {
   describe(0);
   adapt();
   const observer = new ResizeObserver(resize);
-  observer.observe(fan);
+  observer.observe(root.parentElement!, { box: "border-box" });
   reduced.addEventListener("change", adapt);
   return () => {
     observer.disconnect();

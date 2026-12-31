@@ -39,8 +39,7 @@
   letter-spacing: 0.045em;
 }
 #selected .sw-fan {
-  margin-inline: calc(-1 * var(--gutter));
-  --cw: clamp(198px, 23cqw, 310px);
+  --cw: max(198px, 20vw);
   position: relative;
   height: calc(var(--cw) * 1.66);
   isolation: isolate;
@@ -55,7 +54,7 @@
   width: var(--cw);
   left: 50%;
   top: 50%;
-  aspect-ratio: 0.79;
+  aspect-ratio: 10 / 13;
   overflow: hidden;
   display: flex;
   flex-direction: column;
