@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { previewIcons } from "./hero";
 function assembly(tl: gsap.core.Timeline) {
   const pieces = document.querySelectorAll("#stage .object .motion");
   const phrases = document.querySelectorAll(
@@ -129,7 +130,9 @@ export function enter() {
     });
   }
   reduce.addEventListener("change", finish, { signal: events.signal });
+  document.addEventListener("visibilitychange", finish, { signal: events.signal });
   assembly(tl);
+  previewIcons(tl);
   tl.play();
   try {
     sessionStorage.setItem("sheddy.assembled", "1");

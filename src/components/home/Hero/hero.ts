@@ -44,22 +44,44 @@ function spreadPhotos(on: boolean) {
 }
 let turn = 0;
 let volume = 0;
-function advance(i: number) {
+let interacted = false;
+const books = [...stage.querySelectorAll<HTMLElement>(".volumes > span")];
+
+// The entrance owns the timing. Real input always takes over from the demo.
+export function previewIcons(tl: gsap.core.Timeline) {
+  const start = tl.duration();
+  const available = () => !interacted && !dialog.open && motionOK();
+  tl.call(() => {
+    if (!available()) return;
+    advance(1, 4);
+  }, [], start);
+  let at = start + 0.62;
+  for (let i = 0; i < books.length; i++) {
+    tl.call(() => {
+      if (available()) advance(2);
+    }, [], at);
+    at += i === books.length - 2 ? 0.36 : 0.24;
+  }
+}
+
+function advance(i: number, turns = 1) {
   if (!motionOK()) return;
   if (i === 1) {
-    $(".cube").style.setProperty("--angle", -24 - 90 * ++turn + "deg");
+    const cube = $(".cube");
+    turn += turns;
+    cube.style.setProperty("--spin", turns > 1 ? "0.8s" : "");
+    cube.style.setProperty("--angle", -24 - 90 * turn + "deg");
   } else if (i === 2) {
-    const books = [...stage.querySelectorAll<HTMLElement>(".volumes > span")];
     volume = (volume + 1) % books.length;
     books.forEach((book, j) => {
       const open = j === volume;
       book.toggleAttribute("data-open", open);
       // The spine and face occupy fixed slots. Move and scale the binding only.
-      const offset = j === 0 ? 0 : j <= volume ? -0.39 : 0;
+      const shifted = j > 0 && j <= volume;
       move(
         book,
         {
-          x: offset * parseFloat(getComputedStyle(book).fontSize),
+          xPercent: shifted ? (-0.39 / 0.17) * 100 : 0,
           scaleX: (open ? 0.56 : 0.17) / (j === 0 ? 0.56 : 0.17),
           transformOrigin: "left",
         },
@@ -68,6 +90,10 @@ function advance(i: number) {
       move(
         book.querySelector("svg")!,
         {
+          x: 0,
+          y: 0,
+          xPercent: -50,
+          yPercent: -50,
           opacity: open ? 1 : 0,
           scaleX: open ? (j === 0 ? 1 : 0.17 / 0.56) : 0.15,
         },
@@ -144,6 +170,7 @@ function setup() {
     button.addEventListener("focus", preload, { once: true });
     button.onpointerenter = (e) => {
       if (e.pointerType === "touch") return;
+      interacted = true;
       advance(i);
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -157,6 +184,7 @@ function setup() {
       if (i === 0 && !button.matches(":focus-visible")) spreadPhotos(false);
     };
     button.onfocus = () => {
+      interacted = true;
       if (i === 0 && button.matches(":focus-visible")) spreadPhotos(true);
     };
     button.onblur = () => {

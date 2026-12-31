@@ -125,7 +125,7 @@ html.dark :is(.key, .book) .motion::after {
   transform: perspective(5em) rotateX(-7deg) rotateY(var(--angle, -24deg));
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cube { transition: transform .46s cubic-bezier(.23,1,.32,1); }
+  .cube { transition: transform var(--spin, .46s) cubic-bezier(.23,1,.32,1); }
 }
 .cube > * {
   position: absolute;

@@ -23,7 +23,8 @@ const description = "I build developer tools and write about them. Selected open
     <script is:inline>
       // Decide before first paint. Never hide a deep link or a restored scroll position.
       try {
-        if (!location.hash && !window.navigation?.activation?.from && !sessionStorage.getItem("sheddy.assembled") &&
+        const previous = window.navigation?.activation?.from?.url;
+        if (!location.hash && (!previous || previous === "about:blank") && !sessionStorage.getItem("sheddy.assembled") &&
             !matchMedia("(prefers-reduced-motion: reduce)").matches &&
             performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
           document.documentElement.dataset.assembly = "";
@@ -46,7 +47,6 @@ const description = "I build developer tools and write about them. Selected open
     <Dialog />
     <Postcard deferReveal />
     <script>
-      import "@/components/home/Hero/hero";
       import { loadPostcard } from "@/components/shared/Footer/load-postcard";
       import { mobileQuery, scrollFlow } from "@/components/home/scroll";
       import { enter } from "@/components/home/Hero/assembly";

@@ -150,8 +150,10 @@ export function createReels(stage: HTMLElement) {
         el.dataset.side = d < 0 ? "-1" : "1";
       }
     }
+    let measuredWidth = -1;
     function resize() {
       const w = roll.clientWidth;
+      measuredWidth = w;
       phone = w <= 560;
       // Fit one full poster, two scaled neighbours and two equal gaps.
       const gap = Math.min(24, w * 0.022);
@@ -339,7 +341,16 @@ export function createReels(stage: HTMLElement) {
       },
       { threshold: 0.5 },
     );
-    const ro = new ResizeObserver(resize);
+    // Changing the reel height also resizes the page. Let observers finish
+    // measuring it before writing the new height.
+    let resizeFrame = 0;
+    const ro = new ResizeObserver(() => {
+      if (roll.clientWidth === measuredWidth || resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resize();
+      });
+    });
     resize();
     buttons();
     settle();
@@ -355,6 +366,7 @@ export function createReels(stage: HTMLElement) {
       video.load();
       io.disconnect();
       ro.disconnect();
+      cancelAnimationFrame(resizeFrame);
       document.removeEventListener("visibilitychange", sync);
     };
   }
