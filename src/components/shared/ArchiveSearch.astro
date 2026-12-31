@@ -9,7 +9,7 @@ const label = count === 1 ? noun.slice(0, -1) : noun;
 <label class="search">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
   <input type="search" aria-label={`Search ${noun}`} placeholder={`Search ${count.toLocaleString("en-GB")} ${label}…`} aria-keyshortcuts="/" />
-  <kbd>/</kbd>
+  <kbd aria-hidden="true">/</kbd>
 </label>
 <style>
 .search {
@@ -36,6 +36,24 @@ const label = count === 1 ? noun.slice(0, -1) : noun;
 }
 .search:focus-within {
   box-shadow: 0 1px var(--action);
+}
+.search kbd {
+  display: none;
+}
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) {
+  .search kbd {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface);
+    box-shadow: 0 1px var(--line);
+    color: var(--muted);
+    font: 13px/1 var(--mono);
+  }
 }
 .search:focus-within kbd,
 .search input:not(:placeholder-shown) + kbd {

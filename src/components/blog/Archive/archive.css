@@ -46,6 +46,7 @@ body.composing {
   margin-bottom: clamp(28px, 4.5cqw, 56px);
 }
 .timeline {
+  position: relative;
   display: flex;
   align-items: flex-start;
   overflow-x: auto;
@@ -55,6 +56,10 @@ body.composing {
   padding-top: 10px;
   margin-top: -10px;
   gap: 2px;
+}
+.library { cursor: default; }
+.archive .timeline .spine {
+  cursor: pointer;
 }
 .spine {
   flex: var(--weight) 0 0;
@@ -89,13 +94,14 @@ body.composing {
   background: #1119;
 }
 .spine span {
+  pointer-events: none;
   position: absolute;
   top: calc(100% + 13px);
   left: 0;
   color: var(--muted);
   font: var(--meta-size) var(--mono);
 }
-.spine[aria-pressed="true"] {
+.spine[aria-current="true"] {
   box-shadow:
     0 -7px var(--ink-color),
     inset 0 -4px var(--ink);
@@ -107,7 +113,7 @@ body.composing {
     inset 0 0 0 4px white,
     0 -7px var(--ink-color);
 }
-.feature {
+.featured-book {
   display: flex;
   flex-direction: column;
   gap: 13px;

@@ -248,41 +248,62 @@ const initial = rows.find((row) => row.dataset.id === params.get("preview"));
 refresh(false);
 if (initial && list.contains(initial)) show(initial, false);
 
-const spines = [...archive.querySelectorAll<HTMLButtonElement>(".spine")];
+const spines = [...archive.querySelectorAll<HTMLAnchorElement>(".spine")];
 const feature = find<HTMLAnchorElement>(".feature");
 let selected = spines.at(-1);
-function selectSpine(spine: HTMLButtonElement) {
+function selectSpine(spine: HTMLAnchorElement, animate = true) {
   if (selected === spine) return;
   if (selected) {
     selected.tabIndex = -1;
-    selected.setAttribute("aria-pressed", "false");
+    selected.removeAttribute("aria-current");
   }
   selected = spine;
   spine.tabIndex = 0;
-  spine.setAttribute("aria-pressed", "true");
+  spine.setAttribute("aria-current", "true");
   const row = rows.find((item) => item.dataset.id === spine.dataset.post)!;
   const jacket = row.querySelector<HTMLElement>(".jacket")!;
   const face = find(".face");
   face.replaceChildren(jacket.cloneNode(true));
   feature.setAttribute("aria-label", row.querySelector("h2")!.textContent!);
-  if (motionOK()) gsap.fromTo(face, {y: 6, rotationY:-14}, {y:0, rotationY:0, duration:.26, ease:"power3.out", overwrite:true});
-  feature.href = row.querySelector("a")!.href;
+  if (animate && motionOK())
+    gsap.fromTo(
+      face,
+      { y: 6, rotationY: -14 },
+      {
+        y: 0,
+        rotationY: 0,
+        duration: 0.26,
+        ease: "power3.out",
+        overwrite: true,
+      },
+    );
+  feature.href = spine.href;
   find(".duration").textContent =
-    row.dataset.date + " · " + (spine === spines.at(-1) ? "Latest / " : "") + row.dataset.minutes + " min";
+    row.dataset.date +
+    " · " +
+    (spine === spines.at(-1) ? "Latest / " : "") +
+    row.dataset.minutes +
+    " min";
 }
-let pinned = false;
 spines.forEach((spine, i) => {
-  spine.onpointerenter = (e) => {
+  let previewOnly = false;
+  spine.onpointerenter = (event) => {
     if (
-      e.pointerType === "mouse" &&
-      !pinned &&
+      event.pointerType === "mouse" &&
       !spine.parentElement!.querySelector(":focus-visible")
     )
       selectSpine(spine);
   };
-  spine.onfocus = () => selectSpine(spine);
-  spine.onclick = () => {
-    pinned = true;
+  spine.onpointerdown = (event) => {
+    // Capture the selection before touch focus can change it.
+    previewOnly = event.pointerType !== "mouse" && selected !== spine;
+  };
+  spine.onfocus = () => {
+    if (spine.matches(":focus-visible")) selectSpine(spine);
+  };
+  spine.onclick = (event) => {
+    if (previewOnly && event.detail > 0) event.preventDefault();
+    previewOnly = false;
     selectSpine(spine);
   };
   spine.onkeydown = (e) => {
@@ -300,8 +321,24 @@ spines.forEach((spine, i) => {
 });
 if (spines.length) {
   const timeline = find(".timeline");
-  timeline.onpointerleave = () => {
-    pinned = false;
-  };
-  timeline.scrollLeft = timeline.scrollWidth;
+  const key = "writing:last-feature";
+  function pickBook() {
+    let previous: string | null = null;
+    try {
+      previous = localStorage.getItem(key);
+    } catch {}
+    const pool = spines.filter((spine) => spine.dataset.post !== previous);
+    const book = pool[Math.floor(Math.random() * pool.length)] ?? spines[0];
+    selectSpine(book, false);
+    timeline.scrollLeft =
+      book.offsetLeft - (timeline.clientWidth - book.offsetWidth) / 2;
+    try {
+      localStorage.setItem(key, book.dataset.post!);
+    } catch {}
+  }
+  pickBook();
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && !timeline.querySelector(":focus-visible"))
+      pickBook();
+  });
 }

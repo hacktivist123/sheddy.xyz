@@ -115,11 +115,27 @@ h1 em.line {
 .key .motion, .book .motion {
   width: 1.2em;
   height: 1em;
-  border-bottom: .045em ridge var(--line);
+  align-items: end;
+  padding-bottom: .05em;
+}
+.key .motion::after,
+.book .motion::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: max(2px, .05em);
+  border-radius: .01em;
+  background: linear-gradient(#d4d3c9, #eeede5 40%, #d9d8cf);
+  box-shadow: 0 1px 1px #191a1610;
+}
+html.dark :is(.key, .book) .motion::after {
+  background: linear-gradient(#798498, #9da9bd 40%, #58667e);
+  box-shadow: 0 1px 2px #0005;
 }
 .cube {
   width: .76em;
   height: .76em;
+  margin-bottom: .045em;
   transform-style: preserve-3d;
   transform: perspective(5em) rotateX(-7deg) rotateY(var(--angle, -24deg));
 }
