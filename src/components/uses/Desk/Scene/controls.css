@@ -1,15 +1,3 @@
-.desk-scene,
-:host .world:has(.desktop[hidden]):not(:has(.projecting)) {
-  height: clamp(350px, min(60vw, 59svh), 615px);
-  border-radius: 18px;
-}
-@media (max-width: 600px) {
-  .desk-scene,
-  :host .world:has(.desktop[hidden]):not(:has(.projecting)) {
-    height: auto;
-    aspect-ratio: 1.05;
-  }
-}
 .desk-fullscreen {
   border: 0;
   padding: 0;

@@ -34,20 +34,18 @@
   position: relative;
   min-width: 0;
   height: var(--rise);
-  perspective: 900px;
+
 }
 .volume[aria-pressed="true"] {
   flex: 0 0 clamp(196px, 24cqw, 328px);
   height: 95%;
 }
-.volume[aria-pressed="false"] .jacket,
-.volume[aria-pressed="true"] .binding {
+.volume[aria-pressed="false"]:not([data-turn]) .book-front,
+.volume[aria-pressed="true"]:not([data-turn]) .book-edge {
   display: none;
 }
-.volume .jacket {
-  transform: rotateY(6deg);
-  transform-origin: left center;
-}
+.volume[data-turn] .book-edge { transform-origin: right center; }
+.volume[aria-pressed="true"] { z-index: 1; }
 .binding {
   position: absolute;
   inset: 3% 0 0;
@@ -94,7 +92,7 @@
   border-radius: 50%;
   background: currentColor;
 }
-.volume:after {
+.volume .book-edge:after {
   content: "";
   position: absolute;
   inset: 0 0 96%;
@@ -102,8 +100,11 @@
   border-inline: 3px solid var(--cloth);
   clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
 }
-.volume[aria-pressed="true"]:after {
-  display: none;
+.volume .book-edge {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom right;
+  pointer-events: none;
 }
 .shelf-controls {
   display: flex;
@@ -156,13 +157,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .volume .binding,
-  .volume:after {
+  .volume .book-edge:after {
     transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .volume[aria-pressed="false"]:hover .binding,
-  .volume[aria-pressed="false"]:hover:after {
+  .volume[aria-pressed="false"]:hover .book-edge:after {
     transform: translateY(-12px);
   }
 }

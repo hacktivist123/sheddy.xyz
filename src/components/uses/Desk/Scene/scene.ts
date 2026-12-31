@@ -9,8 +9,15 @@ import { gsap } from "gsap";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { bindCamera } from "./camera";
 
+import { certificates } from "./frames";
+import { skyline } from "./skyline";
+import { room } from "./room";
+const nextFrame = () =>
+  new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+
 export async function mountScene(
   stage: HTMLElement,
+  bytes: Promise<ArrayBuffer>,
   changed: (id: number) => void,
   availability: (ready: boolean) => void,
   action: (id: number) => (() => void) | undefined,
@@ -24,12 +31,12 @@ export async function mountScene(
     V = T.Vector3,
     scene = new T.Scene(),
     cam = new T.PerspectiveCamera(34, 1, 0.01, 30);
-  const state = { yaw: 0.08, pitch: 0.32, zoom: 1, x: 0, y: 0, z: 0 },
+  const state = { wall: 1, yaw: 0.08, pitch: 0.32, zoom: 1, x: 0, y: 0, z: 0 },
     goal = { ...state };
   let selected = -1,
     hover = -1,
-    renderer: T.WebGLRenderer,
-    frame = 0;
+    frame = 0,
+    compiled = false;
 
   const screens = new Map<number, T.Box3>();
   const boxes = gear.map(() => new T.Box3()),
@@ -41,11 +48,15 @@ export async function mountScene(
       hover = i;
       if (i >= 0)
         tag.textContent =
-          gear[i][3] === "MacBookOpen"
-            ? "Open my Mac"
-            : gear[i][3] === "CoffeeMug"
-              ? "Make coffee"
-              : gear[i][1];
+          i >= gear.length
+            ? [
+                "AWS Certified Cloud Practitioner",
+                "Cilium Lab Champion",
+                "CNCF Ambassador 2025–2027",
+                "Agentics Day Europe 2027",
+                "Platform Engineering Day Europe 2026",
+              ][i - gear.length]
+            : gear[i][1];
     }
     if (i < 0) {
       stage.removeAttribute("data-peek");
@@ -78,21 +89,27 @@ export async function mountScene(
   }
   function render() {
     frame = 0;
-    if (!renderer || !stage.clientWidth || !stage.clientHeight) return;
+    if (!compiled || !stage.clientWidth || !stage.clientHeight) return;
     const W = stage.clientWidth,
       H = stage.clientHeight;
     cam.aspect = W / H;
     const distance = state.zoom,
       center = new V(state.x, state.y, state.z);
+    const pan = state.wall * T.MathUtils.smoothstep(state.yaw, 0.2, 0.82);
+    center.lerp(new V(-2.31, 0.5, desktop.min.z + 0.03), pan);
     cam.position
-      .setFromSphericalCoords(distance, Math.PI * 0.5 - state.pitch, state.yaw)
+      .setFromSphericalCoords(
+        distance,
+        Math.PI * 0.5 - state.pitch,
+        state.yaw - 0.57 * pan,
+      )
       .add(center);
     cam.lookAt(center);
     cam.updateProjectionMatrix();
     renderer.render(scene, cam);
 
     for (const [id, disabled] of Object.entries({
-      less: goal.zoom >= homeDistance,
+      less: goal.zoom >= homeDistance * 1.15,
       more: goal.zoom <= 0.23,
     }))
       $("[data-camera=" + id + "]").setAttribute(
@@ -101,9 +118,10 @@ export async function mountScene(
       );
   }
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(render);
+    if (compiled && !frame) frame = requestAnimationFrame(render);
   }
   function move(v: Partial<typeof state>) {
+    stopEntrance();
     preview(-1);
     gsap.killTweensOf(state);
     Object.assign(goal, v);
@@ -114,7 +132,7 @@ export async function mountScene(
     }
     gsap.to(state, {
       ...goal,
-      duration: 0.36,
+      duration: 0.7,
       ease: "power2.out",
       onUpdate: schedule,
     });
@@ -122,25 +140,44 @@ export async function mountScene(
   let homeDistance = 2,
     aspect = 0;
   function framing(i: number, ratio = cam.aspect): typeof state {
-    const size = boxes[Math.max(i, 0)].getSize(new V()),
-      p = targets[Math.max(i, 0)];
-    const [, , , , yaw, pitch] = gear[Math.max(i, 0)];
+    if (i <= 0)
+      return {
+        wall: 1,
+        yaw: 0.02,
+        pitch: 0.19,
+        zoom: homeDistance,
+        x: 0,
+        y: 0.185,
+        z: 0,
+      };
+    if (i >= gear.length) {
+      const f = studio.frames[i - gear.length].position;
+      return {
+        wall: 0,
+        x: f.x,
+        y: f.y - 0.029,
+        z: f.z,
+        yaw: 0,
+        pitch: 0.01,
+        zoom: Math.max(0.8, 0.78 / ratio),
+      };
+    }
+    const size = boxes[i].getSize(new V()),
+      p = targets[i];
+    const [, , , , yaw, pitch] = gear[i];
     const width =
       Math.abs(Math.cos(yaw)) * size.x + Math.abs(Math.sin(yaw)) * size.z;
-    const zoom =
-      i <= 0
-        ? homeDistance
-        : clamp(
-            0.23,
-            homeDistance,
-            Math.max(
-              (width + 0.035) / ratio,
-              size.y * Math.cos(pitch) + size.z * Math.sin(pitch) + 0.04,
-            ) *
-              1.95 +
-              0.035,
-          );
-    return { yaw, pitch, zoom, x: p.x, y: p.y, z: p.z };
+    const zoom = clamp(
+      0.23,
+      homeDistance * 1.15,
+      Math.max(
+        (width + 0.035) / ratio,
+        size.y * Math.cos(pitch) + size.z * Math.sin(pitch) + 0.04,
+      ) *
+        1.95 +
+        0.035,
+    );
+    return { wall: 0, yaw, pitch, zoom, x: p.x, y: p.y, z: p.z };
   }
   function choose(i: number) {
     selected = i;
@@ -152,7 +189,7 @@ export async function mountScene(
     height = 0,
     scale = 0;
   function resize() {
-    if (!stage.clientWidth || !stage.clientHeight) return;
+    if (!compiled || !stage.clientWidth || !stage.clientHeight) return;
     const w = stage.clientWidth,
       h = stage.clientHeight;
     const ratio = Math.min(
@@ -171,17 +208,19 @@ export async function mountScene(
       render();
       return;
     }
+    if (aspect) stopEntrance();
     const previous = aspect ? framing(selected, aspect) : null;
     aspect = cam.aspect;
-    const s = boxes[0].getSize(new V());
-    homeDistance =
-      Math.max((s.x * 1.86) / cam.aspect, (s.y * 0.89 + s.z * 0.35) * 1.82) +
-      s.z * 0.13;
+    homeDistance = Math.max(2.92 / cam.aspect, 2.27) * 1.02;
+    if (stage.closest("[data-flying]")) {
+      render();
+      return;
+    }
     const next = framing(selected);
     if (previous) {
       next.zoom = clamp(
         0.23,
-        homeDistance,
+        homeDistance * 1.15,
         (next.zoom * goal.zoom) / previous.zoom,
       );
       next.pitch = goal.pitch;
@@ -192,19 +231,11 @@ export async function mountScene(
     Object.assign(goal, state);
     render();
   }
-  const model = await new GLTFLoader()
-    .setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync("/uses/desk.glb");
-  renderer = new T.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: "high-performance",
-  });
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  if (typeof Worker !== "undefined") MeshoptDecoder.useWorkers(2);
+  const daylight = (now: Date) => now.getHours() >= 7 && now.getHours() < 19;
+  const daytime = daylight(new Date());
   const glass: T.MeshStandardMaterial[] = [];
-  function environment() {
+  function environment(renderer: T.WebGLRenderer) {
     const env = new RoomEnvironment(),
       pmrem = new T.PMREMGenerator(renderer);
     scene.environment?.dispose();
@@ -214,7 +245,43 @@ export async function mountScene(
     env.dispose();
     pmrem.dispose();
   }
-  environment();
+  // Warm the renderer while the model and artwork are in flight.
+  async function prepareLighting() {
+    await nextFrame();
+    const renderer = new T.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    await nextFrame();
+    if (!renderer.getContext().isContextLost()) environment(renderer);
+    return renderer;
+  }
+  let lostDuringLoad = false;
+  const markLost = () => { lostDuringLoad = true; };
+  canvas.addEventListener("webglcontextlost", markLost);
+  const lighting = prepareLighting();
+  const [model, papers, lake, sky, renderer] = await Promise.all([
+    bytes
+      .then((data) => new GLTFLoader()
+        .setMeshoptDecoder(MeshoptDecoder)
+        .parseAsync(data, "/uses/"))
+      .finally(() => MeshoptDecoder.useWorkers(0)),
+    certificates(),
+    new T.TextureLoader().loadAsync("/uses/lake.webp").catch(() => null),
+    nextFrame().then(() => skyline(daytime)),
+    lighting,
+  ]).catch(async (error) => {
+    canvas.removeEventListener("webglcontextlost", markLost);
+    const renderer = await lighting;
+    scene.environment?.dispose();
+    renderer.dispose();
+    throw error;
+  });
+  await nextFrame();
   const desktop = new T.Box3(),
     mat = new T.Box3();
   // The mug is modeled in centimetres. The tabletop is at y = 0 in metres.
@@ -278,6 +345,17 @@ export async function mountScene(
   boxes[6].setFromCenterAndSize(targets[6], new V(0.19, 0.135, 0.12));
   targets[11].set(-0.11, 0.014, -0.196);
   boxes[11].setFromCenterAndSize(targets[11], new V(0.13, 0.084, 0.12));
+  await nextFrame();
+  // A restored WebGL context needs a fresh environment before the first bake.
+  canvas.removeEventListener("webglcontextlost", markLost);
+  if (renderer.getContext().isContextLost()) {
+    availability(false);
+    await new Promise<void>((resolve) =>
+      canvas.addEventListener("webglcontextrestored", () => resolve(), { once: true }),
+    );
+    lostDuringLoad = true;
+  }
+  if (lostDuringLoad) environment(renderer);
   const bake = contact(renderer, scene, model.scene, desktop, mat);
   const key = new T.DirectionalLight(0xfff8f2, 1.04);
   key.position.set(-1.1, 2, 1.1).add(targets[0]);
@@ -308,32 +386,193 @@ export async function mountScene(
     new T.HemisphereLight(0xfffaff, 0xddcbe9, 0.19),
   );
   canvas.addEventListener("webglcontextrestored", () => {
-    environment();
+    environment(renderer);
     bake?.();
     key.shadow.needsUpdate = true;
     resize();
     schedule();
-    availability(true);
+    if (compiled) availability(true);
   });
   canvas.addEventListener("webglcontextlost", () => {
     gsap.killTweensOf(state);
     preview(-1);
+    flight?.kill();
     availability(false);
   });
+  const studio = room(scene, desktop, papers, sky, daytime);
+  let wake: number | undefined;
+  function lightRoom() {
+    clearTimeout(wake);
+    if (document.hidden) return;
+    const now = new Date(),
+      day = daylight(now);
+    studio.illuminate(day);
+    key.intensity = day ? 1.13 : 0.94;
+    scene.environmentIntensity = day ? 0.38 : 0.32;
+    key.color.set(day ? 0xfff7e7 : 0xffe8e2);
+    stage.dataset.time = day ? "day" : "night";
+    schedule();
+    const boundary = new Date(now);
+    boundary.setHours(day ? 19 : now.getHours() < 7 ? 7 : 31, 0, 0, 0);
+    wake = window.setTimeout(lightRoom, boundary.getTime() - now.getTime());
+  }
+  document.addEventListener("visibilitychange", lightRoom);
+  window.addEventListener("pageshow", lightRoom);
+  lightRoom();
+  studio.frames.forEach((mesh, k) => {
+    mesh.userData.item = gear.length + k;
+    meshes.push(mesh);
+  });
+  const laptop = model.scene.getObjectByName("LaptopScreen") as T.Mesh;
+  if (lake) {
+    lake.colorSpace = T.SRGBColorSpace;
+    lake.flipY = false;
+    lake.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    // Keep the display clear of the lid without covering the raised webcam.
+    laptop.translateZ(0.00045);
+    laptop.updateMatrixWorld(true);
+    lake.center.set(0.5, 0.5);
+    lake.repeat.x = 0.326 / 0.203 / (lake.image.width / lake.image.height);
+    laptop.material = new T.MeshBasicMaterial({
+      map: lake,
+      side: T.DoubleSide,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -8,
+    });
+  }
+  let flight: gsap.core.Timeline | undefined;
+  function enter() {
+    selected = -1;
+    changed(-1);
+    preview(-1);
+    flight?.kill();
+    gsap.killTweensOf(state);
+
+    const end = framing(-1);
+    Object.assign(goal, end);
+    const blind = studio.blinds;
+    blind.position.y = 1.84;
+    if (reduced.matches) {
+      Object.assign(state, end);
+      render();
+      return;
+    }
+    Object.assign(state, {
+      ...end,
+      zoom: end.zoom * 1.46,
+      pitch: 0.086,
+      y: 0.4,
+      x: -0.19,
+      yaw: -0.32,
+    });
+    // Paint the entrance pose before the browser can show the settled desk.
+    blind.position.y = 0;
+    render();
+    flight = gsap.timeline({ onUpdate: schedule });
+    flight.to(
+      blind.position,
+      { y: 1.84, duration: 1.74, ease: "power2.inOut" },
+      0,
+    );
+    flight.to(state, { ...end, duration: 2.24, ease: "power2.inOut" }, 0);
+  }
+  function launch(host: HTMLElement, done: () => void) {
+    cancel();
+    flight?.kill();
+    gsap.killTweensOf(state);
+    preview(-1);
+    if (reduced.matches) {
+      host.style.removeProperty("--wallpaper");
+      done();
+      return;
+    }
+    const start = { ...state },
+      center = laptop.getWorldPosition(new V());
+    const pan = start.wall * T.MathUtils.smoothstep(start.yaw, 0.2, 0.82);
+    start.x += (-2.31 - start.x) * pan;
+    start.y += (0.5 - start.y) * pan;
+    start.z += (desktop.min.z + 0.03 - start.z) * pan;
+    start.yaw -= 0.57 * pan;
+    start.wall = 0;
+    const normal = laptop.getWorldDirection(new V());
+    const yaw = Math.atan2(normal.x, normal.z),
+      pitch = Math.asin(normal.y);
+    const progress = { t: 0 };
+    // Interpolate distance logarithmically so the display grows at a continuous rate.
+    function advance() {
+      const t = progress.t;
+      const aim = 1 - (1 - t) ** 3;
+      const mix = T.MathUtils.lerp;
+      const fit = 0.5 / Math.tan((cam.fov * Math.PI) / 360);
+      const endZoom = fit * Math.min(0.203, 0.326 / cam.aspect) * 0.93;
+      // Give the camera clearance when coming across from a device close-up.
+      const arc = Math.max(0, 1 - start.zoom) * Math.sin(Math.PI * t) ** 2;
+      state.zoom = start.zoom * (endZoom / start.zoom) ** t + 0.54 * arc;
+      state.wall = start.wall * (1 - aim);
+      state.yaw = mix(start.yaw, yaw, aim);
+      state.pitch =
+        mix(start.pitch, pitch, aim) + 0.105 * Math.sin(Math.PI * t) ** 2;
+      state.x = mix(start.x, center.x, aim);
+      state.y = mix(start.y, center.y, aim);
+      state.z = mix(start.z, center.z, aim);
+
+      stage.style.setProperty("--shade", String(1 - aim));
+      // Keep the projected wallpaper and the CSS wallpaper registered during the handoff.
+      if (t > 0.94) {
+        const imageHeight = (100 * 0.203 * fit) / state.zoom;
+        host.style.setProperty("--wallpaper", "auto " + imageHeight + "cqh");
+        host.style.setProperty(
+          "--blend",
+          String(T.MathUtils.smoothstep(t, 0.94, 1)),
+        );
+      }
+      render();
+    }
+    flight = gsap.timeline({
+      onUpdate: advance,
+      onComplete: () => {
+        host.style.setProperty(
+          "--wallpaper",
+          "auto max(" +
+            100 / 0.93 +
+            "cqh," +
+            (100 * 0.203) / (0.326 * 0.93) +
+            "cqw)",
+        );
+        done();
+      },
+    });
+    flight.to(progress, { t: 1, duration: 1.85, ease: "sine.inOut" });
+  }
+
   const led = meshes.find(
     (mesh) =>
       gear[mesh.userData.item]?.[3] === "DigitalClock" &&
       !Array.isArray(mesh.material) &&
       mesh.material.name === "Ice LED",
   );
+  await nextFrame();
   if (led) mountClock(canvas, led, schedule);
+  await renderer.compileAsync(scene, cam);
+  compiled = true;
   resize();
   new ResizeObserver(resize).observe(stage);
+  canvas.addEventListener("pointerdown", stopEntrance);
+  function stopEntrance() {
+    if (!stage.closest("[data-flying]") && flight) {
+      flight.kill();
+      flight = undefined;
+      studio.blinds.position.y = 1.84;
+    }
+  }
+  let hoverFrame = 0;
   const { cancel } = bindCamera(stage, canvas, {
     zoom(factor, immediate) {
+      stopEntrance();
       const zoom = clamp(
         0.23,
-        homeDistance,
+        homeDistance * 1.15,
         (immediate ? state.zoom : goal.zoom) * factor,
       );
       if (zoom === (immediate ? state.zoom : goal.zoom)) return false;
@@ -348,7 +587,7 @@ export async function mountScene(
       const start = immediate ? state : goal;
       const next = {
         yaw: clamp(-0.82, 0.82, start.yaw + dx),
-        pitch: clamp(0.035, 1.42, start.pitch + dy),
+        pitch: clamp(0.035, selected > 0 ? 1.1 : 0.92, start.pitch + dy),
       };
       if (immediate) {
         gsap.killTweensOf(state, "yaw,pitch");
@@ -358,8 +597,12 @@ export async function mountScene(
       } else move(next);
     },
     hover(e) {
-      const hit = e && !gsap.isTweening(state) ? pick(e) : undefined;
-      preview(hit?.object.userData.item ?? -1, hit?.point);
+      cancelAnimationFrame(hoverFrame);
+      if (!e) return preview(-1);
+      hoverFrame = requestAnimationFrame(() => {
+        const hit = !gsap.isTweening(state) ? pick(e) : undefined;
+        preview(hit?.object.userData.item ?? -1, hit?.point);
+      });
     },
     hit: (e) => pick(e)?.object.userData.item ?? -1,
     action,
@@ -367,9 +610,17 @@ export async function mountScene(
       choose(i === selected ? -1 : i);
     },
   });
-  return (id: number) => {
-    cancel();
-    resize();
-    choose(id);
+  return {
+    enter,
+    launch,
+    stop: () => {
+      flight?.kill();
+      cancel();
+    },
+    select: (id: number) => {
+      cancel();
+      resize();
+      choose(id);
+    },
   };
 }

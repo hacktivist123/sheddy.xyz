@@ -34,18 +34,6 @@ const description = "I build developer tools and write about them. Selected open
     </script>
     <PortfolioMeta card="at-my-desk" title={title} description={description} />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="/home/fonts/switzer.woff2" crossorigin />
-  </head>
-  <body class="home">
-    <Canvas>
-      <div slot="intro" class="intro-copy"><Hero /></div>
-      <SelectedWork />
-      <Writing />
-      <Talks />
-      <Rotation />
-    </Canvas>
-    <Dialog />
-    <Postcard deferReveal />
     <script>
       import { loadPostcard } from "@/components/shared/Footer/load-postcard";
       import { mobileQuery, scrollFlow } from "@/components/home/scroll";
@@ -53,6 +41,7 @@ const description = "I build developer tools and write about them. Selected open
       import { initSelected } from "@/components/home/SelectedWork/selected";
       import { createReels } from "@/components/home/Talks/reels";
 
+      enter();
       initSelected(document.querySelector<HTMLElement>("#selected")!);
       const target = document.querySelector<HTMLElement>("#moving-posters")!;
       const reels = createReels(target);
@@ -89,8 +78,18 @@ const description = "I build developer tools and write about them. Selected open
       else for (const event of ["wheel", "touchmove", "scroll", "focusin"]) {
         window.addEventListener(event, startScroll, { passive: true, signal: intent.signal });
       }
-      enter();
     </script>
+  </head>
+  <body class="home">
+    <Canvas>
+      <div slot="intro" class="intro-copy"><Hero /></div>
+      <SelectedWork />
+      <Writing />
+      <Talks />
+      <Rotation />
+    </Canvas>
+    <Dialog />
+    <Postcard deferReveal />
   </body>
 </html>
 

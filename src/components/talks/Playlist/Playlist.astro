@@ -18,7 +18,7 @@ const formats = {all:"All "+talksByDate.length.toLocaleString("en-GB"), talk:"Ta
           <video preload="none" playsinline muted loop poster={`/home/reels/${talk.file}.jpg`} data-src={`/home/reels/${talk.file}.mp4`} aria-hidden="true"></video>
           <div class="print">
             <span class="unavailable" role="status" hidden>Preview unavailable</span>
-            <div><i style={{fontSize: `min(19cqw, ${145 / Math.max(1,talk.word.length)}cqw)`}}>{talk.word}</i><img alt="" src={`/home/talks/${talk.art}.svg`}/></div>
+            <div><i style={{fontSize: `min(19cqw, ${145 / Math.max(1,talk.word.length)}cqw)`}}>{talk.word}</i></div>
             <h2>{talk.title}</h2>
             <div class="meta">
               {talk.event}
@@ -40,7 +40,7 @@ const formats = {all:"All "+talksByDate.length.toLocaleString("en-GB"), talk:"Ta
       </div>
       {talks.map((talk,j) => (
         <button class="pick" aria-current={j===0?"true":"false"} aria-description="Play preview">
-          <img alt="" data-art={`/home/talks/${talk.art}.svg`} src={`/home/reels/${talk.file}.jpg`}/>
+          <img alt="" src={`/home/reels/${talk.file}.jpg`}/>
           <span>{talk.title} <small class="meta">{talk.event}　/　{talk.duration}</small></span>
           <span class="circle" aria-hidden="true"></span>
         </button>

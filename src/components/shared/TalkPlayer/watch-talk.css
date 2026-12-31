@@ -50,3 +50,19 @@
     :is(#talks .slot .tag, .talk-page .poster .meta) .runtime { display: none; }
   }
 }
+
+/* Leave the last row of the card for the voice trace. */
+:is(#talks .slot, .talk-page .poster) > .preview-progress {
+  position: absolute;
+  inset: auto 6% max(6px, 2cqw);
+  width: 88%;
+  height: clamp(12px, 4cqw, 17px);
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  path { vector-effect: non-scaling-stroke; }
+  path:first-child { opacity: 0.35; }
+}

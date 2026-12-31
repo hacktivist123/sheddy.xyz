@@ -79,19 +79,13 @@
     flex-direction: column;
     justify-content: end;
     gap: 3cqw;
-    padding: 5.2cqw;
+    padding: 6cqw 6cqw max(27px, 9cqw);
     color: white;
     background: linear-gradient(transparent 25%, #10111344 43%, #101113f7 80%);
   }
   .poster .audio[hidden] { display: none; }
   .print i {
     color: var(--tint);
-  }
-  .print img {
-    width: 22%;
-    padding: 1.4cqw;
-    background: var(--tint);
-    transform: rotate(6deg);
   }
   .print h2 {
     font-size: clamp(19px, 5.35cqw, 32px);
@@ -102,8 +96,7 @@
   }
   .print .meta {
     color: white;
-    border-top: 1px solid #fff8;
-    padding-top: 4cqw;
+    padding-top: 3cqw;
     font-size: clamp(11px, 3cqw, 15px);
   }
   .circle {

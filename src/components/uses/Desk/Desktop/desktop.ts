@@ -98,6 +98,7 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
  <div class="files">${folders.map((n) => `<button data-folder="${n}"><img alt="" draggable="false" src="${folder}"><span>${n}</span></button>`).join("")}</div>
  <div class="dock" role="group" aria-label="Apps">${names.map((n) => `<button aria-label="${n}"><img alt="" draggable="false" src="${icons[n]}"></button>`).join("")}</div>
  <div class="popup" hidden></div>`;
+    $(".bar").prepend(home);
     const popup = $(".popup");
     function dismiss() {
       popup.hidden = true;
@@ -255,47 +256,13 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
     );
     $(".desk-file").onclick = openScene;
     const dock = $(".dock");
-    const buttons = $$("button", dock);
-    buttons.forEach((btn, i) => {
-      btn.onclick = () => openApp(names[i]);
-      btn.onpointerenter = (e) => {
-        if (e.pointerType === "mouse") magnify(i);
-      };
-      btn.onfocus = () => magnify(i);
-    });
-    function magnify(i: number) {
-      if (reduce.matches || stage.clientWidth < 600) return;
-      buttons.forEach((b, k) => {
-        const scale = [1.3, 1.12, 1.03][Math.abs(i - k)] || 1;
-        gsap.to($("img", b), {
-          scale,
-          y: -(scale - 1) * 30,
-          duration: 0.18,
-          overwrite: true,
-          ease: "power2.out",
-        });
-      });
-    }
-    dock.onpointerleave = () => magnify(-5);
-    dock.addEventListener("focusout", () => magnify(-5));
+    $$("button",dock).forEach((btn,i)=>btn.onclick=()=>openApp(names[i]));
+    bindDock(dock,stage,reduce);
   }
   function launch(name?: string, option?: string) {
     if (!os.childElementCount) desktop();
     if (os.hidden) {
       os.hidden = false;
-      if (!reduce.matches) {
-        gsap.fromTo(
-          os,
-          { opacity: 0, scale: 0.96 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.36,
-            ease: "power2.out",
-            clearProps: "transform,opacity",
-          },
-        );
-      }
       home.hidden = false;
       os.focus({ preventScroll: true });
     }
@@ -755,4 +722,29 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
       '"><h2>Trash is empty</h2></div>';
   }
   return {launch, leave};
+}
+
+export function bindDock(dock:HTMLElement, stage:HTMLElement, reduce:MediaQueryList){
+    const buttons = Array.from(dock.querySelectorAll("button"));
+    buttons.forEach((btn, i) => {
+      btn.onpointerenter = (e) => {
+        if (e.pointerType === "mouse") magnify(i);
+      };
+      btn.onfocus = () => magnify(i);
+    });
+    function magnify(i: number) {
+      if (i >= 0 && (reduce.matches || stage.clientWidth < 600)) return;
+      buttons.forEach((b, k) => {
+        const scale = [1.3, 1.12, 1.03][Math.abs(i - k)] || 1;
+        gsap.to(b.querySelector("img")!, {
+          scale,
+          y: -(scale - 1) * 30,
+          duration: 0.18,
+          overwrite: true,
+          ease: "power2.out",
+        });
+      });
+    }
+    dock.onpointerleave = () => magnify(-5);
+    dock.addEventListener("focusout", () => magnify(-5));
 }

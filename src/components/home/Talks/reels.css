@@ -49,6 +49,11 @@
     -webkit-user-select: none;
     outline-offset: 3px;
   }
+  @container gallery (max-width: 560px) {
+    .reel-window {
+      mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    }
+  }
   .reel-window:active {
     cursor: var(--drag-active, grabbing);
   }
@@ -74,8 +79,7 @@
   .shot {
     background: #222;
   }
-  .shot img,
-  .shot video {
+  .shot :is(img, video, canvas) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -89,19 +93,20 @@
   .shot video.ready {
     opacity: 1;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot video.ready {
+      transition: opacity 180ms var(--ease-out);
+    }
+  }
   .print {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 6cqw;
+    padding: 6cqw 6cqw max(27px, 9cqw);
   }
   .tag,
   .slot small {
     font-size: clamp(10px, 3.7cqw, 14px);
-  }
-  .art {
-    width: 100%;
-    display: block;
   }
   .word {
     font:
@@ -119,7 +124,7 @@
   .slot {
     border-radius: 15px;
   }
-  [data-topic="DevEx"] .shot :is(img, video) {
+  [data-topic="DevEx"] .shot :is(img, video, canvas) {
     height: auto;
     object-fit: contain;
   }
@@ -129,10 +134,10 @@
   [data-topic="DevEx"] .print {
     background: linear-gradient(transparent 36%, #17151c 51%);
   }
-  [data-topic="Hubble"] .shot :is(img, video) {
+  [data-topic="Hubble"] .shot :is(img, video, canvas) {
     object-position: 42% 10%;
   }
-  [data-topic="Ingress"] .shot :is(img, video) {
+  [data-topic="Ingress"] .shot :is(img, video, canvas) {
     object-position: 58% 10%;
     filter: brightness(1.1);
   }
@@ -142,31 +147,19 @@
     gap: 3cqw;
     color: white;
   }
-  .art {
-    position: absolute;
-    right: 6%;
-    bottom: 24%;
-    width: 24%;
-    background: var(--tint);
-    padding: 2.4cqw;
-    transform: rotate(7deg);
-    box-shadow: 0 3px 8px #0002;
-  }
   .word {
     color: var(--tint);
     font-size: 21cqw;
   }
   .slot h2 {
     font-size: 6.3cqw;
-    max-width: 75%;
     min-height: 2.14em;
   }
   .tag {
     position: relative;
     order: 3;
     margin-top: 2cqw;
-    padding-top: 3.6cqw;
-    border-top: 1px solid #ffffff70;
+    padding-top: 1cqw;
   }
   .controls {
     justify-content: center;
@@ -197,29 +190,9 @@
   .actions button:active {
     transform: scale(0.95);
   }
-  .preview-progress {
-    position: absolute;
-    inset: -1px 0 auto;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--tint);
-    transform: scaleX(0);
-    transform-origin: left;
-  }
   @media (hover: hover) {
     .actions button:hover {
       border-color: var(--ink);
     }
   }
-}
-#talks .slot:not([data-diff="0"]) {
-  translate: 0 var(--rise, 0px);
-  rotate: var(--lean, 0deg);
-}
-#talks .slot[data-side="-1"] {
-  rotate: calc(-1 * var(--lean, 0deg));
-}
-#talks .slot[data-diff="0"] {
-  translate: 0 calc(0.34 * var(--rise, 0px));
-  rotate: none;
 }

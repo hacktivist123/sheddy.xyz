@@ -1,0 +1,129 @@
+:is(.desk-dock, .desktop .dock) {
+  position: absolute;
+  z-index: 9999;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(2px, 0.8cqw, 10px);
+  background: #eef0f355;
+  border: 1px solid #ffffff6e;
+  box-shadow:
+    0 6px 24px #0004,
+    inset 0 0 1px white;
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-radius: 20px;
+  padding: 5px 7px 9px;
+}
+:is(.desk-dock, .desktop .dock) button {
+  position: relative;
+  width: clamp(39px, 8cqw, 60px);
+  aspect-ratio: 1;
+}
+:is(.desk-dock, .desktop .dock) img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 2px #2224);
+}
+:is(.desk-dock, .desktop .dock) button.running:after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  bottom: -5px;
+  left: calc(50% - 2px);
+  background: #1a2323;
+  border-radius: 50%;
+}
+:is(.desk-dock, .desktop .dock) button:is(:hover, :focus-visible):before {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 5px 10px;
+  color: #1c1f22;
+  border-radius: 6px;
+  background: #fffe;
+  box-shadow: 0 1px 6px #1112;
+  font-size: 12px;
+}
+@container (max-width:600px) {
+  :is(.desk-dock, .desktop .dock) {
+    border-radius: 15px;
+  }
+}
+:is(.desk-dock, .desktop .dock) {
+  gap: clamp(2px, 0.38cqw, 5px);
+  max-width: 98%;
+  padding: 5px 7px 10px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #ffffff6b, #c0d1dc54);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    0 4px 18px #0004,
+    inset 0 1px #fff7,
+    inset 0 -1px #ffffff26;
+}
+:is(.desk-dock, .desktop .dock) button {
+  width: clamp(36px, 8.4cqw, 64px);
+}
+:is(.desk-dock, .desktop .dock) button:last-child {
+  margin-left: 12px;
+}
+:is(.desk-dock, .desktop .dock) button:last-child:before {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+:is(.desk-dock, .desktop .dock) button:last-child {
+  box-shadow: -1px 0 #fff7;
+}
+:is(.desk-dock, .desktop .dock) button img {
+  pointer-events: none;
+}
+:is(.desk-dock, .desktop .dock) button:is(:hover, :focus-visible):before {
+  bottom: 139%;
+}
+@container (max-width:600px) {
+  :is(.desk-dock, .desktop .dock) {
+    bottom: 8px;
+    gap: 0;
+    border-radius: 15px;
+    padding: 4px 5px 8px;
+  }
+}
+@container (max-width:600px) {
+  :is(.desk-dock, .desktop .dock) button {
+    width: 11.5cqw;
+  }
+}
+@container (max-width:600px) {
+  :is(.desk-dock, .desktop .dock) button:last-child {
+    margin-left: 4px;
+  }
+}
+@container (max-width:600px) {
+  :is(.desk-dock, .desktop .dock)
+    button:first-child:is(:hover, :focus-visible):before {
+    left: 0;
+    transform: none;
+  }
+}
+@container (max-width:600px) {
+  :is(.desk-dock, .desktop .dock)
+    button:last-child:is(:hover, :focus-visible):before {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+@media (hover: none) {
+  :is(.desk-dock, .desktop .dock) button:hover:not(:focus-visible):before {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  :is(.desk-dock, .desktop .dock) button { max-width: 44px; }
+}

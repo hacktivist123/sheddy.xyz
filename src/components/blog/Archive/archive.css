@@ -47,6 +47,7 @@ body.composing {
   scrollbar-width: thin;
   overscroll-behavior-inline: contain;
   padding-top: 10px;
+  padding-right: 4px;
   margin-top: -10px;
   gap: 2px;
 }
@@ -59,8 +60,14 @@ body.composing {
   min-width: 9px;
   height: var(--height);
   margin-bottom: 38px;
-  background: var(--ink-color);
   position: relative;
+}
+.spine .book-edge {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom right;
+  pointer-events: none;
+  background: var(--ink-color);
   border-radius: 2px 2px 0 0;
   box-shadow:
     inset 1px 0 #ffffff38,
@@ -69,13 +76,13 @@ body.composing {
 .spine:has(span):not(:first-child) {
   margin-left: max(16px, 1cqw);
 }
-.spine:before {
+.spine .book-edge:before {
   content: "";
   position: absolute;
   inset: 8% 0 9%;
   border-block: 1px solid #18201855;
 }
-.spine:after {
+.spine .book-edge:after {
   content: "";
   position: absolute;
   bottom: 4%;
@@ -94,12 +101,12 @@ body.composing {
   color: var(--muted);
   font: 500 var(--meta-size) var(--sans);
 }
-.spine[aria-current="true"] {
+.spine[aria-current="true"] .book-edge {
   box-shadow:
     0 -7px var(--ink-color),
     inset 0 -4px var(--ink);
 }
-.spine:focus-visible {
+.spine:focus-visible .book-edge {
   outline: 2px solid #141414;
   outline-offset: -2px;
   box-shadow:
@@ -111,8 +118,14 @@ body.composing {
   flex-direction: column;
   gap: 13px;
 }
-.face {height:var(--height);transform-origin:left center;}
-.feature {perspective:800px}
+.face {height:var(--height);position:relative}
+.face:not([data-turn]) .book-edge { display:none }
+.face .book-edge {
+  top:0;
+  background:linear-gradient(90deg,#0003,transparent 20%,#fff2 50%,#0002),var(--cloth);
+  border-radius:3px;
+  box-shadow:inset 0 3px #efe7d5;
+}
 .book {position:relative;aspect-ratio:3/4}
 .book .jacket {position:absolute;inset:0}
 .entry .book .jacket :is(strong,small) {display:none}

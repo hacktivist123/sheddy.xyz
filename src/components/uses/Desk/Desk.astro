@@ -1,9 +1,13 @@
 ---
 import { arrow } from "@/components/shared/arrow";
 import CameraControls from "./CameraControls.astro";
+import loading from "@/components/shared/loading.css?inline";
+import "@/components/shared/loading.css";
 import controls from "./Scene/controls.css?inline";
 import "./Scene/controls.css";
 import Projection from "./Projection/Projection.astro";
+import dockStyles from "./dock.css?inline";
+import "./dock.css";
 import apps from "./Desktop/workspace-apps.css?inline";
 import styles from "./Desktop/desktop.css?inline";
 import {equipment} from "./Scene/equipment"
@@ -19,7 +23,23 @@ const items = [
 ---
 <div id="desk-model">
   <div class="desk-scene" role="region" aria-label="My desk in 3D">
-    <img class="desk-poster" src="/uses/desk.webp" alt="My white desk with two monitors and a charcoal and pink keyboard" fetchpriority="high" />
+    <img class="desk-poster" alt="My desk in front of the window" fetchpriority="high" />
+    <script is:inline>
+      (() => {
+        // Match the opening camera and local daylight before the 3D bundle loads.
+        const poster = document.currentScript.previousElementSibling;
+        const hour = new Date().getHours();
+        const time = hour >= 7 && hour < 19 ? "day" : "night";
+        const stage = poster.parentElement;
+        const ratio = stage.clientWidth / stage.clientHeight;
+        const size = ratio < 0.63 ? "phone" : ratio < 0.98 ? "tablet"
+          : ratio < 1.29 ? "square" : ratio < 2.55 ? "wide" : "panorama";
+        const settled = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        stage.dataset.time = time;
+        poster.src = `/uses/room-${size}-${time}${settled ? "-open" : ""}.webp`;
+      })();
+    </script>
+    <noscript><img src="/uses/room-square-day-open.webp" alt="My desk in front of the window" /></noscript>
     <canvas tabindex="0" hidden aria-label="Explore my desk. Drag or use arrow keys to rotate, pinch or use plus and minus to zoom, double-tap or press Home to reset."></canvas>
     <span data-dot aria-hidden="true"></span><span data-tag aria-hidden="true"></span>
     <CameraControls />
@@ -35,7 +55,7 @@ const items = [
   })();
 </script>
 <template shadowrootmode="open">
-<style is:inline set:html={styles+apps+controls}></style>
+<style is:inline set:html={styles+apps+controls+dockStyles+loading}></style>
 <div class="world">
   <div class="inspect" hidden>
     <button class="back"><Fragment set:html={arrow("back")} /> Back to desk</button>
@@ -43,26 +63,29 @@ const items = [
     <canvas tabindex="0" aria-label="Drag or use the arrow keys to rotate the model"></canvas>
     <button class="touch-cap" hidden aria-label="Toggle music"></button>
     <Projection />
-    <button class="open-mac" hidden>Open my Mac</button>
+    <button class="object-hint" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path /></svg>
+      <span></span>
+    </button>
     <button class="brew" hidden><img src="/uses/capsule.webp" width="32" height="32" alt=""/>Double Espresso Dolce</button>
     <CameraControls />
     <span class="model-status" role="status"></span>
   </div>
   <div class="desktop" tabindex="-1" hidden role="region" aria-label="Simulated Mac desktop"></div>
 </div>
-<button class="return" hidden><Fragment set:html={arrow("back")} /> Back to desk</button>
+<button class="return" aria-label="Back to desk" aria-keyshortcuts="Escape" hidden><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg>Desk</button>
 </template>
 </div>
 
 <div class="desk-dock" role="group" aria-label="Desk views">
   {[["desk","Whole desk"],...items].map(([file,name])=>
     <button data-object={file} data-name={name} data-piece={equipment.findIndex(item=>item[1]===name)} aria-label={name}>
-      <img src={`/uses/${file}.webp`} draggable="false" alt=""/>
-      <span aria-hidden="true">{name}</span>
+      <img src={`/uses/${file === "pod" || file === "mac" ? "dock/" : ""}${file}.webp`} draggable="false" alt=""/>
+
     </button>
   )}
 </div>
-<div class="desk-caption">
+<div class="desk-caption" hidden>
   <div aria-live="polite"><strong>The whole desk</strong><p></p></div>
-  <button hidden></button>
+
 </div>

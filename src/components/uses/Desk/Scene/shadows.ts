@@ -32,11 +32,11 @@ export function contact(
     fragmentShader: `varying float z;
   void main(){gl_FragColor=vec4(exp(-z*58.),exp(-z*12.),0.,1.);}`,
   });
-  const buffer = () =>
+  const buffer = (depthBuffer = false) =>
     new T.WebGLRenderTarget(1536, Math.round((1536 * d) / w), {
-      depthBuffer: true,
+      depthBuffer,
     });
-  const raw = buffer(),
+  const raw = buffer(true),
     a = buffer(),
     b = buffer();
   const blur = new T.ShaderMaterial({
@@ -113,6 +113,9 @@ export function contact(
       renderer.render(quad, fromBelow);
     }
     renderer.setRenderTarget(old);
+    // Only the final shadow is sampled while the camera moves.
+    raw.dispose();
+    a.dispose();
   }
   bake();
   return bake;

@@ -1,3 +1,4 @@
+import { showLoading } from "@/components/shared/loading";
 type Message = { id: number; name: string; message: string; created: number };
 
 export function guestbook(sheet: HTMLElement, preview: (text: string) => void) {
@@ -16,7 +17,7 @@ export function guestbook(sheet: HTMLElement, preview: (text: string) => void) {
         <p>Anyone can read this. Leave your name blank to stay anonymous.</p>
         <div class="guest-row"><button type="button">Cancel</button><button type="submit" disabled>Leave note</button></div>
       </form>
-      <p role="status">Loading notes…</p>
+      <p role="status"></p>
       <div class="messages"></div>
       <button class="older" hidden>Earlier notes</button>
     </div>`;
@@ -57,6 +58,7 @@ export function guestbook(sheet: HTMLElement, preview: (text: string) => void) {
 
   async function load() {
     older.disabled = true;
+    showLoading(status, "Loading notes");
     try {
       const result = await fetch(
         "/api/notes" + (before ? "?before=" + before : ""),
@@ -110,7 +112,7 @@ export function guestbook(sheet: HTMLElement, preview: (text: string) => void) {
     e.preventDefault();
     if (send.disabled) return;
     cancel.disabled = send.disabled = message.readOnly = name.readOnly = true;
-    status.textContent = "Leaving your note…";
+    showLoading(status, "Leaving your note");
     try {
       const result = await fetch("/api/notes", {
         method: "POST",

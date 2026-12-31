@@ -20,7 +20,7 @@ const counts = formats.filter(f => topic[f].length).map(f => {
   const n = topic[f].length;
   return n + " " + (n === 1 ? f.slice(0,-1) : f).toLowerCase();
 });
-const description = [counts.join(", "), ...formats.flatMap(f => topic[f]).slice(0,2).map(item => item.title)].filter(Boolean).join(" · ") || topic.name;
+const description = [topic.name, counts.join(", "), ...formats.flatMap(f => topic[f]).slice(0,2).map(item => item.title)].filter(Boolean).join(" · ");
 ---
 <Page title={topic.name+" · Topics"} href={topic.href} description={description}>
   <div id="detail">

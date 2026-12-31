@@ -23,11 +23,12 @@ import "@/components/uses/Inventory/uses.css";
   <body>
     <Canvas>
       <div class="uses">
-        <div class="heading">
+        <div class="sr-only">
           <h1>On my <i>desk.</i></h1>
         </div>
-        <Desk />
+        <div class="desk-room"><Desk /></div>
         {inventory.length > 0 && <>
+        <div class="setup-sheet">
         <div class="quick">
           <h2 id="setup-heading">The full setup</h2>
           <button aria-controls="inventory">Expand all　+</button>
@@ -43,7 +44,7 @@ import "@/components/uses/Inventory/uses.css";
                 <div class="entry">
                   <b><SetupIcon name={name}/><span>{name}</span></b>
                   {note && <p>{note}</p>}
-                  {target>=0 ? <button data-locate={target} aria-label={`Find ${name} on desk`}>Find on desk</button> : typeof id==="number" && <button data-id={id} aria-label={`${title === "Coffee" ? "View in 3D" : "On the desk"} · ${tools[id][0]}`}>{title==="Coffee"?"View in 3D":"On the desk"}<Fragment set:html={arrow("forward")} /></button>}
+                  {target>=0 ? <button data-locate={target} aria-label={equipment[target][3] === "MacBookOpen" ? `Inspect device · ${name}` : `Find ${name} on desk`}>{equipment[target][3] === "MacBookOpen" ? "Inspect device" : "Find on desk"}</button> : typeof id==="number" && <button data-id={id} aria-label={`${title === "Coffee" ? "View in 3D" : "On the desk"} · ${tools[id][0]}`}>{title==="Coffee"?"View in 3D":"On the desk"}<Fragment set:html={arrow("forward")} /></button>}
                 </div>
               )})}
               {title === "Coffee" && (
@@ -55,6 +56,7 @@ import "@/components/uses/Inventory/uses.css";
             </details>
           ))}
         </section>
+        </div>
         </>}
       </div>
     </Canvas>

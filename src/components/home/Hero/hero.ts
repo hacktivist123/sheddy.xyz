@@ -1,3 +1,5 @@
+import "@/components/shared/loading.css";
+import { showLoading } from "@/components/shared/loading";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
 const ideas = [
@@ -88,7 +90,7 @@ function advance(i: number, turns = 1) {
         0.28,
       );
       move(
-        book.querySelector("svg")!,
+        book.querySelector(".jacket")!,
         {
           x: 0,
           y: 0,
@@ -109,7 +111,7 @@ function openIdea(i: number, trigger: HTMLElement) {
   dialog.showModal();
   const pending = document.createElement("p");
   pending.setAttribute("role", "status");
-  pending.textContent = "Loading…";
+  showLoading(pending, "Loading " + $("#title").textContent);
   content.replaceChildren(pending);
   ideas[i]().then(
     (mount) => {

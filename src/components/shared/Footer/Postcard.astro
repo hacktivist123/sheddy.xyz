@@ -1,8 +1,10 @@
 ---
+import loading from "@/components/shared/loading.css?inline";
 import Signature from "@/components/shared/Signature.astro";
 interface Props { deferReveal?: boolean }
 ---
-<div id="manchester" data-defer-reveal={Astro.props.deferReveal}><template shadowrootmode="open"><style is:inline>*{box-sizing:border-box}body{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+{Astro.props.deferReveal && <div id="postcard-edge" aria-hidden="true"></div>}
+<div id="manchester" data-defer-reveal={Astro.props.deferReveal}><template shadowrootmode="open"><style is:inline set:html={loading}></style><style is:inline>*{box-sizing:border-box}body{margin:0}button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(min-width:1500px){.hand{margin-top:22px}}footer{--sky:#233950;--ink:#fff2de;--gold:#ffce76;overflow:hidden;background:var(--sky);color:var(--ink);font:400 16px Switzer,Arial;transition:color .3s}
 footer.light{--ink:#203e36;--gold:var(--action)}
 footer.light .hand{color:var(--annotation)}

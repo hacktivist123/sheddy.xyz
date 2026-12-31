@@ -178,12 +178,12 @@ export function bindCamera(
   canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
     if (e.pointerId === drag?.id) drag = undefined;
   };
-  // Ordinary wheel events scroll the page until the visitor engages the canvas.
+  // Keep page scrolling available over the entire room. Trackpad pinch sends Ctrl+wheel.
   canvas.addEventListener(
     "wheel",
     (e) => {
       if (
-        (root.activeElement !== canvas && !e.ctrlKey && !expanded()) ||
+        (!e.ctrlKey && !expanded()) ||
         e.metaKey ||
         e.altKey ||
         e.shiftKey

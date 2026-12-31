@@ -1,3 +1,4 @@
+import { showLoading } from "@/components/shared/loading";
 import { THEME_CHANGE_EVENT } from "@/lib/theme";
 import { manchesterWeather } from "./weather";
 import { gsap } from "gsap";
@@ -184,14 +185,20 @@ export function postcard() {
     city(false, true) +
     city(false, false).replace("<svg ", '<svg class="sunny" ');
   const weather = manchesterWeather(root, rm);
+  const edge = document.getElementById("postcard-edge");
   const trams = root.querySelectorAll<HTMLElement>(".tram");
   let ride: gsap.core.Tween | undefined,
     visible = false,
-    clockVisible = false,
+    weatherNear = false,
+    prefetch = false,
     revealed = false;
   function sync() {
     const playing = visible && revealed && !document.hidden;
-    weather(playing, (clockVisible || visible) && !document.hidden);
+    const nearby = edge ? weatherNear : visible;
+    weather(
+      edge ? nearby && !document.hidden : playing,
+      (prefetch || nearby) && !document.hidden,
+    );
     if (playing) ride?.resume();
     else ride?.pause();
   }
@@ -222,10 +229,22 @@ export function postcard() {
     },
     { threshold: 0.75 },
   ).observe(scene);
+  // Fetch as In rotation enters, so the forecast can arrive before the reveal.
   new IntersectionObserver(([entry]) => {
-    clockVisible = entry.isIntersecting;
+    prefetch = entry.isIntersecting;
     sync();
-  }).observe(q("#clock"));
+  }).observe(document.getElementById("rotation") ?? q("#clock"));
+  // The sticky skyline can intersect behind the entire homepage. Follow the
+  // normal-flow edge instead, even when jumping straight to the bottom.
+  if (edge) {
+    new IntersectionObserver(
+      ([entry]) => {
+        weatherNear = entry.isIntersecting;
+        sync();
+      },
+      { rootMargin: `${document.documentElement.scrollHeight}px 0px 180px` },
+    ).observe(edge);
+  }
   document.addEventListener("visibilitychange", sync);
   rm.onchange = () => {
     replay();
@@ -539,7 +558,8 @@ export function postcard() {
       q<HTMLButtonElement>("#post"),
     ])
       el.disabled = busy;
-    status.textContent = busy ? "Sending…" : "";
+    if (busy) showLoading(status, "Sending postcard");
+    else status.textContent = "";
   }
   form.addEventListener("input", () => {
     status.textContent = "";

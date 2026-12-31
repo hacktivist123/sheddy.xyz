@@ -1,3 +1,4 @@
+import { previewWave } from "@/components/shared/TalkPlayer/wave";
 import { arrow } from "@/components/shared/arrow";
 import { talks } from "@/data/reels";
 import { gsap } from "gsap";
@@ -22,7 +23,7 @@ export function createReels(stage: HTMLElement) {
   const asset = (name: string) => "/home/" + name;
 
   let cleanup: (() => void) | undefined,
-    step: (delta: number) => void,
+    step: (delta: number, keyboard?: boolean) => void,
     active = 0,
     muted = true,
     paused = reduce.matches;
@@ -34,8 +35,8 @@ export function createReels(stage: HTMLElement) {
     const $ = <E extends Element = HTMLElement>(s: string) =>
         stage.querySelector<E>(s)!,
       roll = $(".reel-window"),
-      bar = document.createElement("span");
-    bar.className = "preview-progress";
+      wave = previewWave(),
+      bar = wave.svg;
     const [toggle, prev, next] = stage.querySelectorAll("button");
     const slots = [-2, -1, 0, 1, 2].map(() =>
       roll.appendChild(document.createElement("div")),
@@ -67,6 +68,17 @@ export function createReels(stage: HTMLElement) {
       chosen = -1;
     const pos = { x: active };
     let target = active;
+    let nearby = false;
+    const posters = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      nearby = true;
+      posters.disconnect();
+      for (const img of roll.querySelectorAll<HTMLImageElement>("img[data-src]")) {
+        img.src = img.dataset.src!;
+        delete img.dataset.src;
+      }
+    }, { rootMargin: "700px 0px" });
+    posters.observe(roll);
     function fill(el: HTMLElement, i: number) {
       if (el.dataset.index === String(i)) return;
       el.className = "slot";
@@ -75,16 +87,15 @@ export function createReels(stage: HTMLElement) {
       const x = talks[i];
       el.dataset.topic = x.word;
       el.style.cssText = "--ink:" + x.ink + ";--tint:" + x.tint;
+      const source = nearby ? "src" : "data-src";
       el.innerHTML =
-        '<div class="shot"><img loading="lazy" decoding="async" draggable="false" alt="" src="' +
+        '<div class="shot"><img loading="lazy" decoding="async" draggable="false" alt="" ' + source + '="' +
         asset("reels/" + x.file + ".jpg") +
         '"></div><div class="print"><div class="tag">' +
         x.event +
         '<span class="runtime">' +
         x.duration +
-        '</span></div><img loading="lazy" decoding="async" draggable="false" class="art" alt="" src="' +
-        asset("talks/" + x.art + ".svg") +
-        '"><div class="word">' +
+        '</span></div><div class="word">' +
         x.word +
         "</div><h2>" +
         x.title +
@@ -147,7 +158,10 @@ export function createReels(stage: HTMLElement) {
         el.dataset.diff = String(Math.round(d));
         const hidden = Math.abs(d) > (phone ? 0.5 : 1.5);
         if (el.inert !== hidden) el.inert = hidden;
-        el.dataset.side = d < 0 ? "-1" : "1";
+        // Interpolate the scroll entrance too, so crossing halfway never snaps.
+        el.style.translate = `0 calc(${0.34 + 0.66 * k} * var(--rise, 0px))`;
+        el.style.rotate = `calc(${Math.sign(d) * k} * var(--lean, 0deg))`;
+        if (bar.parentNode === el) bar.style.opacity = String(1 - k);
       }
     }
     let measuredWidth = -1;
@@ -200,8 +214,7 @@ export function createReels(stage: HTMLElement) {
     }
     function progress() {
       if (!video.paused && alive) {
-        bar.style.transform =
-          "scaleX(" + (video.currentTime / video.duration || 0) + ")";
+        wave.progress(video);
         frame = requestAnimationFrame(progress);
       }
     }
@@ -210,6 +223,20 @@ export function createReels(stage: HTMLElement) {
       cancelAnimationFrame(frame);
       progress();
     };
+    // Keep the last frame on the card when the single player moves away.
+    // Otherwise the side card cuts back to its poster mid-gesture.
+    function holdFrame() {
+      const shot = video.parentElement;
+      if (!shot?.isConnected || video.readyState < video.HAVE_CURRENT_DATA) return;
+      const still = shot.querySelector("canvas") ?? document.createElement("canvas");
+      still.width = video.videoWidth;
+      still.height = video.videoHeight;
+      const context = still.getContext("2d", { alpha: false });
+      if (!context) return;
+      context.drawImage(video, 0, 0);
+      still.setAttribute("aria-hidden", "true");
+      video.before(still);
+    }
     let unmuteOnArrival = false;
     function settle() {
       pos.x = target;
@@ -221,8 +248,9 @@ export function createReels(stage: HTMLElement) {
         if (unmuteOnArrival) paused = false;
         unmuteOnArrival = false;
         buttons();
+        holdFrame();
         video.classList.remove("ready");
-        bar.style.transform = "scaleX(0)";
+        wave.draw(talks[chosen].voice);
         video.pause();
         video.removeAttribute("src");
         video.load();
@@ -230,11 +258,12 @@ export function createReels(stage: HTMLElement) {
       const slot = slots[((target % 5) + 5) % 5];
       if (video.parentNode !== slot.firstChild) {
         slot.firstElementChild!.append(video);
-        slot.querySelector<HTMLElement>(".tag")!.append(bar);
+        slot.append(bar);
+        bar.style.removeProperty("opacity");
       }
       sync();
     }
-    function go(n: number, withSound = false) {
+    function go(n: number, withSound = false, keyboard = false) {
       unmuteOnArrival = withSound;
       if (wrap(n) !== chosen && !muted) {
         video.muted = muted = true;
@@ -242,18 +271,18 @@ export function createReels(stage: HTMLElement) {
       }
       motion?.kill();
       target = n;
-      if (reduce.matches || n === pos.x) return settle();
+      if (keyboard || reduce.matches || n === pos.x) return settle();
       motion = gsap.to(pos, {
         x: target,
-        duration: 0.4,
-        ease: "power3.out",
+        duration: 0.28,
+        ease: "power2.out",
         onUpdate: paint,
         onComplete: settle,
       });
     }
-    step = (d) => go(target + d);
-    prev.onclick = () => step(-1);
-    next.onclick = () => step(1);
+    step = (d, keyboard) => go(target + d, false, keyboard);
+    prev.onclick = (e) => step(-1, e.detail === 0);
+    next.onclick = (e) => step(1, e.detail === 0);
     toggle.onclick = () => {
       paused = !paused;
       buttons();
@@ -364,11 +393,12 @@ export function createReels(stage: HTMLElement) {
       video.pause();
       video.removeAttribute("src");
       video.load();
+      posters.disconnect();
       io.disconnect();
       ro.disconnect();
       cancelAnimationFrame(resizeFrame);
       document.removeEventListener("visibilitychange", sync);
     };
   }
-  return { draw, step: (d: number) => step(d), destroy: () => cleanup?.() };
+  return { draw, step: (d: number) => step(d, true), destroy: () => cleanup?.() };
 }

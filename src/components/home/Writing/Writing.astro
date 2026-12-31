@@ -3,7 +3,7 @@ import SectionHeading from "@/components/shared/SectionHeading.astro";
 import Jacket from "@/components/blog/Jacket.astro";
 import { getCollection, render } from "astro:content";
 import { arrow } from "@/components/shared/arrow";
-import { notes } from "@/data/book";
+import { notes, coverStyle } from "@/data/book";
 import "./shelf.css";
 const newest = (await getCollection("blog", p=>!p.data.draft)).sort((a,b)=>+b.data.date-+a.data.date).slice(0,14);
 const format = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
@@ -11,17 +11,16 @@ const posts = await Promise.all(newest.map(async post=>{
   const {remarkPluginFrontmatter}=await render(post);
   return {...post,minutes:parseInt(remarkPluginFrontmatter.minutesRead,10)||1};
 }));
-const cloth = [["#3049a8","#fff2cd"],["#f3ebda","#243e93"],["#233970","#fff2cd"],["#20483c","#fff2cd"],["#3049a8","#fff2cd"],["#ebb15d","#492e18"],["#aac4b6","#18392e"]];
 ---
 {posts.length>0 && <section id="writing" aria-labelledby="writing-title">
   <SectionHeading id="writing-title">Writing<a slot="action" href="/blog">All posts</a></SectionHeading>
   <div class="shelf-stage">
     <div class="volumes-row" role="group" aria-label="Recent articles">
       {posts.map(({id,data},i)=>{
-        const [paper,ink]=cloth[i%cloth.length];
+        const {background:paper, color:ink}=coverStyle(data.tags[0]);
         return <button class="volume" aria-pressed={i===0} aria-label={i===0 ? "Open article: "+data.title : data.title} tabindex={i===0?0:-1} style={{"--cloth":paper,"--letter":ink,"--rise":[96,94,100,99,98,92,96][i%7]+"%"}}>
-          <span class="binding" aria-hidden="true"><span>{data.title}</span></span>
-          <Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} />
+          <span class="book-edge" aria-hidden="true"><span class="binding"><span>{data.title}</span></span></span>
+          <span class="book-front"><Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} /></span>
         </button>
       })}
     </div>

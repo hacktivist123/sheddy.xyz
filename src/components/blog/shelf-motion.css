@@ -1,0 +1,20 @@
+.book-front {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  transform: perspective(1500px) rotateY(5deg);
+  pointer-events: none;
+}
+[data-turn] .book-front,
+[data-turn] .book-edge {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--cover-width);
+  pointer-events: none;
+}
+[data-turn] .book-edge {
+  width: var(--spine-width);
+  transform-origin: right center;
+}

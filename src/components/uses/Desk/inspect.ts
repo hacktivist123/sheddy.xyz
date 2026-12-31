@@ -1,3 +1,4 @@
+import { showLoading } from "@/components/shared/loading";
 import { bindCamera } from "./Scene/camera";
 import { musicPlayer } from "./Projection/projection";
 import { gsap } from "gsap";
@@ -17,7 +18,44 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     current: { object: string; openMac?: () => void } | null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const player = musicPlayer(panel, () => instance, reduced);
-  const openMac = $<HTMLButtonElement>(".open-mac");
+  const hint = $<HTMLButtonElement>(".object-hint");
+  let clearHint = () => {};
+  function offerAction(object: string) {
+    const action = {
+      pod: ["Play music", "M6 4v16l14-8z"],
+      cup: ["Make coffee", "M2 5h16v2h4v7h-5q-2 5-7 5-8 0-8-9zM18 9v3h2V9zM2 20h18v2H2z"],
+    }[object];
+    if (!action) return;
+    $(".object-hint span").textContent = action[0];
+    $(".object-hint path").setAttribute("d", action[1]);
+
+    // Count only uninterrupted time with the loaded model in view.
+    let visible = false;
+    let timer: ReturnType<typeof setTimeout>;
+    function schedule() {
+      clearTimeout(timer);
+      if (visible && !document.hidden)
+        timer = setTimeout(() => {
+          stopWatching();
+          hint.hidden = false;
+        }, 4000);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.5;
+      schedule();
+    }, { threshold: 0.5 });
+    function stopWatching() {
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", schedule);
+    }
+    observer.observe(canvas);
+    document.addEventListener("visibilitychange", schedule);
+    clearHint = () => {
+      stopWatching();
+      hint.hidden = true;
+    };
+  }
   const brew = $(".brew");
   let busy = false,
     returnTimer: ReturnType<typeof setTimeout>;
@@ -41,6 +79,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
   resize.observe(canvas);
   function close() {
     if (!current) return;
+    clearHint();
     camera.exitFullscreen();
     glass.hidden = true;
     instance?.stop();
@@ -76,8 +115,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
             ? "HomePod mini. Use arrows to rotate or Enter to play music."
             : "Drag or use the arrow keys to rotate the model",
     );
-    openMac.hidden = !data.openMac;
-    openMac.onclick = data.openMac ?? null;
+    hint.hidden = true;
     current = data;
     panel.hidden = false;
     const { object, name = "", detail } = data;
@@ -88,7 +126,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     panel.setAttribute("aria-label", name);
     $(".touch-cap").hidden = true;
     panel.classList.remove("fallback");
-    status.textContent = "Loading model…";
+    showLoading(status, "Loading model");
     if (data.origin && !reduced.matches) {
       const start = data.origin;
       const end = canvas.getBoundingClientRect();
@@ -131,8 +169,9 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       canvas.style.opacity = "1";
       poster.hidden = true;
       glass.hidden = false;
-      status.textContent = name + " · Drag to rotate";
+      status.textContent = detail ? name + " · " + detail : name;
       if (object === "station") stationReady();
+      else offerAction(object);
     } catch (error) {
       if (current !== data) return;
       $(".touch-cap").hidden = object !== "pod";
@@ -158,6 +197,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
   }
   async function activate() {
     if (busy || !current) return;
+    clearHint();
     if (current.openMac) return current.openMac();
     if (current.object === "pod") {
       instance.reset();
@@ -191,11 +231,13 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       });
     } else if (current.object === "cup") {
       lock();
+      canvas.focus({ preventScroll: true });
       status.textContent = "Vertuo Pop";
       await instance.show("station");
       if (current) instance.reveal(reduced.matches, stationReady);
     }
   }
+  hint.onclick = activate;
   brew.onclick = activate;
   $(".touch-cap").onclick = player.activate;
   back.onclick = backToDesk;

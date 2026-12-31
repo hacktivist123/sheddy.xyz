@@ -1,6 +1,8 @@
+import { talks } from "@/data/reels";
+import { previewWave } from "@/components/shared/TalkPlayer/wave";
 import { loadPostcard } from "@/components/shared/Footer/load-postcard";
 import { gsap } from "gsap";
-import { motionOK } from "@/lib/motion";
+import { motionOK, saveData } from "@/lib/motion";
 
 const page = document.querySelector<HTMLElement>(".talk-page")!;
 const get = <E extends Element = HTMLElement>(selector: string) =>
@@ -13,7 +15,7 @@ const posters = [...page.querySelectorAll<HTMLElement>(".poster")];
 if (posters.length) {
   let active = 0;
   let visible = false;
-  let paused = !motionOK();
+  let paused = !motionOK() || saveData();
   let muted = true;
   const video = () => posters[active].querySelector("video")!;
 
@@ -46,18 +48,27 @@ if (posters.length) {
   }
   picks.forEach((pick, index) => {
     const clip = posters[index].querySelector("video")!;
+    const wave = previewWave();
+    wave.draw(talks[index].voice);
+    posters[index].append(wave.svg);
+    let frame = 0;
+    function progress() {
+      cancelAnimationFrame(frame);
+      if (clip.paused || clip.error || index !== active) return;
+      wave.progress(clip);
+      frame = requestAnimationFrame(progress);
+    }
+    clip.addEventListener("playing", progress);
     const thumb = pick.querySelector("img")!;
-    const useArt = () => {
-      thumb.src = thumb.dataset.art!;
-    };
-    thumb.addEventListener("error", useArt, { once: true });
-    if (thumb.complete && !thumb.naturalWidth) useArt();
+    const hideBrokenThumbnail = () => { thumb.style.visibility = "hidden"; };
+    thumb.addEventListener("error", hideBrokenThumbnail, { once: true });
+    if (thumb.complete && !thumb.naturalWidth) hideBrokenThumbnail();
     clip.addEventListener("error", () => {
+      wave.svg.remove();
       posters[index].querySelector<HTMLElement>(".unavailable")!.hidden = false;
       posters[index].querySelector<HTMLElement>(".audio")!.hidden = true;
       pick.querySelector<HTMLElement>(".circle")!.hidden = true;
       pick.querySelector("small")!.textContent = "Preview unavailable";
-      clip.poster = thumb.dataset.art!;
       update();
     });
     for (const event of ["play", "pause"])

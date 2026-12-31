@@ -1,3 +1,4 @@
+import { shelfMotion, turnBook } from "../shelf-motion";
 import { arrow } from "@/components/shared/arrow";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
@@ -250,7 +251,9 @@ if (initial && list.contains(initial)) show(initial, false);
 
 const spines = [...archive.querySelectorAll<HTMLAnchorElement>(".spine")];
 const feature = find<HTMLAnchorElement>(".feature");
+const cascade = spines.length ? shelfMotion(find(".timeline"), spines) : undefined;
 let selected = spines.at(-1);
+let stopTurn: (() => void) | undefined;
 function selectSpine(spine: HTMLAnchorElement, animate = true) {
   if (selected === spine) return;
   if (selected) {
@@ -263,20 +266,13 @@ function selectSpine(spine: HTMLAnchorElement, animate = true) {
   const row = rows.find((item) => item.dataset.id === spine.dataset.post)!;
   const jacket = row.querySelector<HTMLElement>(".jacket")!;
   const face = find(".face");
-  face.replaceChildren(jacket.cloneNode(true));
+  stopTurn?.();
+  face.querySelector(".book-front")!.replaceChildren(jacket.cloneNode(true));
+  face.style.setProperty("--cloth", spine.style.getPropertyValue("--ink-color"));
   feature.setAttribute("aria-label", row.querySelector("h2")!.textContent!);
+  cascade?.(spine, animate);
   if (animate && motionOK())
-    gsap.fromTo(
-      face,
-      { y: 6, rotationY: -14 },
-      {
-        y: 0,
-        rotationY: 0,
-        duration: 0.26,
-        ease: "power3.out",
-        overwrite: true,
-      },
-    );
+    stopTurn = turnBook(face, true, face.offsetWidth, spine.offsetWidth);
   feature.href = spine.href;
   find(".duration").textContent =
     row.dataset.date +
@@ -287,19 +283,22 @@ function selectSpine(spine: HTMLAnchorElement, animate = true) {
 }
 spines.forEach((spine, i) => {
   let previewOnly = false;
+  let hover: number | undefined;
   spine.onpointerenter = (event) => {
     if (
       event.pointerType === "mouse" &&
       !spine.parentElement!.querySelector(":focus-visible")
     )
-      selectSpine(spine);
+      hover = window.setTimeout(() => selectSpine(spine), 80);
   };
+  spine.onpointerleave = () => clearTimeout(hover);
   spine.onpointerdown = (event) => {
+    clearTimeout(hover);
     // Capture the selection before touch focus can change it.
     previewOnly = event.pointerType !== "mouse" && selected !== spine;
   };
   spine.onfocus = () => {
-    if (spine.matches(":focus-visible")) selectSpine(spine);
+    if (spine.matches(":focus-visible")) selectSpine(spine, false);
   };
   spine.onclick = (event) => {
     if (previewOnly && event.detail > 0) event.preventDefault();
@@ -329,9 +328,10 @@ if (spines.length) {
     } catch {}
     const pool = spines.filter((spine) => spine.dataset.post !== previous);
     const book = pool[Math.floor(Math.random() * pool.length)] ?? spines[0];
-    selectSpine(book, false);
     timeline.scrollLeft =
       book.offsetLeft - (timeline.clientWidth - book.offsetWidth) / 2;
+    cascade?.(book, false);
+    selectSpine(book, false);
     try {
       localStorage.setItem(key, book.dataset.post!);
     } catch {}

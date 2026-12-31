@@ -1,0 +1,24 @@
+.wait-dots {
+  display: inline-flex;
+  gap: 4px;
+  height: 18px;
+  align-items: center;
+  vertical-align: middle;
+  animation: show-dots 120ms ease-out 180ms backwards;
+}
+.wait-dots > span {
+  background: currentColor;
+  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+}
+@keyframes show-dots { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wait-dots > span { animation: dot-bounce 960ms infinite; }
+  .wait-dots > span:nth-child(2) { animation-delay: 115ms; }
+  .wait-dots > span:last-child { animation-delay: 230ms; }
+  @keyframes dot-bounce {
+    0%, 48%, 100% { transform: translateY(2px); animation-timing-function: ease-out; }
+    24% { transform: translateY(-4px); animation-timing-function: ease-in; }
+  }
+}

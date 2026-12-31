@@ -48,57 +48,6 @@
   width: 55px;
   filter: drop-shadow(0 3px 5px #121a2140);
 }
-.dock {
-  position: absolute;
-  z-index: 9999;
-  bottom: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: clamp(2px, 0.8cqw, 10px);
-  background: #eef0f355;
-  border: 1px solid #ffffff6e;
-  box-shadow:
-    0 6px 24px #0004,
-    inset 0 0 1px white;
-  backdrop-filter: blur(20px) saturate(1.5);
-  border-radius: 20px;
-  padding: 5px 7px 9px;
-}
-.dock button {
-  position: relative;
-  width: clamp(39px, 8cqw, 60px);
-  aspect-ratio: 1;
-}
-.dock img {
-  width: 100%;
-  display: block;
-  filter: drop-shadow(0 2px 2px #2224);
-}
-.dock button.running:after {
-  content: "";
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  bottom: -5px;
-  left: calc(50% - 2px);
-  background: #1a2323;
-  border-radius: 50%;
-}
-.dock button:is(:hover, :focus-visible):before {
-  content: attr(aria-label);
-  position: absolute;
-  bottom: 125%;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  padding: 5px 10px;
-  color: #1c1f22;
-  border-radius: 6px;
-  background: #fffe;
-  box-shadow: 0 1px 6px #1112;
-  font-size: 12px;
-}
 .win {
   position: absolute;
   width: min(76%, 690px);
@@ -440,9 +389,6 @@ pre {
   .titlebar {
     cursor: default;
   }
-  .dock {
-    border-radius: 15px;
-  }
   .editor {
     min-height: 0;
     flex: 1;
@@ -562,15 +508,6 @@ button:focus-visible {
   justify-content: space-between;
   gap: 10px;
 }
-.return {
-  height: 44px;
-  font-weight: 550;
-  color: #214738;
-  margin-top: 6px;
-}
-.world:has(.desktop:not([hidden])) {
-  margin-bottom: clamp(18px, 3cqw, 36px);
-}
 .desktop {
   background: #29404c url("/uses/lake.webp") center/cover;
   isolation: isolate;
@@ -629,39 +566,6 @@ button:focus-visible {
 .files button:focus img {
   background: #0003;
   border-radius: 6px;
-}
-.dock {
-  gap: clamp(2px, 0.38cqw, 5px);
-  max-width: 98%;
-  padding: 5px 7px 10px;
-  border-radius: 22px;
-  background: linear-gradient(165deg, #ffffff6b, #c0d1dc54);
-  backdrop-filter: blur(22px) saturate(180%);
-  box-shadow:
-    0 4px 18px #0004,
-    inset 0 1px #fff7,
-    inset 0 -1px #ffffff26;
-}
-.dock button {
-  width: clamp(36px, 8.4cqw, 64px);
-}
-.dock button:last-child {
-  margin-left: 12px;
-}
-.dock button:last-child:before {
-  right: 0;
-  left: auto;
-  transform: none;
-}
-
-.dock button:last-child {
-  box-shadow: -1px 0 #fff7;
-}
-.dock button img {
-  pointer-events: none;
-}
-.dock button:is(:hover, :focus-visible):before {
-  bottom: 139%;
 }
 .popup {
   position: absolute;
@@ -869,27 +773,6 @@ button:focus-visible {
   .date {
     display: none;
   }
-  .dock {
-    bottom: 8px;
-    gap: 0;
-    border-radius: 15px;
-    padding: 4px 5px 8px;
-  }
-  .dock button {
-    width: 11.5cqw;
-  }
-  .dock button:last-child {
-    margin-left: 4px;
-  }
-  .dock button:first-child:is(:hover, :focus-visible):before {
-    left: 0;
-    transform: none;
-  }
-  .dock button:last-child:is(:hover, :focus-visible):before {
-    left: auto;
-    right: 0;
-    transform: none;
-  }
   .win.calculator:not(.full) {
     width: calc(100% - 12px);
     height: calc(100% - 111px);
@@ -899,12 +782,6 @@ button:focus-visible {
   }
   .win .titlebar {
     height: 41px;
-  }
-}
-
-@media (hover: none) {
-  .dock button:hover:not(:focus-visible):before {
-    display: none;
   }
 }
 .desktop:focus {
@@ -927,7 +804,14 @@ button:focus-visible {
   font-size: 13px;
 }
 .inspect:not(.fallback,.brewing) .desk-glass:not([hidden]) ~ .model-status {
-  clip-path: inset(50%);
+  max-width: calc(100% - 392px);
+  pointer-events: none;
+}
+@container (max-width: 740px) {
+  .inspect:not(.fallback,.brewing) .desk-glass:not([hidden]) ~ .model-status {
+    bottom: 64px;
+    max-width: 92%;
+  }
 }
 .inspect {
   container-type: size;
@@ -1179,7 +1063,7 @@ button:focus-visible {
     }
   }
 }
-:is(.brew, .open-mac) {
+.brew {
   display: flex;
   position: absolute;
   top: 14px;
@@ -1197,12 +1081,64 @@ button:focus-visible {
   font-weight: 550;
   min-height: 44px;
 }
-.open-mac { padding-inline: 14px; color: var(--ink); }
-:is(.brew, .open-mac):hover {
+.object-hint {
+  position: absolute;
+  top: clamp(14px, 24cqh - 60px, 12cqh);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  min-height: 44px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--action);
+  background: var(--surface);
+  box-shadow: var(--float);
+  transform-origin: 50% 100%;
+}
+.object-hint::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+@container (max-width: 430px) {
+  .object-hint {
+    left: max(132px, 50% - 60px);
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  .object-hint::after { left: clamp(18px, 50cqw - 138px, 50% - 6px); }
+  .inspect .back { left: 12px; }
+}
+.fallback .object-hint svg { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .object-hint:not([hidden]) {
+    animation: hint-pop 260ms ease-out, hint-float 2s 260ms ease-in-out 2;
+  }
+  .object-hint:is(:focus-visible, :active) { animation-play-state: running, paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .object-hint:hover { animation-play-state: running, paused; }
+  }
+}
+@keyframes hint-pop {
+  from { opacity: 0; transform: translateY(9px) scale(.92); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1.025); }
+  to { transform: translateY(0) scale(1); }
+}
+@keyframes hint-float {
+  50% { transform: translateY(-5px); }
+}
+.brew:hover {
   background: white;
 }
 @container (max-width:460px) {
-  :is(.brew, .open-mac) {
+  .brew {
     font-size: 12px;
     right: 8px;
     top: 10px;
@@ -1231,8 +1167,8 @@ button:focus-visible {
 :host([data-night]) .world {
   background:radial-gradient(ellipse at 48% 38%,#344f77 0%,#1b2b43 53%,#121f34);
 }
-:host([data-night]) .return {color:var(--action)}
-:host([data-night]) :is(.brew, .open-mac) {background:#253b59;color:var(--ink)}
+
+:host([data-night]) .brew {background:#253b59;color:var(--ink)}
 :host([data-night]) .desktop {background-image:linear-gradient(#0a173544,#060e2666),url("/uses/lake.webp")}
 :host([data-night]) :is(.bar,.dock,.popup) {
   background:#111d32d9;color:#f1f3fa;border-color:#ffffff26;
@@ -1286,3 +1222,10 @@ button:focus-visible {
   border-radius: 6px;
   object-fit: cover;
 }
+
+:host .world{height:100%;border-radius:0;container-type:size}.desktop{background-size:var(--wallpaper,cover)}.bar .return{display:flex;gap:2px;color:inherit;height:25px;margin:0 6px 0 0;padding:0 7px 0 4px;font-weight:500;position:relative}
+.bar .return svg{width:14px;height:14px}
+.bar .return:after{position:absolute;content:"";right:-4px;height:14px;width:1px;background:currentColor;opacity:.19}
+@container(max-width:900px){.bar .date{display:none}}
+@container(max-width:420px){.bar #front{max-width:22cqw;overflow:hidden;text-overflow:ellipsis;display:block}}
+@media(pointer:coarse){.bar .return:before{content:"";position:absolute;inset:-2px 0 -10px}}
