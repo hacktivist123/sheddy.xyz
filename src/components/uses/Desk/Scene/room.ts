@@ -1,11 +1,11 @@
-import { gallery } from "./frames";
+import { gallery, type GalleryTextures } from "./frames";
 import * as T from "three";
 import { skyline } from "./skyline";
 
 export function room(
   scene: T.Scene,
   desktop: T.Box3,
-  papers: T.Texture[],
+  art: GalleryTextures,
   sky: HTMLCanvasElement | OffscreenCanvas | ImageBitmap,
   daytime: boolean,
 ) {
@@ -156,7 +156,7 @@ export function room(
     [0xa79db1, 0xf2ecdf],
     [0xb3adc5, 0xffffff],
   ]);
-  const frames = gallery(box, rear, papers);
+  const frames = gallery(box, rear, art);
   const colors: [T.Color, T.Color, T.Color][] = [];
   group.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
