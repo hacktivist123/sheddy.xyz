@@ -32,20 +32,15 @@ if (shelf) {
     turns.clear();
     reset.forEach((stop) => stop());
     reset = [];
-    books[current].setAttribute("aria-pressed", "false");
-    books[current].setAttribute(
-      "aria-label",
-      info[current].querySelector("a")!.textContent!,
-    );
-    books[current].tabIndex = -1;
+    for (const item of [previous, book]) {
+      const open = item === book;
+      item.setAttribute("aria-pressed", String(open));
+      item.querySelector(".book-edge")!.setAttribute("aria-hidden", String(open));
+      item.querySelector(".book-front")!.setAttribute("aria-hidden", String(!open));
+      item.tabIndex = open ? 0 : -1;
+    }
     info[current].hidden = true;
     current = i;
-    book.setAttribute(
-      "aria-label",
-      "Open article: " + info[i].querySelector("a")!.textContent!,
-    );
-    book.tabIndex = 0;
-    book.setAttribute("aria-pressed", "true");
     info[i].hidden = false;
     const x = book.offsetLeft - (shelf.clientWidth - book.offsetWidth) / 2;
     shelf.scrollTo({ left: x, behavior: "instant" });

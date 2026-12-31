@@ -14,8 +14,8 @@ export function initSelected(root: HTMLElement) {
   const controls = projects
     .map(
       ([name, tag, , url, stock, ink], i) =>
-        `<a class="sw-card" href="${url}" target="_blank" rel="noopener" draggable="false" data-project-name="${name}" aria-label="${name}, ${tag}, ${i + 1} of ${n}, opens in a new tab" data-project="${i}" style="--stock:${stock};--print:${ink}">
-       <small>${number(i)} / ${tag}</small><strong>${wordParts(name).join("<wbr>")}</strong>${icon[i]}</a>`,
+        `<a class="sw-card" href="${url}" target="_blank" rel="noopener" draggable="false" data-project-name="${name}" data-project="${i}" style="--stock:${stock};--print:${ink}">
+       <small>${number(i)} / ${tag}</small><strong>${wordParts(name).join("<wbr>")}</strong>${icon[i]}<span class="visually-hidden"> ${i + 1} of ${n}, opens in a new tab</span></a>`,
     )
     .join("");
   root.innerHTML = `<div class="sw-heading portfolio-heading"><h2>Selected <em>work.</em></h2>
@@ -170,6 +170,29 @@ export function initSelected(root: HTMLElement) {
     Math.abs(target - position) > 1.5 ? Math.round(position) : target;
   previous.onclick = () => select(stepFrom() - 1);
   next.onclick = () => select(stepFrom() + 1);
+  let lastWheel = -Infinity;
+  let distance = 0;
+  let stepped = false;
+  fan.onwheel = (e) => {
+    if (drag || e.ctrlKey || e.metaKey || e.altKey) return;
+    const shifted = e.shiftKey && !e.deltaX;
+    if (!shifted && Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? gap : 1;
+    const delta = (shifted ? e.deltaY : e.deltaX) * unit;
+    if (!delta) return;
+    e.preventDefault();
+    if (e.timeStamp - lastWheel > 140 || delta * distance < 0) {
+      distance = 0;
+      stepped = false;
+    }
+    lastWheel = e.timeStamp;
+    distance += delta;
+    if (stepped || Math.abs(distance) < 26) return;
+    stepped = true;
+    select(stepFrom() + Math.sign(distance));
+    if (fan.contains(document.activeElement))
+      cards[wrap(target)].focus({ preventScroll: true });
+  };
   root.onkeydown = (e) => {
     if (
       e.altKey ||

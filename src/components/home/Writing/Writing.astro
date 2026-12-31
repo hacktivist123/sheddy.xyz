@@ -18,9 +18,9 @@ const posts = await Promise.all(newest.map(async post=>{
     <div class="volumes-row" role="group" aria-label="Recent articles">
       {posts.map(({id,data},i)=>{
         const {background:paper, color:ink}=coverStyle(data.tags[0]);
-        return <button class="volume" aria-pressed={i===0} aria-label={i===0 ? "Open article: "+data.title : data.title} tabindex={i===0?0:-1} style={{"--cloth":paper,"--letter":ink,"--rise":[96,94,100,99,98,92,96][i%7]+"%"}}>
-          <span class="book-edge" aria-hidden="true"><span class="binding"><span>{data.title}</span></span></span>
-          <span class="book-front"><Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} /></span>
+        return <button class="volume" aria-pressed={i===0} tabindex={i===0?0:-1} style={{"--cloth":paper,"--letter":ink,"--rise":[96,94,100,99,98,92,96][i%7]+"%"}}>
+          <span class="book-edge" aria-hidden={i===0}><span class="binding"><span>{data.title}</span></span></span>
+          <span class="book-front" aria-hidden={i!==0}><span class="visually-hidden">Open article: </span><Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} /></span>
         </button>
       })}
     </div>

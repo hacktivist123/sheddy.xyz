@@ -73,7 +73,7 @@ body.composing {
     inset 1px 0 #ffffff38,
     inset -1px 0 #121d1512;
 }
-.spine:has(span):not(:first-child) {
+.spine:has(.spine-year):not(:first-child) {
   margin-left: max(16px, 1cqw);
 }
 .spine .book-edge:before {
@@ -93,7 +93,7 @@ body.composing {
   border-radius: 50%;
   background: #1119;
 }
-.spine span {
+.spine .spine-year {
   pointer-events: none;
   position: absolute;
   top: calc(100% + 13px);

@@ -269,7 +269,6 @@ function selectSpine(spine: HTMLAnchorElement, animate = true) {
   stopTurn?.();
   face.querySelector(".book-front")!.replaceChildren(jacket.cloneNode(true));
   face.style.setProperty("--cloth", spine.style.getPropertyValue("--ink-color"));
-  feature.setAttribute("aria-label", row.querySelector("h2")!.textContent!);
   cascade?.(spine, animate);
   if (animate && motionOK())
     stopTurn = turnBook(face, true, face.offsetWidth, spine.offsetWidth);

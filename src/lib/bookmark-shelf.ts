@@ -46,11 +46,13 @@ function folder(slug: string, title: string, items: Link[]) {
       if (!link || !URL.canParse(link)) return [];
       const url = new URL(link);
       if (!["https:", "http:"].includes(url.protocol)) return [];
+      const tracked = url.searchParams.has("ck_subscriber_id");
+      if (tracked) url.searchParams.delete("ck_subscriber_id");
       const domain = url.hostname.replace(/^www\./, "");
       return [
         {
           title,
-          link,
+          link: tracked ? url.href : link,
           domain,
           image: imageFor(url, domain, cover),
           created: created?.slice(0, 10) ?? "",

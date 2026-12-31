@@ -49,16 +49,16 @@ const extra = [...tags.values()].filter(t=>!primary.some(name=>name===t)).sort((
         const first=year!==shelf[i-1]?.data.date.getUTCFullYear();
         const short = first && i>0 && year!==shelf[i+1]?.data.date.getUTCFullYear();
         return <a class="spine" href={post.href} data-post={post.id}
-          aria-label={post.data.title+", "+post.dateLabel+", "+post.group+", "+post.minutes+" min read"}
           aria-current={post===latest?"true":undefined} tabindex={post===latest?0:-1}
           style={{"--ink-color":inks[post.group],"--weight":Math.min(20,post.minutes)+5}}>
           <b class="book-edge" aria-hidden="true"></b>
-          {first && <span aria-hidden="true">{short ? "’"+String(year).slice(-2) : year}</span>}
+          <span class="visually-hidden">{post.data.title}, {post.dateLabel}, {post.group}, {post.minutes} min read</span>
+          {first && <span class="spine-year" aria-hidden="true">{short ? "’"+String(year).slice(-2) : year}</span>}
         </a>
       })}
     </div>
     <div class="featured-book">
-      <a class="feature" aria-describedby="feature-duration" aria-label={latest.data.title} href={latest.href}>
+      <a class="feature" aria-describedby="feature-duration" href={latest.href}>
         <div class="face"><b class="book-edge" aria-hidden="true"></b><span class="book-front"><Jacket id={latest.id} tag={latest.topics[0]} title={latest.data.title} number={1} /></span></div>
       </a>
       <small class="duration" id="feature-duration"><span>{latest.dateLabel} · </span>Latest / {latest.minutes} min</small>

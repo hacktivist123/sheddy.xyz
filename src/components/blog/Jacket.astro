@@ -4,7 +4,7 @@ import { coverStyle, subject } from "@/data/book";
 interface Props {id:string; tag?:string; title:string; number:number}
 const {id,tag,title,number}=Astro.props;
 ---
-<span class="jacket" style={coverStyle(tag)} aria-hidden="true">
+<span class="jacket" style={coverStyle(tag)}>
   <small><span>{subject(tag)}</span><span>{String(number).padStart(2,"0")}</span></small>
   <span class="print"><Cover id={id} tag={tag}/></span>
   <strong>{title}</strong>

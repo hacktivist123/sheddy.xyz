@@ -113,7 +113,7 @@ a {
   background: var(--surface);
   color: var(--ink);
 }
-.skip-link:not(:focus), #page-content {
+.skip-link:not(:focus), #page-content, .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;

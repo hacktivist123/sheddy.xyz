@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
   ]);
   // Only list the preferred spelling of each topic, even when old links still resolve.
   const paths = [
-    "/", "/work/", "/blog/", "/talks/", "/about/", "/uses/", "/bookmarks/", "/tags/", "/design-system/",
+    "/", "/work/", "/blog/", "/talks/", "/about/", "/uses/", "/bookmarks/", "/tags/",
     ...posts.map(post => `/blog/${post.id}/`),
     ...topics.map(topic => `${topic.href}/`),
     ...folders.map(folder => `/bookmarks/${folder.slug}/`),
