@@ -6,7 +6,7 @@ export function room(
   scene: T.Scene,
   desktop: T.Box3,
   papers: T.Texture[],
-  sky: HTMLCanvasElement,
+  sky: HTMLCanvasElement | OffscreenCanvas | ImageBitmap,
   daytime: boolean,
 ) {
   const group = new T.Group();
@@ -32,7 +32,7 @@ export function room(
     group.add(m);
     return m;
   }
-  function texture(canvas: HTMLCanvasElement) {
+  function texture(canvas: HTMLCanvasElement | OffscreenCanvas | ImageBitmap) {
     const t = new T.CanvasTexture(canvas);
     t.colorSpace = T.SRGBColorSpace;
     return t;
@@ -177,6 +177,7 @@ export function room(
       next.offset.copy(view.offset);
       windowView.material.map = next;
       view.dispose();
+      if (typeof ImageBitmap !== "undefined" && view.image instanceof ImageBitmap) view.image.close();
       view = next;
       daytime = day;
     }

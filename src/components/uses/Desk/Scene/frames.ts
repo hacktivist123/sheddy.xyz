@@ -4,7 +4,7 @@ function surface(
   w: number,
   h: number,
   paint: (g: CanvasRenderingContext2D, r: () => number) => void,
-  noise: number,
+  noise: number | Int8Array,
 ) {
   const c = document.createElement("canvas");
   c.width = w;
@@ -16,7 +16,7 @@ function surface(
   if (noise) {
     const p = g.getImageData(0, 0, w, h);
     for (let j = 0; j < p.data.length; j += 4) {
-      const d = (rand() - 0.5) * noise;
+      const d = typeof noise === "number" ? (rand() - 0.5) * noise : noise[j / 4];
       for (let k = 0; k < 3; k++) p.data[j + k] += d;
     }
     g.putImageData(p, 0, 0);
@@ -38,6 +38,13 @@ export async function certificates() {
       );
     }),
   );
+  // Each sheet uses the same seeded grain. Generate it once for all five frames.
+  const grain = new Int8Array(1024 * 744);
+  let seed = 7;
+  for (let j = 0; j < grain.length; j++) {
+    seed = (seed * 16807) % 2147483647;
+    grain[j] = Math.round((seed / 2147483647 - 0.5) * 14);
+  }
   const papers = [];
   for (let i = 0; i < 5; i++) {
     await new Promise<void>((resolve) =>
@@ -108,7 +115,7 @@ export async function certificates() {
         g.fillStyle = glaze;
         g.fillRect(0, 0, 1024, 744);
       },
-      14,
+      grain,
     );
     papers.push(paper);
   }

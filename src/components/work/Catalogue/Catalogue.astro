@@ -102,10 +102,10 @@ const publishers = [...new Set(articles.map(article => article.publisher))];
             <div class="story">
               <a href={url} target="_blank" rel="noopener">
                 <span><img src={logo(publisher)} width="28" height="28" alt=""/>{publisher}</span>
-                <h3>{title}</h3>
+                <h3 id={`story-title-${i}`}>{title}</h3>
                 <span class="action">Read</span>
               </a>
-              <button aria-expanded="false" aria-controls={`preview-${i}`} aria-label={`Preview ${title}`}>Preview</button>
+              <button aria-expanded="false" aria-controls={`preview-${i}`} id={`story-toggle-${i}`} aria-labelledby={`story-toggle-${i} story-title-${i}`}>Preview</button>
               <div class="story-preview" id={`preview-${i}`} hidden>
                 {image ? <img loading="lazy" src={image} alt=""/> : (
                   <svg viewBox="0 0 360 186" aria-hidden="true" class={art || "data"}>

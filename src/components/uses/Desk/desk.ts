@@ -145,7 +145,7 @@ function show(id: number) {
   if (!canvas.hidden) canvas.focus({ preventScroll: true });
   else piece(-1)?.focus({ preventScroll: true });
 }
-function availability(ready: boolean) {
+function availability(ready: boolean, initial = false) {
   if (!ready && root.hasAttribute("data-flying")) {
     closeDetails();
     host.hidden = true;
@@ -161,8 +161,9 @@ function availability(ready: boolean) {
     b.setAttribute("aria-label", b.textContent + " · " + equipment[id][1]);
   }
   if (model.hidden) return;
-  if (ready) camera?.select(current);
-  else changed(-1);
+  if (!ready) changed(-1);
+  else if (initial && current === -1) camera?.enter();
+  else camera?.select(current);
 }
 function select(id: number) {
   startDesk();
@@ -231,8 +232,7 @@ async function loadDesk() {
     ),
   ]);
   camera = ready;
-  availability(true);
-  if (!model.hidden && current === -1) camera.enter();
+  availability(true, true);
 }
 
 const preview = stage.querySelector<HTMLImageElement>(".desk-poster")!;

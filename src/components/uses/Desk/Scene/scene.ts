@@ -15,6 +15,28 @@ import { room } from "./room";
 const nextFrame = () =>
   new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
+async function loadSky(day: boolean) {
+  if (typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined") {
+    let worker: Worker | undefined;
+    try {
+      const painter = new Worker(new URL("./sky.worker.ts", import.meta.url), { type: "module" });
+      worker = painter;
+      const bitmap = await new Promise<ImageBitmap | null>((resolve, reject) => {
+        painter.onmessage = ({ data }) => resolve(data);
+        painter.onerror = reject;
+        painter.postMessage(day);
+      });
+      if (bitmap) return bitmap;
+    } catch {
+      // Worker creation can fail even when the canvas API exists.
+    } finally {
+      worker?.terminate();
+    }
+  }
+  await nextFrame();
+  return skyline(day);
+}
+
 export async function mountScene(
   stage: HTMLElement,
   bytes: Promise<ArrayBuffer>,
@@ -188,7 +210,7 @@ export async function mountScene(
   let width = 0,
     height = 0,
     scale = 0;
-  function resize() {
+  function resize(draw = true) {
     if (!compiled || !stage.clientWidth || !stage.clientHeight) return;
     const w = stage.clientWidth,
       h = stage.clientHeight;
@@ -229,7 +251,7 @@ export async function mountScene(
     gsap.killTweensOf(state);
     Object.assign(state, next);
     Object.assign(goal, state);
-    render();
+    if (draw) render();
   }
   if (typeof Worker !== "undefined") MeshoptDecoder.useWorkers(2);
   const daylight = (now: Date) => now.getHours() >= 7 && now.getHours() < 19;
@@ -272,7 +294,7 @@ export async function mountScene(
       .finally(() => MeshoptDecoder.useWorkers(0)),
     certificates(),
     new T.TextureLoader().loadAsync("/uses/lake.webp").catch(() => null),
-    nextFrame().then(() => skyline(daytime)),
+    loadSky(daytime),
     lighting,
   ]).catch(async (error) => {
     canvas.removeEventListener("webglcontextlost", markLost);
@@ -443,6 +465,7 @@ export async function mountScene(
   }
   let flight: gsap.core.Timeline | undefined;
   function enter() {
+    resize(false);
     selected = -1;
     changed(-1);
     preview(-1);
@@ -554,10 +577,20 @@ export async function mountScene(
   );
   await nextFrame();
   if (led) mountClock(canvas, led, schedule);
+  // Upload large textures separately so the first draw doesn't block on all of them.
+  const maps = new Set<T.Texture<{ width: number; height: number }>>();
+  scene.traverseVisible((mesh) => {
+    if (mesh instanceof T.Mesh && mesh.material.map) maps.add(mesh.material.map);
+  });
+  for (const map of maps) {
+    const { width, height } = map.image;
+    if (width * height < 1_500_000) continue;
+    renderer.initTexture(map);
+    await nextFrame();
+  }
   await renderer.compileAsync(scene, cam);
   compiled = true;
-  resize();
-  new ResizeObserver(resize).observe(stage);
+  new ResizeObserver(() => resize()).observe(stage);
   canvas.addEventListener("pointerdown", stopEntrance);
   function stopEntrance() {
     if (!stage.closest("[data-flying]") && flight) {

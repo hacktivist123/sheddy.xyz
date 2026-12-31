@@ -17,6 +17,7 @@ if (posters.length) {
   let visible = false;
   let paused = !motionOK() || saveData();
   let muted = true;
+  const screen = get(".screen");
   const video = () => posters[active].querySelector("video")!;
 
   function update() {
@@ -98,9 +99,12 @@ if (posters.length) {
           .map((n) => String(n).padStart(2, "0"))
           .join(" / ");
       }
-      if (!visible)
-        get(".screen").scrollIntoView({
-          block: "center",
+      const audio = posters[active].querySelector<HTMLElement>(".audio")!;
+      const { top, bottom } = audio.getBoundingClientRect();
+      const viewport = document.documentElement.clientHeight;
+      if (!paused && (!visible || top < 0 || bottom > viewport))
+        screen.scrollIntoView({
+          block: screen.clientHeight > viewport ? "start" : "center",
           behavior: motionOK() ? "smooth" : "instant",
         });
       sync();
@@ -119,7 +123,7 @@ if (posters.length) {
       sync();
     },
     { threshold: [0, 0.25] },
-  ).observe(get(".screen"));
+  ).observe(screen);
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("pagehide", () => video().pause());
   window.addEventListener("pageshow", sync);

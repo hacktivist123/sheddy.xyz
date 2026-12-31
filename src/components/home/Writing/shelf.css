@@ -14,6 +14,7 @@
   border-radius: 0 0 5px 5px;
 }
 .volumes-row {
+  content-visibility: auto;
   display: flex;
   align-items: end;
   gap: 3px;

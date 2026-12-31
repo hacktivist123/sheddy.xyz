@@ -80,7 +80,7 @@ const items = [
 <div class="desk-dock" role="group" aria-label="Desk views">
   {[["desk","Whole desk"],...items].map(([file,name])=>
     <button data-object={file} data-name={name} data-piece={equipment.findIndex(item=>item[1]===name)} aria-label={name}>
-      <img src={`/uses/${file === "pod" || file === "mac" ? "dock/" : ""}${file}.webp`} draggable="false" alt=""/>
+      <img src={`/uses/${file === "desk" || file === "pod" || file === "mac" ? "dock/" : ""}${file}.webp`} draggable="false" alt=""/>
 
     </button>
   )}

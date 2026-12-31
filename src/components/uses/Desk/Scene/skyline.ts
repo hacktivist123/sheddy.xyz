@@ -1,6 +1,12 @@
 // A fictional waterfront. The view is drawn locally, without any location data.
+function surface() {
+  return typeof document === "undefined"
+    ? new OffscreenCanvas(1, 1)
+    : document.createElement("canvas");
+}
+
 export function skyline(day: boolean) {
-  const c = document.createElement("canvas");
+  const c = surface();
   c.width = 4096;
   c.height = 2560;
   const g = c.getContext("2d")!;
@@ -56,11 +62,11 @@ export function skyline(day: boolean) {
   if (!day) halo(2700, 235, 830, "#ee5ab798");
   if (!day) halo(1910, 419, 360, "#479dff88");
   // Layer stretched noise at several scales for low, broken cloud.
-  const cloud = document.createElement("canvas");
+  const cloud = surface();
   cloud.width = 1024;
   cloud.height = 234;
   const ctx = cloud.getContext("2d")!,
-    noise = document.createElement("canvas");
+    noise = surface();
   for (let f = 0; f < 7; f++) {
     noise.width = 17 * 2 ** f;
     noise.height = 7 * 2 ** f;
@@ -174,7 +180,7 @@ export function skyline(day: boolean) {
   );
   // Read from one snapshot. Drawing the canvas onto itself can force the
   // browser to copy the entire waterfront for every two-pixel ripple.
-  const reflection = document.createElement("canvas");
+  const reflection = surface();
   reflection.width = c.width;
   reflection.height = 660;
   reflection.getContext("2d")!.drawImage(c, 0, 0);

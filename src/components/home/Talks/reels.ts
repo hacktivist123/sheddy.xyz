@@ -165,7 +165,7 @@ export function createReels(stage: HTMLElement) {
       }
     }
     let measuredWidth = -1;
-    function resize() {
+    function resize(initial = false) {
       const w = roll.clientWidth;
       measuredWidth = w;
       phone = w <= 560;
@@ -177,7 +177,7 @@ export function createReels(stage: HTMLElement) {
       height = Math.round(width * (phone ? 1.58 : 1.48));
       stride = phone ? width * 1.04 : (w - width * sideScale) / 2;
       roll.style.height = height + "px";
-      paint();
+      if (!initial) paint();
     }
     function buttons() {
       toggle.innerHTML = paused ? play : pause;
@@ -380,8 +380,7 @@ export function createReels(stage: HTMLElement) {
         resize();
       });
     });
-    resize();
-    buttons();
+    resize(true);
     settle();
     ro.observe(roll);
     io.observe(roll);

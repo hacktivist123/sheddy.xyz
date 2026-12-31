@@ -364,8 +364,11 @@ export function postcard() {
     sync();
   }, 30000);
 
-  q("#back").onclick = () =>
+  q("#back").onclick = (event) => {
+    if (event.detail === 0)
+      document.querySelector<HTMLElement>(".skip-link")?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: rm.matches ? "instant" : "smooth" });
+  };
 
   const dlg = q<HTMLDialogElement>("#compose"),
     form = q<HTMLFormElement>("#note"),

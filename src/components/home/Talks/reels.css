@@ -40,6 +40,8 @@
     color: var(--muted);
   }
   .reel-window {
+    /* The carousel sets its own height, so offscreen cards can skip layout. */
+    content-visibility: auto;
     position: relative;
     overflow: hidden;
     isolation: isolate;
