@@ -4,7 +4,7 @@
   container: gallery / inline-size;
   letter-spacing: -0.025em;
   button,
-  a {
+  :where(#moving-posters) a {
     font: inherit;
     color: inherit;
     letter-spacing: inherit;
@@ -14,7 +14,7 @@
     padding: 0;
   }
   button:focus-visible,
-  a:focus-visible {
+  :where(#moving-posters) a:focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 2px;
   }
@@ -28,13 +28,12 @@
   header {
     padding: 0 0 clamp(28px, 3.5vw, 52px);
   }
-  header a { color: var(--action); font-size: var(--action-size); }
   #name,
   .tag,
   .slot small {
     font:
-      var(--meta-size)/1.35 var(--mono);
-    letter-spacing: 0.015em;
+      500 var(--meta-size)/1.35 var(--sans);
+    letter-spacing: normal;
   }
   #name {
     margin-bottom: 16px;
@@ -106,8 +105,7 @@
   }
   .word {
     font:
-      italic 23cqw/0.96 "Instrument Serif",
-      serif;
+      italic 23cqw/0.96 var(--serif);
     letter-spacing: -0.035em;
   }
   .slot h2 {
@@ -198,11 +196,6 @@
   }
   .actions button:active {
     transform: scale(0.95);
-  }
-  header a:hover {
-    color: var(--link-hover);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
   .preview-progress {
     position: absolute;

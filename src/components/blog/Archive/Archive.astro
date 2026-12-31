@@ -3,7 +3,7 @@ import { arrow } from "@/components/shared/arrow";
 import ArchiveSearch from "@/components/shared/ArchiveSearch.astro";
 import { getCollection, render } from "astro:content";
 import Jacket from "../Jacket.astro";
-import { notes, inks, subject } from "@/data/book";
+import { inks, subject } from "@/data/book";
 import ArchiveEntry from "./ArchiveEntry.astro";
 import "./archive.css";
 
@@ -83,10 +83,10 @@ const extra = [...tags.values()].filter(t=>!primary.some(name=>name===t)).sort((
     <button id="order">Newest first <Fragment set:html={arrow("down")} /></button>
   </div>
   <div class="entries" data-page-size={pageSize}>
-    {archive.slice(0, pageSize).map((post,i)=><ArchiveEntry post={post} index={i} note={notes[post.id]} />)}
+    {archive.slice(0, pageSize).map((post,i)=><ArchiveEntry post={post} index={i} />)}
   </div>
   <template id="later-posts">
-    {later.map((post,i)=><ArchiveEntry post={post} index={i+pageSize} note={notes[post.id]} />)}
+    {later.map((post,i)=><ArchiveEntry post={post} index={i+pageSize} />)}
   </template>
   <noscript>
     {later.map(post=><article><div class="entry"><a href={post.href}><h2>{post.data.title}</h2></a></div></article>)}

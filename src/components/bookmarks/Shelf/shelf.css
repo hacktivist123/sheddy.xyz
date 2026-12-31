@@ -24,7 +24,7 @@
   overflow-wrap: anywhere;
 }
 .bookmarks i {
-  font: italic 1.15em/1 var(--serif);
+  font: italic 1.02em/1 var(--serif);
   letter-spacing: -0.025em;
 }
 .bookmarks :is(button, select, .find) {
@@ -60,8 +60,8 @@
   opacity: 1;
 }
 .bookmarks :is(small, kbd, time) {
-  font: var(--meta-size)/1.4 var(--mono);
-  letter-spacing: 0.03em;
+  font: 500 var(--meta-size)/1.4 var(--sans);
+  letter-spacing: normal;
   color: var(--muted);
 }
 #folders {

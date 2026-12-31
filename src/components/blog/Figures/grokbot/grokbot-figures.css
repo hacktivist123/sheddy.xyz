@@ -57,9 +57,10 @@
 .gbf-count,
 .gbf-seg-label,
 .gbf-cap-num {
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
+	font-weight: 500;
 	font-size: 0.68rem;
-	letter-spacing: 0.08em;
+	letter-spacing: normal;
 	text-transform: uppercase;
 	font-variant-numeric: tabular-nums;
 	color: var(--gbf-muted);
@@ -126,14 +127,16 @@
 	stroke: none;
 }
 .gbf svg .gbf-mono {
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
+	font-weight: 500;
 	font-size: 13.5px;
-	letter-spacing: 0.08em;
+	letter-spacing: normal;
 	text-transform: uppercase;
 	fill: var(--gbf-muted);
 }
 .gbf svg .gbf-mono-sm {
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
+	font-weight: 500;
 	font-size: 13.5px;
 	fill: var(--gbf-muted);
 }
@@ -332,10 +335,10 @@
 	stroke-dasharray: 2 2.5;
 }
 .gbf-seal text {
-	font-family: var(--font-mono) !important;
+	font-family: var(--font-sans) !important;
 	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
+	font-weight: 500;
+	letter-spacing: normal;
 	text-transform: uppercase;
 	fill: var(--gbf-signal) !important;
 }
@@ -592,9 +595,9 @@
 	transition: fill 360ms var(--gbf-ease);
 }
 .gbf-pill text {
-	font-family: var(--font-mono) !important;
+	font-family: var(--font-sans) !important;
 	font-weight: 500;
-	letter-spacing: 0.04em;
+	letter-spacing: normal;
 }
 .gbf-pill[data-on="true"] rect {
 	fill: var(--gbf-signal-soft);

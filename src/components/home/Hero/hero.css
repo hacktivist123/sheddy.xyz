@@ -1,12 +1,5 @@
 /* Keep the full shared faces as fallback for characters outside the home subsets. */
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-display: swap;
-  src: url(/home/fonts/instrument-serif-home.woff2);
-  unicode-range: U+0020,U+002E,U+0043-0045,U+0048-0049,U+0061-007A;
-}
-@font-face {
   font-family: Caveat;
   font-display: swap;
   src: url(/home/fonts/caveat-home.woff2);
@@ -49,7 +42,7 @@ body { --edge: clamp(22px, 3vw, 48px); }
 }
 h1 {
   font:
-    400 min(8.1cqw, 124px)/1.28 Geist, var(--sans);
+    400 min(8.1cqw, 124px)/1.28 var(--sans);
   letter-spacing: -0.045em;
   margin: 0;
   cursor: text;
@@ -64,9 +57,7 @@ h1 > .line {
 }
 h1 em.line {
   font:
-    italic 1.13em/1.07 "Instrument Serif",
-    Georgia,
-    serif;
+    italic 1.02em/1.07 var(--serif);
   letter-spacing: -0.024em;
   min-height: 1.12em;
 }
@@ -105,12 +96,6 @@ h1 em.line {
   right: 0;
   width: 0.79em;
   height: 0.79em;
-}
-@font-face {
-  font-family: Geist;
-  src: url(/home/fonts/geist-latin-wght-normal.woff2) format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
 }
 .key .motion, .book .motion {
   width: 1.2em;

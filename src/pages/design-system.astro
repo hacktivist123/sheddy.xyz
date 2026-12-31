@@ -19,7 +19,6 @@ const formats = ["Books", "Index", "Shelf"];
   <meta charset="utf-8" />
   <ThemeHead />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex" />
   <PortfolioMeta card="design-system" title="Design system · Sheddy"
     description="Explore the colours, type, layouts and interactions behind Shedrack Akintayo’s portfolio. Switch themes, copy colours and try the components." />
   <link rel="icon" href="/favicon.svg" />
@@ -46,11 +45,12 @@ const formats = ["Books", "Index", "Shelf"];
   </section>
   <section id="part1">
     <SectionHeading id="type">Type <em>in context.</em></SectionHeading>
+    <div class="sample"><span class="metadata">Switzer　 /　 Home intro</span><strong class="hero-type">Hi, I’m Sheddy.</strong></div>
     <div class="sample"><span class="metadata">Switzer　 /　 Section</span><strong>Selected <em>work.</em></strong></div>
-    <div class="sample"><span class="metadata">Instrument Serif　 /　 Italic</span><em>and write about them.</em></div>
+    <div class="sample"><span class="metadata">Newsreader　 /　 Italic</span><em>and write about them.</em></div>
     <div class="sample"><span class="metadata">Switzer　 /　 Title</span><b>Building AI Agents That Refuse to Guess</b></div>
     <div class="sample"><span class="metadata">Caveat　 /　 Margin note</span><span class="margin-note">When to stop and ask</span></div>
-    <div class="sample"><span class="metadata">Geist Mono　 /　 Metadata</span><time class="metadata" datetime="2026-07-30">30 Jul 2026</time></div>
+    <div class="sample"><span class="metadata">Switzer Medium　 /　 Metadata</span><time class="metadata" datetime="2026-07-30">30 Jul 2026</time></div>
     <div class="sample"><span class="metadata">Switzer　 /　 Action</span><a href="/blog" class="action-link">All posts</a></div>
   </section>
   <section id="part2">
@@ -59,7 +59,7 @@ const formats = ["Books", "Index", "Shelf"];
     <div class="scale">
       {["space-xs","space-sm","space-md","space-lg","space-xl","target"].map(token=><div><i style={"width:var(--"+token+")"}></i><code>--{token}</code><span class="metadata"></span></div>)}
     </div>
-    <p>Use a dark rule to start a section and a light rule between related items. Give interactive controls a 44px target. Let a long article sit in a narrower column than a gallery.</p>
+    <p>On the homepage, 84 to 156 pixels of space separate sections. In lists, a light rule separates related items. Give interactive controls a 44px target. Let a long article sit in a narrower column than a gallery.</p>
   </section>
   <section id="part3">
     <SectionHeading id="patterns">Same writing, <em>three ways.</em></SectionHeading>
@@ -83,7 +83,8 @@ const formats = ["Books", "Index", "Shelf"];
       <dt>Page transitions</dt><dd>Follow a link and a thin ink line traces the change of page. With reduced motion on, the page changes immediately.</dd>
       <dt>Reading aloud</dt><dd>On <a class="action-link" href="/blog/building-pullbase-concurrency-with-go">an article</a>, press play to hear the narration. The highlighted words follow the voice, and you can change the speed without losing your place.</dd>
       <dt>First contact</dt><dd>Hover over Writing in the header or focus it with Tab. Ink draws in 240 ms. On a phone, Index puts the same notes beside the links.</dd>
-      <dt>Discovery</dt><dd>The <a href="/" class="action-link">sentence hero</a> waits 200 ms before revealing a hint. Keyboard focus skips the wait. A tap opens the object directly.</dd>
+      <dt>Discovery</dt><dd>The <a href="/" class="action-link">sentence hero</a> keeps the words still as the photos, cube and books move. Click, tap or press Enter to open them.</dd>
+      <dt>Selected work</dt><dd>Swipe or use the arrows to browse projects. Each card links directly to its project. The title below links to the centered project.</dd>
       <dt>Sound</dt><dd>Sound starts off. The key clacks and the book turns a page. Browsing project cards stays silent. Keep every action clear with the speaker muted.</dd>
       <dt>Motion</dt><dd>Keep the anchor still while the object moves. Honour reduced motion and give dragging a button or keyboard alternative. Play video only while visible.</dd>
       <dt>Room to experiment</dt><dd>Start with the task. The writing shelf shows how long each piece takes to read. The talk posters let you preview a recording before opening it. Try the idea with real content and keep it if the page becomes easier to use or more memorable.</dd>
@@ -125,7 +126,7 @@ const formats = ["Books", "Index", "Shelf"];
 <style>
 .opening{padding:var(--page-top) 0 clamp(44px,7cqw,108px)}
 h1{font:500 var(--page-heading)/1 var(--sans);letter-spacing:-.056em;margin:0 0 24px}
-em{font:italic 1.14em/1 var(--serif);letter-spacing:-.03em}
+em{font:italic 1.02em/1 var(--serif);letter-spacing:-.03em}
 p,dd{font:clamp(17px,1.8cqw,22px)/1.5 var(--sans);letter-spacing:-.025em;color:var(--muted);max-width:60ch}
 .opening p{margin:24px 0;max-width:39ch}
 .opening nav,.switch{display:flex;gap:0 22px;justify-content:center;flex-wrap:wrap;margin-top:24px}
@@ -138,6 +139,7 @@ section :global(.portfolio-heading){flex-wrap:wrap}
 strong,b,dt{font-weight:480;letter-spacing:-.035em}
 .sample,dl{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:16px}
 .sample{border-top:1px solid var(--line);padding:24px 0}
+.sample .hero-type{font-family:var(--sans);font-weight:400;letter-spacing:-.045em}
 .sample strong,.sample>em{font-size:var(--section-size);line-height:1.1;letter-spacing:-.055em}
 .sample b{font-size:var(--title-size);line-height:1.14}
 .sample a{justify-self:start}

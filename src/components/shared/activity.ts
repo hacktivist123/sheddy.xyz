@@ -17,12 +17,12 @@ function recordPage() {
   send("view", source === location.hostname ? "" : source);
   if (page === "/" || page === "/work") {
     function project(event: MouseEvent) {
-      if (event.button > 1 || !(event.target instanceof Element)) return;
+      if (event.defaultPrevented || event.button > 1 || !(event.target instanceof Element)) return;
       const name = event.target.closest<HTMLAnchorElement>("a[data-project-name]")?.dataset.projectName;
       if (name) send("project", name);
     }
-    document.addEventListener("click", project, true);
-    document.addEventListener("auxclick", project, true);
+    document.addEventListener("click", project);
+    document.addEventListener("auxclick", project);
   }
 
   const prose = document.querySelector<HTMLElement>("article .prose");

@@ -1,6 +1,5 @@
 #selected {
   container-type: inline-size;
-  font-family: Geist, var(--sans);
   color: var(--ink);
   padding-block: clamp(32px, 5vw, 76px) var(--home-section-gap);
 }
@@ -18,24 +17,18 @@
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
-#selected .sw-heading,
+#selected .sw-heading {
+  padding: 0;
+}
 #selected .sw-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-#selected h2 {
-  font:
-    420 var(--section-size)/1.18 Geist,
-    sans-serif;
-  letter-spacing: -0.055em;
-  margin: 0;
-}
-#selected em {font-style: normal; color: var(--action);}
 #selected small {
   font:
-    var(--meta-size)/1.3 var(--mono);
-  letter-spacing: 0.045em;
+    500 var(--meta-size)/1.3 var(--sans);
+  letter-spacing: normal;
 }
 #selected .sw-fan {
   --cw: max(198px, 20vw);
@@ -69,7 +62,7 @@
     0 2px 3px #1c1c181a,
     0 7px 20px #1c1c181a;
   will-change: transform;
-  cursor: var(--drag, grab);
+  text-decoration: none;
   touch-action: pan-y pinch-zoom;
 }
 #selected .sw-fan:active,
@@ -78,10 +71,6 @@
 }
 #selected .sw-card > * {
   pointer-events: none;
-}
-#selected .sw-card:only-child,
-#selected .sw-fan:has(.sw-card:only-child) {
-  cursor: default;
 }
 #selected .sw-card strong {
   display: -webkit-box;
@@ -102,7 +91,7 @@
 }
 #selected .sw-card small {
   overflow-wrap: anywhere;
-  font-size: calc(var(--cw) * 0.04);
+  font-size: max(12px, calc(var(--cw) * 0.04));
 }
 #selected .sw-card svg {
   min-height: 0;
@@ -120,7 +109,7 @@
 #selected .sw-summary button {
   display: grid;
   place-items: center;
-  margin-top: 18px;
+  margin-top: 21px;
   width: 46px;
   height: 46px;
   flex: none;
@@ -138,15 +127,13 @@
 }
 #selected h3 {
   font:
-    470 clamp(23px, 2.1cqw, 26px)/1.2 Geist,
-    sans-serif;
+    470 clamp(23px, 2.1cqw, 26px)/1.2 var(--sans);
   letter-spacing: -0.045em;
   margin: 0;
 }
 #selected p {
   font:
-    400 clamp(16px, 1.55cqw, 18px)/1.4 Geist,
-    sans-serif;
+    400 clamp(16px, 1.55cqw, 18px)/1.4 var(--sans);
   letter-spacing: -0.02em;
   color: var(--muted);
   margin: 0;
@@ -154,14 +141,16 @@
   text-wrap: pretty;
 }
 #selected .sw-caption a {
-  color: var(--action);
-  min-height: 44px;
-  display: flex;
+  display: grid;
+  justify-self: center;
+  min-width: 0;
   align-items: center;
-  letter-spacing: -0.015em;
-  font-weight: 520;
-  text-decoration: none;
-  text-underline-offset: 4px;
+  min-height: var(--target);
+  color: var(--action);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
 }
 #selected .sw-caption:only-child {
   margin-inline: auto;
@@ -256,7 +245,8 @@
   transform: scale(0.9);
 }
 #selected .sw-caption {
-  min-height: 138px;
+  min-height: 104px;
+  align-content: start;
 }
 #selected .sw-card:focus-visible {
   outline-offset: -5px;

@@ -67,7 +67,7 @@ function changed(id: number) {
       : id === coffee
         ? "Make coffee"
         : piece(id)
-          ? "Inspect object"
+          ? "Inspect device"
           : "Whole desk";
   action.onclick = () => (piece(id) ? open(id) : show(-1));
 }
@@ -168,12 +168,6 @@ for (const button of root.querySelectorAll<HTMLButtonElement>(
     center();
   };
 }
-const hint = root.querySelector<HTMLElement>(".heading small")!;
-for (const event of ["pointerdown", "keydown", "wheel"])
-  root.addEventListener(event, () => (hint.style.visibility = "hidden"), {
-    once: true,
-    passive: true,
-  });
 changed(-1);
 import("./Scene/scene")
   .then(({ mountScene }) =>

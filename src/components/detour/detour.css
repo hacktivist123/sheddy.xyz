@@ -68,7 +68,7 @@
     font-variant-numeric: tabular-nums;
   }
   i {
-    font: italic 1.14em/0.98 var(--serif);
+    font: italic 1.02em/0.98 var(--serif);
     letter-spacing: -0.035em;
   }
   p {
@@ -77,8 +77,8 @@
     margin: 18px 0 0;
   }
   small {
-    font: var(--meta-size) var(--mono);
-    letter-spacing: 0.05em;
+    font: 500 var(--meta-size) var(--sans);
+    letter-spacing: normal;
     color: var(--muted);
   }
   .links {

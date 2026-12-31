@@ -130,16 +130,14 @@ dialog:has(.roll) #close {
 }
 .rr-caption {
   font:
-    italic clamp(23px, 4.4cqw, 44px)/1.12 "Instrument Serif",
-    Georgia,
-    serif;
+    italic clamp(23px, 4.4cqw, 44px)/1.12 var(--serif);
   letter-spacing: -0.02em;
 }
 .rr-count,
 .rr-tip {
   font:
-    var(--meta-size)/1.4 var(--mono);
-  letter-spacing: 0.055em;
+    500 var(--meta-size)/1.4 var(--sans);
+  letter-spacing: normal;
 }
 .rr-count {
   display: block;

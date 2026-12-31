@@ -4,13 +4,13 @@ import sharp from "sharp";
 
 const cover = readFileSync("src/assets/field-guide.png");
 function loadFont(name: string) {
-  const font = create(readFileSync(`public/home/fonts/${name}.woff2`));
+  const font = create(readFileSync(`public/${name}.woff2`));
   if (font.isCollection) throw new Error(`Expected a single font: ${name}`);
   return font;
 }
 
-const sans = loadFont("switzer");
-const italic = loadFont("instrument-serif-latin-400-italic");
+const sans = loadFont("home/fonts/switzer");
+const italic = loadFont("fonts/newsreader-latin-400-italic");
 const column = 550;
 const height = 350;
 

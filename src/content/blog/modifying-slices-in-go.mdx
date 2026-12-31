@@ -17,7 +17,7 @@ When you pass a variable to a function, it is always passed by value, meaning a 
 
 consider the following example:
 
-```Go
+```go
 package main
 
 import "fmt"
@@ -34,7 +34,7 @@ func testPointer(a string) {
 
 If you run the above code, it will return `a: string` because the variable cannot be changed. However, if you want to modify the variable, you need to pass `a` as a pointer in the new function by adding the `*` symbol before the variable type and name in the function declaration. Additionally, you need to also use the `&` symbol to pass the address of the variable, not just the variable itself.
 
-```Go
+```go
 package main
 
 import "fmt"

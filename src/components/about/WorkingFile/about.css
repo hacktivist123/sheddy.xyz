@@ -24,12 +24,12 @@ body.composing {
   font-size: min(4.85cqw, 54px);
 }
 .about i {
-  font: italic 1.13em/1.06 var(--serif);
+  font: italic 1.02em/1.06 var(--serif);
   letter-spacing: -0.027em;
 }
 .about .metadata {
-  font: var(--meta-size)/1.45 var(--mono);
-  letter-spacing: 0.04em;
+  font: 500 var(--meta-size)/1.45 var(--sans);
+  letter-spacing: normal;
   color: var(--muted);
 }
 .about a,

@@ -44,14 +44,14 @@ export function notebook(root: HTMLElement) {
       .np .np-main{background:var(--action);color:white;padding:10px 17px;border-radius:30px}
       .np button:active{opacity:.7}
       .np button:not(.np-main):hover,.np a:hover{color:var(--action)}
-      .np small{font:var(--meta-size)/1.6 var(--mono);color:var(--muted);letter-spacing:.04em}
+      .np small{font:500 var(--meta-size)/1.6 var(--sans);color:var(--muted);letter-spacing:normal}
       .np .np-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:15px}
       .np .np-sheet{position:relative;padding:25px 19px;background:#fffcf2;color:#25261f;border:1px solid #e8e1cf;border-radius:3px 12px 5px 3px;box-shadow:0 3px 0 -1px #efe9d5,0 6px 0 -2px #ded9c7}
       .np .np-sheet small{color:#676554}
       .np .np-sheet:before{content:'';position:absolute;top:-1px;right:25px;width:17px;height:30px;background:#3651ac;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
       .np .np-note{background:linear-gradient(90deg,transparent 25px,#d8a6a4 25px 26px,transparent 26px),repeating-linear-gradient(#fffdf6 0 35px,#dce4f4 35px 36px);padding:16px 18px 20px 40px}
       .np .np-note blockquote{margin:22px 0 20px;color:#2a4997;font:clamp(25px,5vw,31px)/36px Caveat,cursive;letter-spacing:0}
-      .np .np-title{font:italic clamp(32px,6vw,43px)/1.08 'Instrument Serif',serif;letter-spacing:-.018em;margin:16px 0}
+      .np .np-title{font:italic clamp(32px,6vw,43px)/1.08 var(--serif);letter-spacing:-.018em;margin:16px 0}
       .np .np-sheet p{margin:0}
       .np .np-pick{display:flex;align-items:center;justify-content:space-between;width:100%;border-top:1px solid var(--line);padding:14px 0;gap:12px;text-align:left}
       .np .np-pick small{display:block;margin-bottom:4px}

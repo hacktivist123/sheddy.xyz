@@ -13,19 +13,19 @@ export function initSelected(root: HTMLElement) {
   const icon = workbenchPrints();
   const controls = projects
     .map(
-      ([name, tag, , , stock, ink], i) =>
-        `<button type="button" class="sw-card" data-project="${i}" style="--stock:${stock};--print:${ink}">
-       <small>${number(i)} / ${tag}</small><strong>${wordParts(name).join("<wbr>")}</strong>${icon[i]}</button>`,
+      ([name, tag, , url, stock, ink], i) =>
+        `<a class="sw-card" href="${url}" target="_blank" rel="noopener" draggable="false" data-project-name="${name}" aria-label="${name}, ${tag}, ${i + 1} of ${n}, opens in a new tab" data-project="${i}" style="--stock:${stock};--print:${ink}">
+       <small>${number(i)} / ${tag}</small><strong>${wordParts(name).join("<wbr>")}</strong>${icon[i]}</a>`,
     )
     .join("");
-  root.innerHTML = `<div class="sw-heading"><h2>Selected <em>work.</em></h2>
+  root.innerHTML = `<div class="sw-heading portfolio-heading"><h2>Selected <em>work.</em></h2>
     <div class="sw-tools"><button class="sw-shuffle" aria-label="Shuffle projects"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.5-1.3 5-3.4M14 9c1.5-2 3-3 5-3h2m-4-4 4 4-4 4"/></svg> Shuffle</button><small></small></div></div>
     <div class="sw-fan" role="group" aria-label="Project cards">${controls}</div>
     <div class="sw-summary"><button type="button" aria-label="Previous project">${arrow("left")}</button>
-    <div class="sw-caption" aria-live="polite" aria-atomic="true"><h3><span></span></h3><p></p><a target="_blank" rel="noopener"></a></div>
+    <div class="sw-caption" aria-live="polite" aria-atomic="true"><h3><a target="_blank" rel="noopener"><span></span></a></h3><p></p></div>
     <button type="button" aria-label="Next project">${arrow("right")}</button></div>`;
   const fan = root.querySelector<HTMLElement>(".sw-fan")!,
-    cards = [...fan.children] as HTMLButtonElement[];
+    cards = [...fan.children] as HTMLAnchorElement[];
   const shuffle = root.querySelector<HTMLElement>(".sw-shuffle")!;
   const caption = root.querySelector<HTMLElement>(".sw-caption")!,
     visit = caption.querySelector("a")!;
@@ -54,23 +54,19 @@ export function initSelected(root: HTMLElement) {
       projects[Number(cards[i].dataset.project)];
     root.querySelector<HTMLElement>(".sw-heading small")!.textContent =
       number(i) + " / " + number(n - 1);
-    const heading = caption.querySelector("h3 span")!;
     const parts = wordParts(name);
-    heading.replaceChildren(
+    visit.setAttribute("aria-label", `${name}, opens in a new tab`);
+    visit.querySelector("span")!.replaceChildren(
       ...parts.flatMap((part, index) =>
         index ? [document.createElement("wbr"), part] : [part],
       ),
     );
     caption.querySelector("p")!.textContent = description;
-    visit.textContent = "Open " + name;
-    visit.insertAdjacentHTML(
-      "beforeend",
-      '<svg aria-hidden="true" width="18" height="18" style="margin-left:7px;vertical-align:middle;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3C7 8 7 16 12 21C17 16 17 8 12 3M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg>',
-    );
     visit.href = url;
     visit.dataset.projectName = name;
     cards.forEach((el, j) => {
-      el.setAttribute("aria-pressed", String(i === j));
+      if (i === j) el.setAttribute("aria-current", "true");
+      else el.removeAttribute("aria-current");
       el.tabIndex = i === j ? 0 : -1;
     });
     if (active !== -1 && !reduced.matches)
@@ -168,16 +164,12 @@ export function initSelected(root: HTMLElement) {
     root.querySelector(".sw-tools")?.remove();
     previous.remove();
     next.remove();
-    cards[0].disabled = true;
     return;
   }
   const stepFrom = () =>
     Math.abs(target - position) > 1.5 ? Math.round(position) : target;
   previous.onclick = () => select(stepFrom() - 1);
   next.onclick = () => select(stepFrom() + 1);
-  cards.forEach((card) => {
-    card.onclick = () => go(cards.indexOf(card));
-  });
   root.onkeydown = (e) => {
     if (
       e.altKey ||
@@ -194,13 +186,24 @@ export function initSelected(root: HTMLElement) {
           ? n - 1
           : wrap(stepFrom() + (e.key === "ArrowRight" ? 1 : -1)),
     );
-    if (e.target instanceof HTMLButtonElement && cards.includes(e.target)) {
+    if (e.target instanceof HTMLAnchorElement && cards.includes(e.target)) {
       settle();
       cards[wrap(target)].focus({ preventScroll: true });
     }
   };
+  // Pointer capture normally retargets the click to the strip. Also guard
+  // browsers that send the release click to the original link.
+  let dragged = false;
+  fan.onclick = (event) => {
+    if (dragged && event.detail > 0) event.preventDefault();
+  };
   fan.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
+    dragged = travel?.isActive() ?? false;
+    if (dragged) {
+      target = Math.round(position);
+      settle();
+    }
     drag = {
       id: e.pointerId,
       start: e.clientX,
@@ -214,7 +217,7 @@ export function initSelected(root: HTMLElement) {
     const dx = e.clientX - drag.start;
     if (!drag.moving) {
       if (Math.abs(dx) < 6) return;
-      drag.moving = true;
+      dragged = drag.moving = true;
       fan.setPointerCapture(e.pointerId);
       travel?.kill();
 
@@ -233,6 +236,7 @@ export function initSelected(root: HTMLElement) {
     fan.onpointercancel =
     fan.onlostpointercapture =
       (e) => {
+        if (e.type === "lostpointercapture" && e.target !== fan) return;
         if (e.pointerId !== drag?.id) return;
         if (drag.moving) {
           if (e.timeStamp - drag.time > 90 || e.type !== "pointerup")
@@ -241,6 +245,8 @@ export function initSelected(root: HTMLElement) {
             position + Math.max(-0.58, Math.min(0.58, velocity * 0.1));
           select(Math.round(projected));
         }
+        if (dragged && fan.contains(document.activeElement))
+          cards[wrap(target)].focus({ preventScroll: true });
         drag = null;
       };
   shuffle.onclick = () => {

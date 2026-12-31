@@ -19,7 +19,7 @@
     font-size: var(--page-heading);
   }
   i {
-    font: italic 1.13em/1 var(--serif);
+    font: italic 1.02em/1 var(--serif);
     letter-spacing: -0.027em;
   }
   header,
@@ -46,8 +46,8 @@
     text-underline-offset: 5px;
   }
   .meta {
-    font: var(--meta-size)/1.45 var(--mono);
-    letter-spacing: 0.04em;
+    font: 500 var(--meta-size)/1.45 var(--sans);
+    letter-spacing: normal;
     color: var(--muted);
   }
   .rotation {

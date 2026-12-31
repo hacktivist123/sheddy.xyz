@@ -176,16 +176,6 @@ html.dark .desk-scene {
     align-items: center;
     margin-bottom: 18px;
   }
-  .uses .heading h1 {
-    font-size: clamp(32px, 10vw, 44px);
-    white-space: nowrap;
-  }
-  .uses .heading small {
-    max-width: 115px;
-    text-align: right;
-    line-height: 1;
-    font-size: clamp(17px, 5.2vw, 22px);
-  }
   .desk-caption {
     position: relative;
     display: block;

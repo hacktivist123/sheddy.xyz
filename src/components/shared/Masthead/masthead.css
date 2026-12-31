@@ -93,8 +93,7 @@
   min-height: 76px;
   border-bottom: 1px solid var(--line);
   font:
-    italic 47px "Instrument Serif",
-    serif;
+    italic 47px var(--serif);
 }
 #site-index a span {
   transform: rotate(-5deg);

@@ -1,3 +1,5 @@
+export const trackpadNote = "I prefer a trackpad to a mouse.";
+
 export const tools = [
   [
     "Zed",
@@ -58,7 +60,7 @@ export const inventory = [
       ["FIFINE A6T", "USB microphone and boom arm"],
       ["AnkerWork C310", "4K webcam"],
       ["iTek wireless charger", "iPhone and AirPods"],
-      ["Digital clock", "Under the Samsung"],
+      ["Digital clock", "Shows your local time"],
       ["TYUTE corner lamp", "LED corner lamp"],
       ["Phone stand", "Folding stand"],
       ["Books", ""],
@@ -115,7 +117,7 @@ export const inventory = [
         "Lenovo X13 Gen 2",
         "Home server · Ubuntu Server · Intel Core i5 · 256 GB storage",
       ],
-      [6, ""],
+      [6, trackpadNote],
       [4, "Taking notes, reading and reviewing agent plans."],
     ],
   ],

@@ -1,3 +1,5 @@
+import { trackpadNote } from "@/data/uses";
+
 export const equipment = [
   [
     "Desk",
@@ -31,7 +33,7 @@ export const equipment = [
     0.15,
     0.82,
   ],
-  ["Trackpad", "Magic Trackpad", "", "MagicTrackpad", -0.26, 1.1],
+  ["Trackpad", "Magic Trackpad", trackpadNote, "MagicTrackpad", -0.26, 1.1],
   [
     "Headphones",
     "Nothing Headphone (1)",

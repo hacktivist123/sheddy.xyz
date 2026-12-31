@@ -44,7 +44,7 @@
     font-size: var(--page-heading);
   }
   i {
-    font: italic 1.15em/1.05 var(--serif);
+    font: italic 1.02em/1.05 var(--serif);
     letter-spacing: -0.03em;
   }
   small {
@@ -77,7 +77,7 @@
     font-size: var(--page-heading);
   }
   i {
-    font: italic 1.15em/1.05 var(--serif);
+    font: italic 1.02em/1.05 var(--serif);
     letter-spacing: -0.03em;
   }
   small {

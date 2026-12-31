@@ -15,8 +15,8 @@
 #analytics header a { margin-right: auto; }
 #analytics header svg { display: block; width: 94px; }
 #analytics .meta {
-  font: 12px/1.6 var(--mono);
-  letter-spacing: .045em;
+  font: 500 12px/1.6 var(--sans);
+  letter-spacing: normal;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -26,7 +26,7 @@
   margin: 56px 0 16px;
 }
 #analytics em {
-  font: italic 1.14em/1 var(--serif);
+  font: italic 1.02em/1 var(--serif);
   letter-spacing: -.025em;
 }
 #analytics h2 {

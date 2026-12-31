@@ -45,7 +45,7 @@
   }
   i,
   .initial {
-    font: italic 1.16em/1 var(--serif);
+    font: italic 1.02em/1 var(--serif);
     letter-spacing: -0.02em;
   }
   label {
@@ -69,8 +69,8 @@
   .count,
   .type {
     font:
-      var(--meta-size) var(--mono);
-    letter-spacing: 0.04em;
+      500 var(--meta-size) var(--sans);
+    letter-spacing: normal;
   }
   nav {
     border-block: 1px solid var(--rule);
@@ -250,7 +250,7 @@
   .project {
     background: #233d35;
     color: #e3edb8;
-    font: var(--meta-size) var(--mono);
+    font: 500 var(--meta-size) var(--sans);
   }
   .bar {
     width: 100%;

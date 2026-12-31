@@ -16,7 +16,7 @@
   font-size: clamp(31px, 3.8cqw, 56px);
 }
 .work i {
-  font: italic 1.15em/1 var(--serif);
+  font: italic 1.02em/1 var(--serif);
   letter-spacing: -0.027em;
 }
 .work strong {

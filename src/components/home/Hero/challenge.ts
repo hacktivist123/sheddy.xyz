@@ -14,7 +14,7 @@ export function challenge(root: HTMLElement) {
     .kp .spread{justify-content:space-between}
     .kp a{color:var(--action);text-decoration:underline;text-underline-offset:3px;font-size:14px}
     .kp .mono,.kp .screen,.kp .screen *{font:14px/1.55 var(--mono);letter-spacing:0}
-    .kp .stamp{font:var(--meta-size)/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}
+    .kp .stamp{font:500 var(--meta-size)/1.4 var(--sans);letter-spacing:normal;color:var(--muted)}
     .kp .screen{background:#1b201f;color:#f1f1e9;border-radius:15px;padding:18px;box-shadow:inset 0 0 0 1px #ffffff16;overflow-wrap:anywhere}
     .kp .screen :is(b,a){color:#bee5be}
     .kp .screen a{display:inline-block;margin-right:12px}

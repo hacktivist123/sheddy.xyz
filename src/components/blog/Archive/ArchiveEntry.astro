@@ -14,9 +14,8 @@ interface Props {
     quote?: string;
   };
   index: number;
-  note?: string;
 }
-const {post: {id, data, href, dateLabel, topics, minutes, sections, quote}, index: i, note} = Astro.props;
+const {post: {id, data, href, dateLabel, topics, minutes, sections, quote}, index: i} = Astro.props;
 
 ---
 <article data-id={id} data-year={data.date.getUTCFullYear()} data-minutes={minutes} data-date={dateLabel} data-tags={JSON.stringify(topics)}>
@@ -24,10 +23,7 @@ const {post: {id, data, href, dateLabel, topics, minutes, sections, quote}, inde
   <div class="entry">
     <a href={href}>
       <span class="book"><Jacket id={id} tag={topics[0]} title={data.title} number={i+1}/></span>
-      <div>
-        <h2>{data.title}</h2>
-        {note && <span class="note">{note}</span>}
-      </div>
+      <h2>{data.title}</h2>
       <time datetime={data.date.toISOString()}>{dateLabel.slice(0,-5)}　{minutes} min</time>
     </a>
     <button aria-expanded="false" aria-label={`Preview ${data.title}`} aria-controls={`preview-${i}`}></button>
