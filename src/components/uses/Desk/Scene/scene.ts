@@ -1,3 +1,4 @@
+import { mountClock } from "./clock";
 import { mug } from "../Viewer/model-parts";
 import { equipment as gear, group } from "./equipment";
 import { contact } from "./shadows";
@@ -319,6 +320,13 @@ export async function mountScene(
     preview(-1);
     availability(false);
   });
+  const led = meshes.find(
+    (mesh) =>
+      gear[mesh.userData.item]?.[3] === "DigitalClock" &&
+      !Array.isArray(mesh.material) &&
+      mesh.material.name === "Ice LED",
+  );
+  if (led) mountClock(canvas, led, schedule);
   resize();
   new ResizeObserver(resize).observe(stage);
   const { cancel } = bindCamera(stage, canvas, {

@@ -1,3 +1,4 @@
+import { onVisibleMinute } from "../minute";
 import { workspaceApps } from "./workspace-apps";
 import { gsap } from "gsap";
 export function mountDesktop(host: HTMLElement, openScene: () => void) {
@@ -35,13 +36,6 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
-  const local = { timeZone: "Europe/London" };
-  const clock = () =>
-    new Date().toLocaleTimeString("en-GB", {
-      ...local,
-      hour: "2-digit",
-      minute: "2-digit",
-    });
   const original =
     'package agent\n\nimport "time"\n\n// Delay before the next sync.\nconst interval = 5 * time.Second\n';
   const files: Record<string, string> = {
@@ -79,22 +73,20 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
       "</svg>"
     );
   }
-  function tick() {
-    const now = new Date();
-    $$(".tick").forEach((el) => (el.textContent = clock()));
+  function tick(now: Date) {
+    $(".tick").textContent = now.toLocaleTimeString("en-GB", {
+      hour: "numeric",
+      hour12: true,
+      minute: "2-digit",
+    });
     if ($(".date"))
       $(".date").textContent = now.toLocaleDateString("en-GB", {
-        ...local,
         weekday: "short",
         day: "numeric",
         month: "short",
       });
   }
-  tick();
-  const timer = setInterval(() => {
-    if (!host.isConnected) clearInterval(timer);
-    else if (!document.hidden) tick();
-  }, 15000);
+  onVisibleMinute(os, tick);
   const folders = ["Projects", "Talks", "Writing"];
   function desktop() {
     os.innerHTML = `<div class="bar">
@@ -106,7 +98,6 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
  <div class="files">${folders.map((n) => `<button data-folder="${n}"><img alt="" draggable="false" src="${folder}"><span>${n}</span></button>`).join("")}</div>
  <div class="dock" role="group" aria-label="Apps">${names.map((n) => `<button aria-label="${n}"><img alt="" draggable="false" src="${icons[n]}"></button>`).join("")}</div>
  <div class="popup" hidden></div>`;
-    tick();
     const popup = $(".popup");
     function dismiss() {
       popup.hidden = true;
@@ -188,7 +179,7 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
         const items: Record<string, MenuAction[]> = {
           Mac: [
             ["About This Mac", about],
-            ["Return to desk", leave],
+            ["Return to desk", openScene],
           ],
           App: [
             [
@@ -229,7 +220,7 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
           Control: [
             ["Show Desktop", showDesktop],
             ["Spotlight", spotlight],
-            ["Back to desk", leave],
+            ["Back to desk", openScene],
           ],
         };
         actions(items[b.dataset.menu!], b);
