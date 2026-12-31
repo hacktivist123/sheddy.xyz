@@ -4,12 +4,13 @@ type Camera = {
   hit(event: PointerEvent): number;
   hover(event?: PointerEvent): void;
   choose(id: number): void;
+  action(id: number): (() => void) | undefined;
 };
 
 export function bindCamera(
   stage: HTMLElement,
   canvas: HTMLCanvasElement,
-  camera: Camera
+  camera: Camera,
 ) {
   const button = (id: string) =>
     stage.querySelector<HTMLButtonElement>("[data-camera=" + id + "]")!;
@@ -40,7 +41,7 @@ export function bindCamera(
   function sync() {
     full.setAttribute(
       "aria-label",
-      expanded() ? "Exit fullscreen" : "Fullscreen"
+      expanded() ? "Exit fullscreen" : "Fullscreen",
     );
     full.setAttribute("aria-pressed", String(expanded()));
   }
@@ -53,7 +54,7 @@ export function bindCamera(
     document.documentElement.classList.remove("desk-expanded");
     modal.remove();
     sync();
-    if (!canvas.hidden) full.focus({ preventScroll: true });
+    if (!canvas.hidden && !holder.hidden) full.focus({ preventScroll: true });
   };
   document.addEventListener("fullscreenchange", sync);
   canvas.addEventListener("webglcontextlost", () => {
@@ -134,7 +135,7 @@ export function bindCamera(
     camera.rotate(
       (-2 * dx) / canvas.clientWidth,
       (1.2 * dy) / canvas.clientHeight,
-      true
+      true,
     );
   };
   canvas.onpointerup = (e) => {
@@ -152,7 +153,17 @@ export function bindCamera(
     cancel();
     tap = { x: e.clientX, y: e.clientY, at: now };
     const id = camera.hit(e);
-    if (id >= 0) timer = window.setTimeout(() => camera.choose(id), 310);
+    if (id >= 0)
+      timer = window.setTimeout(async () => {
+        if (holder.hidden) return;
+        const action = camera.action(id);
+        if (!action) return camera.choose(id);
+        // Leave the fullscreen focus boundary before focusing an object.
+        if (modal.open) modal.close();
+        if (document.fullscreenElement === stage)
+          await document.exitFullscreen();
+        action();
+      }, 310);
   };
   canvas.onpointerleave = () => camera.hover();
   canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
@@ -177,12 +188,12 @@ export function bindCamera(
       )
         e.preventDefault();
     },
-    { passive: false }
+    { passive: false },
   );
   const distance = (e: TouchEvent) =>
     Math.hypot(
       e.touches[0].clientX - e.touches[1].clientX,
-      e.touches[0].clientY - e.touches[1].clientY
+      e.touches[0].clientY - e.touches[1].clientY,
     );
   canvas.addEventListener(
     "touchstart",
@@ -193,7 +204,7 @@ export function bindCamera(
       drag = undefined;
       span = distance(e);
     },
-    { passive: false }
+    { passive: false },
   );
   canvas.addEventListener(
     "touchmove",
@@ -204,7 +215,7 @@ export function bindCamera(
       camera.zoom(span / next, true);
       span = next;
     },
-    { passive: false }
+    { passive: false },
   );
   canvas.ontouchend = canvas.ontouchcancel = () => {
     span = 0;

@@ -11,7 +11,10 @@
   overflow: hidden;
   border-radius: 18px;
   height: clamp(350px, min(60vw, 59svh), 615px);
-  background: radial-gradient(ellipse at 52% 64%, #393440, #1b1a22 72%);
+  background: radial-gradient(ellipse at 50% 35%, #faf9f5, #dedbd5);
+}
+html.dark .desk-scene {
+  background: radial-gradient(ellipse at 50% 35%, #304568, #111d31);
 }
 .desk-scene :is(canvas, img) {
   display: block;
@@ -184,7 +187,7 @@
 .desk-dock button:first-child img {
   width: 85%;
   height: 80%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 10px;
 }
 .desk-dock button[aria-pressed="true"] {

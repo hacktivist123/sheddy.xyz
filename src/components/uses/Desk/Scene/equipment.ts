@@ -151,6 +151,14 @@ export const equipment = [
     0.22,
     0.53,
   ],
+  [
+    "Coffee",
+    "Coffee mug",
+    "Double Espresso Dolce from my Nespresso Vertuo Pop.",
+    "CoffeeMug",
+    -0.4,
+    0.64,
+  ],
 ] as const;
 export function group(o: import("three").Object3D) {
   for (let n: import("three").Object3D | null = o; n; n = n.parent) {

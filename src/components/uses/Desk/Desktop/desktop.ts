@@ -61,8 +61,7 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
     "The agent checks Git every 5 seconds. We need at least 30 seconds between checks.";
   const glyph =
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1q0 5-5 5 0-4 5-5M12 7c-2 0-6-3-9 2s2 14 5 14c2 0 2-2 6-1s4 0 7-5q-6-3-1-9c-3-3-6-1-8-1"/></svg>';
-  const os = $(".desktop"),
-    still = $(".still");
+  const os = $(".desktop");
   const home = $(".return"),
     menuIcons = {
       battery:
@@ -83,12 +82,6 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
   function tick() {
     const now = new Date();
     $$(".tick").forEach((el) => (el.textContent = clock()));
-    $(".today").textContent = now.toLocaleDateString("en-GB", {
-      ...local,
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    });
     if ($(".date"))
       $(".date").textContent = now.toLocaleDateString("en-GB", {
         ...local,
@@ -295,33 +288,17 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
     dock.onpointerleave = () => magnify(-5);
     dock.addEventListener("focusout", () => magnify(-5));
   }
-  const mac = $(".mac");
   function launch(name?: string, option?: string) {
     if (!os.childElementCount) desktop();
     if (os.hidden) {
-      gsap.killTweensOf(still);
-      gsap.set(still, { clearProps: "transform" });
-      const screen = $("#wallpaper").getBoundingClientRect(),
-        area = stage.getBoundingClientRect();
-      const scale = Math.max(
-        area.width / screen.width,
-        area.height / screen.height,
-      );
-      const x =
-        (area.left + area.width / 2 - screen.left - screen.width / 2) * scale;
-      const y =
-        (area.top + area.height / 2 - screen.top - screen.height / 2) * scale;
       os.hidden = false;
-      still.inert = true;
       if (!reduce.matches) {
-        gsap.to(still, { scale, x, y, duration: 0.72, ease: "power3.inOut" });
         gsap.fromTo(
           os,
           { opacity: 0, scale: 0.96 },
           {
             opacity: 1,
             scale: 1,
-            delay: 0.33,
             duration: 0.36,
             ease: "power2.out",
             clearProps: "transform,opacity",
@@ -329,30 +306,18 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
         );
       }
       home.hidden = false;
-      if (!name) os.focus({ preventScroll: true });
+      os.focus({ preventScroll: true });
     }
     if (name) openApp(name, option);
   }
   function leave() {
-    gsap.killTweensOf([os, still]);
+    if (os.hidden) return;
+    gsap.killTweensOf(os);
     gsap.set(os, { clearProps: "transform,opacity" });
     os.hidden = true;
-    still.inert = false;
-    gsap.to(still, {
-      scale: 1,
-      x: 0,
-      y: 0,
-      clearProps: "transform",
-      duration: reduce.matches ? 0 : 0.48,
-      ease: "power3.out",
-    });
     home.hidden = true;
-    mac.focus({ preventScroll: true });
   }
-  mac.onclick = () => {
-    if (!still.hidden) launch();
-  };
-  home.onclick = leave;
+  home.onclick = openScene;
   root.addEventListener("keydown", (e) => {
     if (
       e instanceof KeyboardEvent &&
@@ -361,7 +326,7 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
       e.target instanceof Element &&
       !e.target.matches("input,textarea")
     )
-      leave();
+      openScene();
   });
   function front(w: HTMLElement) {
     w.style.zIndex = String(++z);
@@ -798,5 +763,5 @@ export function mountDesktop(host: HTMLElement, openScene: () => void) {
       icons.Trash +
       '"><h2>Trash is empty</h2></div>';
   }
-  return launch;
+  return {launch, leave};
 }

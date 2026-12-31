@@ -1,3 +1,4 @@
+import { mug } from "../Viewer/model-parts";
 import { equipment as gear, group } from "./equipment";
 import { contact } from "./shadows";
 import * as T from "three";
@@ -10,7 +11,8 @@ import { bindCamera } from "./camera";
 export async function mountScene(
   stage: HTMLElement,
   changed: (id: number) => void,
-  availability: (ready: boolean) => void
+  availability: (ready: boolean) => void,
+  action: (id: number) => (() => void) | undefined,
 ) {
   const $ = (s: string) => stage.querySelector(s) as HTMLElement;
   const canvas = $("canvas") as HTMLCanvasElement,
@@ -36,7 +38,13 @@ export async function mountScene(
   function preview(i: number, p?: T.Vector3) {
     if (hover !== i) {
       hover = i;
-      if (i >= 0) tag.textContent = gear[i][1];
+      if (i >= 0)
+        tag.textContent =
+          gear[i][3] === "MacBookOpen"
+            ? "Open my Mac"
+            : gear[i][3] === "CoffeeMug"
+              ? "Make coffee"
+              : gear[i][1];
     }
     if (i < 0) {
       stage.removeAttribute("data-peek");
@@ -61,9 +69,9 @@ export async function mountScene(
     ray.setFromCamera(
       new T.Vector2(
         (2 * (e.clientX - r.left)) / r.width - 1,
-        1 - (2 * (e.clientY - r.top)) / r.height
+        1 - (2 * (e.clientY - r.top)) / r.height,
       ),
-      cam
+      cam,
     );
     return ray.intersectObjects(meshes, false)[0];
   }
@@ -88,7 +96,7 @@ export async function mountScene(
     }))
       $("[data-camera=" + id + "]").setAttribute(
         "aria-disabled",
-        String(disabled)
+        String(disabled),
       );
   }
   function schedule() {
@@ -126,10 +134,10 @@ export async function mountScene(
             homeDistance,
             Math.max(
               (width + 0.035) / ratio,
-              size.y * Math.cos(pitch) + size.z * Math.sin(pitch) + 0.04
+              size.y * Math.cos(pitch) + size.z * Math.sin(pitch) + 0.04,
             ) *
               1.95 +
-              0.035
+              0.035,
           );
     return { yaw, pitch, zoom, x: p.x, y: p.y, z: p.z };
   }
@@ -149,7 +157,7 @@ export async function mountScene(
     const ratio = Math.min(
       Math.max(1.5, devicePixelRatio),
       2.5,
-      2560 / Math.max(w, h)
+      2560 / Math.max(w, h),
     );
     if (w === width && h === height && scale === ratio) return;
     width = w;
@@ -173,7 +181,7 @@ export async function mountScene(
       next.zoom = clamp(
         0.23,
         homeDistance,
-        (next.zoom * goal.zoom) / previous.zoom
+        (next.zoom * goal.zoom) / previous.zoom,
       );
       next.pitch = goal.pitch;
       next.yaw = goal.yaw;
@@ -208,6 +216,13 @@ export async function mountScene(
   environment();
   const desktop = new T.Box3(),
     mat = new T.Box3();
+  // The mug is modeled in centimetres. The tabletop is at y = 0 in metres.
+  const cup = mug();
+  cup.name = "CoffeeMug";
+  cup.scale.setScalar(0.01);
+  cup.position.set(-0.595, 0.047, 0.225);
+  cup.rotation.y = -2.85;
+  model.scene.add(cup);
   scene.add(model.scene);
   model.scene.updateMatrixWorld(true);
   model.scene.traverse((o) => {
@@ -289,7 +304,7 @@ export async function mountScene(
     key,
     key.target,
     rim,
-    new T.HemisphereLight(0xfffaff, 0xddcbe9, 0.19)
+    new T.HemisphereLight(0xfffaff, 0xddcbe9, 0.19),
   );
   canvas.addEventListener("webglcontextrestored", () => {
     environment();
@@ -311,7 +326,7 @@ export async function mountScene(
       const zoom = clamp(
         0.23,
         homeDistance,
-        (immediate ? state.zoom : goal.zoom) * factor
+        (immediate ? state.zoom : goal.zoom) * factor,
       );
       if (zoom === (immediate ? state.zoom : goal.zoom)) return false;
       if (immediate) {
@@ -339,7 +354,10 @@ export async function mountScene(
       preview(hit?.object.userData.item ?? -1, hit?.point);
     },
     hit: (e) => pick(e)?.object.userData.item ?? -1,
-    choose: (i) => choose(i === selected ? -1 : i),
+    action,
+    choose(i) {
+      choose(i === selected ? -1 : i);
+    },
   });
   return (id: number) => {
     cancel();

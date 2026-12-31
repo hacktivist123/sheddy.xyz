@@ -1,22 +1,18 @@
 import { musicPlayer } from "./Projection/projection";
 import { gsap } from "gsap";
 import type { DeskViewer } from "./Viewer/viewer";
-export function mountInspector(
-  host: HTMLElement,
-  launch: (name: string, option?: string) => void,
-) {
+export function mountInspector(host: HTMLElement, backToDesk: () => void) {
   const root = host.shadowRoot!,
     $ = <E extends Element = HTMLElement>(s: string) =>
       root.querySelector<E>(s)!;
   const panel = $(".inspect"),
-    still = $(".still"),
     canvas = $<HTMLCanvasElement>("canvas"),
     poster = $<HTMLImageElement>(".poster"),
     back = $(".back"),
     status = $(".rotation span");
   let studio: Promise<typeof import("./Viewer/viewer")> | undefined,
     instance: DeskViewer,
-    current: HTMLElement | null,
+    current: { object: string } | null,
     drag: [number, number] | null,
     frame: number,
     dx = 0,
@@ -72,20 +68,16 @@ export function mountInspector(
     gsap.killTweensOf(poster);
     poster.style.transform = "";
     player.close();
-    const button = current;
     current = null;
     panel.hidden = true;
-    still.hidden = false;
-
-    button.focus({ preventScroll: true });
   }
 
-  async function inspect(
-    button: HTMLElement,
-    data: DOMStringMap = button.dataset,
-  ) {
-    if (!$(".desktop").hidden) $(".return").click();
-    const start = button.getBoundingClientRect();
+  async function inspect(data: {
+    object: string;
+    name: string;
+    detail?: string;
+  }) {
+    close();
     canvas.setAttribute(
       "aria-label",
       data.object === "cup"
@@ -94,9 +86,8 @@ export function mountInspector(
           ? "HomePod mini. Use arrows to rotate or Enter to play music."
           : "Drag or use the arrow keys to rotate the model",
     );
-    current = button;
+    current = data;
     panel.hidden = false;
-    still.hidden = true;
     const { object, name = "", detail } = data;
     poster.src = "/uses/" + object + ".webp";
     poster.hidden = false;
@@ -106,41 +97,21 @@ export function mountInspector(
     $(".touch-cap").hidden = true;
     panel.classList.remove("fallback");
     status.textContent = "Loading model…";
-    if (!reduced.matches) {
-      const end = poster.getBoundingClientRect();
-      gsap.fromTo(
-        poster,
-        {
-          x: start.x + start.width / 2 - end.x - end.width / 2,
-          y: start.y + start.height / 2 - end.y - end.height / 2,
-          scale: start.width / Math.min(end.width, end.height),
-        },
-        {
-          scale: 1,
-          x: 0,
-          y: 0,
-          duration: 0.32,
-          overwrite: true,
-          ease: "power3.out",
-          clearProps: "transform",
-        },
-      );
-    }
     back.focus({ preventScroll: true });
     try {
       studio ??= import("./Viewer/viewer");
       const model = await studio;
       if (!model.isObjectName(object)) throw new Error("Unknown desk object");
-      if (current !== button) return;
+      if (current !== data) return;
       instance ??= model.viewer(canvas);
       await instance.show(object);
-      if (current !== button) return;
+      if (current !== data) return;
       canvas.style.opacity = "1";
       poster.hidden = true;
       status.textContent = name + " · Drag to rotate";
       if (object === "station") stationReady();
     } catch (error) {
-      if (current !== button) return;
+      if (current !== data) return;
       $(".touch-cap").hidden = object !== "pod";
       panel.classList.add("fallback");
       status.textContent = name + " · " + detail;
@@ -165,7 +136,7 @@ export function mountInspector(
   }
   async function activate() {
     if (busy || !current) return;
-    if (current.dataset.object === "pod") return player.activate();
+    if (current.object === "pod") return player.activate();
     if (panel.classList.contains("station")) {
       lock();
       brew.hidden = true;
@@ -180,7 +151,7 @@ export function mountInspector(
             await instance.show("cup");
             if (!current) return;
             panel.classList.remove("brewing", "station");
-            current = $(".cup");
+            current = { object: "cup" };
             busy = false;
             canvas.setAttribute(
               "aria-label",
@@ -191,7 +162,7 @@ export function mountInspector(
           reduced.matches ? 450 : 1250,
         );
       });
-    } else if (current.dataset.object === "cup") {
+    } else if (current.object === "cup") {
       lock();
       status.textContent = "Vertuo Pop";
       await instance.show("station");
@@ -200,15 +171,15 @@ export function mountInspector(
   }
   brew.onclick = activate;
   $(".touch-cap").onclick = player.activate;
-  back.onclick = close;
+  back.onclick = backToDesk;
   root.addEventListener("keydown", (e) => {
     if (!(e instanceof KeyboardEvent)) return;
     if (panel.hidden) return;
     if (e.key === "Escape")
-      return player.visible() ? player.close(true) : close();
+      return player.visible() ? player.close(true) : backToDesk();
     if (
       e.target === canvas &&
-      ["pod", "cup", "station"].includes(current?.dataset.object ?? "") &&
+      ["pod", "cup", "station"].includes(current?.object ?? "") &&
       poster.hidden &&
       ["Enter", " "].includes(e.key)
     ) {
@@ -235,7 +206,7 @@ export function mountInspector(
     canvas.setPointerCapture(e.pointerId);
     drag = [e.clientX, e.clientY];
     tapping =
-      ["pod", "cup", "station"].includes(current?.dataset.object ?? "") &&
+      ["pod", "cup", "station"].includes(current?.object ?? "") &&
       poster.hidden &&
       instance?.onTop(...drag);
   };
@@ -263,45 +234,5 @@ export function mountInspector(
   canvas.onlostpointercapture = () => (drag = null);
   $<HTMLButtonElement>(".rotation button").onclick = () => step(Math.PI / 6);
   $(".rotation button:last-child").onclick = () => step(-Math.PI / 6);
-  for (const button of root.querySelectorAll<HTMLElement>(".object")) {
-    if (button.dataset.object === "mac") {
-      let start: [number, number] | null;
-      button.onpointerdown = (e) => {
-        if (!e.isPrimary || e.button !== 0) return;
-        start = [e.clientX, e.clientY];
-        button.setPointerCapture(e.pointerId);
-      };
-      button.onpointercancel = () => (start = null);
-      button.onpointerup = (e) => {
-        if (
-          start &&
-          Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10
-        )
-          inspect(button);
-        start = null;
-      };
-      button.onkeydown = (e) => {
-        if (e.key === "Enter" && e.shiftKey) {
-          e.preventDefault();
-          inspect(button);
-        }
-      };
-    } else button.onclick = () => inspect(button);
-  }
-  return (name: string, trigger: HTMLElement) => {
-    if (!panel.hidden) close();
-    const object = [...root.querySelectorAll<HTMLElement>(".object")].find(
-      (b) => b.dataset.name === name,
-    );
-    if (name === "Nespresso Vertuo Pop" || name === "Double Espresso Dolce") {
-      const id = name === "Nespresso Vertuo Pop" ? "station" : "capsule";
-      trigger.dataset.object = id;
-      inspect(trigger, {
-        object: id,
-        name,
-        detail: id === "station" ? "Liquorice Black" : "Vertuo",
-      });
-    } else if (object) inspect(object);
-    else launch(name);
-  };
+  return { inspect, close };
 }

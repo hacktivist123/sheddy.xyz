@@ -20,8 +20,6 @@ if (expand) {
   details.forEach((el) => (el.ontoggle = sync));
 }
 const host = root.querySelector<HTMLElement>("#desk-space")!;
-const shadow = host.shadowRoot!;
-const inside = (s: string) => shadow.querySelector<HTMLElement>(s)!;
 const model = root.querySelector<HTMLElement>("#desk-model")!;
 const stage = model.querySelector<HTMLElement>(".desk-scene")!;
 const canvas = stage.querySelector("canvas")!;
@@ -30,120 +28,84 @@ const pieces = [...tray.querySelectorAll("button")];
 const locate = [...root.querySelectorAll<HTMLButtonElement>("[data-locate]")];
 const caption = root.querySelector<HTMLElement>(".desk-caption")!;
 const action = caption.querySelector("button")!;
-const inspector = inside(".inspect"),
-  desktop = inside(".desktop");
-const select = mountInspector(
-  host,
-  mountDesktop(host, () => show(-1))
-);
+const desktop = mountDesktop(host, () => show(-1));
+const inspector = mountInspector(host, () => show(-1));
 let current = -1,
   failed = false;
 let camera: ((id: number) => void) | undefined;
-
 const piece = (id: number) =>
   pieces.find((b) => Number(b.dataset.piece) === id);
-function update(
-  id: number,
-  title: string,
-  note: string,
-  label: string,
-  run: () => void
-) {
+const coffee = equipment.findIndex((row) => row[3] === "CoffeeMug");
+const mac = equipment.findIndex((row) => row[3] === "MacBookOpen");
+
+function highlight(id: number) {
   for (const b of pieces)
     b.setAttribute("aria-pressed", String(Number(b.dataset.piece) === id));
   for (const b of locate)
     b.classList.toggle(
       "active",
-      !model.hidden && Number(b.dataset.locate) === id
+      !model.hidden && Number(b.dataset.locate) === id,
     );
-  caption.querySelector("strong")!.textContent = title;
-  caption.querySelector("p")!.textContent = note;
-  action.textContent = label;
-  action.onclick = run;
 }
-function leaveScene() {
-  model.hidden = true;
-  host.hidden = false;
-}
-function closeObjects() {
-  if (!desktop.hidden) inside(".return").click();
-  if (!inspector.hidden) inside(".back").click();
-}
-function inspect(id: number) {
-  leaveScene();
-  closeObjects();
-  if (id === -3) inside(".mac").focus({ preventScroll: true });
-  else {
-    const name = piece(id)!.getAttribute("aria-label")!;
-    const button = inside('.object[data-name="' + name + '"]');
-    button.click();
-    if (!inspector.hidden) inside(".back").focus({ preventScroll: true });
-  }
-  syncObjects();
-}
-function syncObjects() {
-  if (!model.hidden) return;
-  const title = !desktop.hidden
-    ? "MacBook Air"
-    : inspector.hidden
-    ? "Desk objects"
-    : inspector.getAttribute("aria-label")!;
-  const id = Number(
-    pieces.find((b) => b.getAttribute("aria-label") === title)?.dataset.piece ??
-      -3
-  );
-  const target = failed || id < 0 ? -1 : id;
-  update(
-    id,
-    title,
-    "",
-    target >= 0 ? "Find on desk" : failed ? "Desk overview" : "3D desk",
-    () => show(target)
-  );
-}
-const observer = new MutationObserver(syncObjects);
-for (const part of [inspector, desktop])
-  observer.observe(part, {
-    attributes: true,
-    attributeFilter: ["hidden", "aria-label"],
-  });
 function changed(id: number) {
   if (model.hidden) return;
   current = id;
-  const entry = equipment[id],
-    standalone = id >= 0 && piece(id);
-  const label =
-    id < 0
-      ? "See objects"
-      : standalone
-      ? entry[1] === "MacBook Air"
-        ? "Open my Mac"
-        : "Inspect object"
-      : "Whole desk";
-  update(id, entry?.[1] ?? "The whole desk", entry?.[2] ?? "", label, () =>
-    id < 0 ? inspect(-3) : standalone ? inspect(id) : show(-1)
-  );
+  highlight(id);
+  const entry = equipment[id];
+  caption.querySelector("strong")!.textContent = entry?.[1] ?? "The whole desk";
+  caption.querySelector("p")!.textContent =
+    entry?.[2] ??
+    (failed
+      ? "3D is unavailable. You can still explore the objects below."
+      : camera
+        ? ""
+        : "Loading the desk…");
+  action.hidden = !entry;
+  action.textContent =
+    id === mac
+      ? "Open my Mac"
+      : id === coffee
+        ? "Make coffee"
+        : piece(id)
+          ? "Inspect object"
+          : "Whole desk";
+  action.onclick = () => (piece(id) ? open(id) : show(-1));
+}
+function closeDetails() {
+  inspector.close();
+  desktop.leave();
+}
+function open(id: number, app?: string) {
+  const button = piece(id)!;
+  closeDetails();
+  model.hidden = caption.hidden = true;
+  host.hidden = false;
+  highlight(id);
+  if (id === mac) desktop.launch(app);
+  else if (id === coffee) {
+    const capsule = app === "Double Espresso Dolce";
+    inspector.inspect({
+      object: capsule ? "capsule" : "station",
+      name: capsule ? app : "Nespresso Vertuo Pop",
+      detail: capsule ? "Vertuo" : "Liquorice Black",
+    });
+  } else
+    inspector.inspect({
+      object: button.dataset.object!,
+      name: button.dataset.name!,
+      detail: button.dataset.detail,
+    });
 }
 function show(id: number) {
   const focus = document.activeElement;
-  closeObjects();
+  closeDetails();
   host.hidden = true;
-  model.hidden = false;
-  current = id;
-  if (failed || !camera)
-    update(
-      id,
-      "The whole desk",
-      failed
-        ? "3D is unavailable. You can still explore the objects."
-        : "Loading the desk…",
-      "See objects",
-      () => inspect(-3)
-    );
-  else camera(id);
-  if (focus instanceof HTMLElement && tray.contains(focus))
-    focus.focus({ preventScroll: true });
-  else if (!canvas.hidden) canvas.focus({ preventScroll: true });
+  model.hidden = caption.hidden = false;
+  if (camera && !failed) camera(id);
+  else changed(id);
+  if (focus instanceof HTMLElement && tray.contains(focus)) return;
+  if (!canvas.hidden) canvas.focus({ preventScroll: true });
+  else piece(-1)?.focus({ preventScroll: true });
 }
 function availability(ready: boolean) {
   failed = !ready;
@@ -156,18 +118,15 @@ function availability(ready: boolean) {
     b.textContent = ready ? "Find on desk" : "Open object";
     b.setAttribute("aria-label", b.textContent + " · " + equipment[id][1]);
   }
-  if (!model.hidden) {
-    if (ready) camera?.(current);
-    else show(-1);
-  } else syncObjects();
+  if (model.hidden) return;
+  if (ready) camera?.(current);
+  else changed(-1);
 }
-for (const b of pieces) {
-  const id = Number(b.dataset.piece);
-  b.onclick = () =>
-    id === -2 || (id >= 0 && (failed || (!model.hidden && id === current)))
-      ? inspect(id)
-      : show(id);
+function select(id: number) {
+  if (failed && id >= 0) open(id);
+  else show(id);
 }
+for (const b of pieces) b.onclick = () => select(Number(b.dataset.piece));
 function center() {
   (model.hidden ? host : model).scrollIntoView({
     block: "center",
@@ -178,18 +137,20 @@ function center() {
 }
 for (const b of locate)
   b.onclick = () => {
-    const id = Number(b.dataset.locate);
-    if (failed) inspect(id);
-    else show(id);
+    select(Number(b.dataset.locate));
     center();
   };
 for (const button of root.querySelectorAll<HTMLButtonElement>(
-  "#inventory [data-id]"
+  "#inventory [data-id]",
 )) {
   button.onclick = () => {
-    leaveScene();
-    select(tools[Number(button.dataset.id)][0], button);
-    syncObjects();
+    const name = tools[Number(button.dataset.id)][0];
+    open(
+      name === "Nespresso Vertuo Pop" || name === "Double Espresso Dolce"
+        ? coffee
+        : mac,
+      name,
+    );
     center();
   };
 }
@@ -199,9 +160,14 @@ for (const event of ["pointerdown", "keydown", "wheel"])
     once: true,
     passive: true,
   });
-show(-1);
+changed(-1);
 import("./Scene/scene")
-  .then(({ mountScene }) => mountScene(stage, changed, availability))
+  .then(({ mountScene }) =>
+    mountScene(stage, changed, availability, (id) => {
+      if (id !== mac && id !== coffee && (id !== current || !piece(id))) return;
+      return () => open(id);
+    }),
+  )
   .then((choose) => {
     camera = choose;
     availability(true);

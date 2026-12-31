@@ -47,15 +47,6 @@ const items = [
 <template shadowrootmode="open">
 <style is:inline set:html={styles+apps}></style>
 <div class="world">
-  <div class="still">
-    {items.map(([id,name,detail])=>
-      <button class={'object '+id} data-object={id} data-name={name} data-detail={detail} aria-label={id==='mac' ? undefined : 'Inspect '+name}>
-        <img src={'/uses/'+id+'.webp'} draggable="false" alt="" />
-        {id==='mac' && <span id="wallpaper"><span class="today"></span><strong class="tick"></strong></span>}
-        <span class="tag">{id==='mac'?'Open my Mac':name}</span>
-      </button>
-    )}
-  </div>
   <div class="inspect" hidden>
     <button class="back"><Fragment set:html={arrow("back")} /> Back to desk</button>
     <img class="poster" alt=""/>
@@ -74,8 +65,8 @@ const items = [
 </div>
 
 <div class="desk-dock" role="group" aria-label="Desk views">
-  {[["desk","Whole desk"],...items].map(([file,name])=>
-    <button data-piece={file==="cup"?-2:equipment.findIndex(item=>item[1]===name)} aria-label={name}>
+  {[["desk","Whole desk"],...items].map(([file,name,detail])=>
+    <button data-object={file} data-name={name} data-detail={detail} data-piece={equipment.findIndex(item=>item[1]===name)} aria-label={name}>
       <img src={`/uses/${file}.webp`} draggable="false" alt=""/>
       <span aria-hidden="true">{name}</span>
     </button>
@@ -83,5 +74,5 @@ const items = [
 </div>
 <div class="desk-caption">
   <div aria-live="polite"><strong>The whole desk</strong><p></p></div>
-  <button>See objects</button>
+  <button hidden></button>
 </div>
