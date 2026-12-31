@@ -35,7 +35,6 @@ export function initSelected(root: HTMLElement) {
   let active = -1,
     gap = 1,
     width = 1,
-    clearance = 1,
     target = 0,
     position = 0,
     velocity = 0,
@@ -47,9 +46,8 @@ export function initSelected(root: HTMLElement) {
       time: number;
       origin: number;
       moving?: boolean;
-    } | null,
-    entered = false;
-  const spread = { value: 0 };
+    } | null;
+
   function describe(i: number) {
     if (i === active) return;
     const [name, , description, url] =
@@ -58,9 +56,11 @@ export function initSelected(root: HTMLElement) {
       number(i) + " / " + number(n - 1);
     const heading = caption.querySelector("h3 span")!;
     const parts = wordParts(name);
-    heading.replaceChildren(...parts.flatMap((part, index) =>
-      index ? [document.createElement("wbr"), part] : [part],
-    ));
+    heading.replaceChildren(
+      ...parts.flatMap((part, index) =>
+        index ? [document.createElement("wbr"), part] : [part],
+      ),
+    );
     caption.querySelector("p")!.textContent = description;
     visit.textContent = "Open " + name;
     visit.insertAdjacentHTML(
@@ -91,54 +91,17 @@ export function initSelected(root: HTMLElement) {
     cards.forEach((card, i) => {
       const d = wrap(i - position + n / 2) - n / 2,
         depth = Math.abs(d);
-      // Pass the far card behind the middle of the deck on wraparound.
-      const edge = Math.min(1, Math.max(0, depth - 2) * 2);
-      const open = spread.value;
-      const side = Math.sign(d);
-      // At the crossing the two fronts are one card width apart, so changing
-      // the layer order never cuts through either illustration.
-      const cross = depth < 1 ? Math.sin(Math.PI * depth) ** 2 : 0;
-      const separation =
-        Math.max(0, width * clearance * 1.04 - gap) * 0.5 * cross;
-      const x =
-        d * 4 * (1 - open) + (d * gap * (1 - edge) + side * separation) * open;
-      const y =
-        (depth * depth * 3.8 + depth * 2 - 24 * edge) * open +
-        depth * (1 - open) * 1.4 -
-        cross * 4.5 * open;
-      const angle = d * (2.1 * (1 - open) + 10 * open * (1 - edge));
-      const scale = 1 - depth * 0.027 - cross * (1.013 - clearance);
-      card.style.zIndex = String(Math.round((3 - depth) * 1000));
-      card.style.visibility = depth >= 2.5 ? "hidden" : "visible";
-      card.style.opacity = String(1 - Math.min(1, edge * 2.4));
-      card.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}%,0) rotate(${angle}deg) scale(${scale})`;
+      const edge = Math.min(1, Math.max(0, depth - 2.4) / 0.55);
+      const yaw = d * 8;
+      const x = d * gap * (1 + 0.003 * d * d);
+      card.style.visibility = edge === 1 ? "hidden" : "visible";
+      card.style.opacity = String(1 - edge);
+      card.style.transform = `translate(-50%,-50%) translateX(${x}px) perspective(${width * 4}px) rotateY(${yaw}deg) scale(${1 + depth * depth * 0.012})`;
     });
   }
   function resize() {
     width = cards[0].offsetWidth;
-    clearance = Math.min(1, fan.clientWidth / (2.23 * width));
-    gap = fan.clientWidth * (fan.clientWidth < 590 ? 0.202 : 0.15);
-    paint();
-  }
-  function unfold() {
-    entered = true;
-    gsap.killTweensOf(spread);
-    if (reduced.matches) {
-      spread.value = 1;
-      paint();
-      return;
-    }
-    gsap.to(spread, {
-      value: 1,
-      duration: 0.72,
-      ease: "power3.inOut",
-      onUpdate: paint,
-    });
-  }
-  function finishEntrance() {
-    entered = true;
-    gsap.killTweensOf(spread);
-    spread.value = 1;
+    gap = width + Math.max(8, width * 0.033);
     paint();
   }
   function settle() {
@@ -148,20 +111,26 @@ export function initSelected(root: HTMLElement) {
     paint();
     describe(wrap(target));
   }
-  function select(index: number) {
+  function select(index: number, shuffle = false) {
     travel?.kill();
-    gsap.killTweensOf(spread);
     target = index;
-    if (!entered) unfold();
-    else if (spread.value < 1)
-      gsap.to(spread, {
-        value: 1,
-        duration: 0.21,
-        ease: "power2.out",
-        overwrite: true,
-        onUpdate: paint,
-      });
     if (reduced.matches) return settle();
+    if (shuffle) {
+      // Roll through the same ordered strip, leaving a different card centred.
+      velocity = 0;
+      const roll = { position };
+      travel = gsap.to(roll, {
+        position: target,
+        duration: 0.92,
+        ease: "power3.inOut",
+        onUpdate() {
+          position = roll.position;
+          paint();
+        },
+        onComplete: settle,
+      });
+      return;
+    }
     const start = position,
       distance = target - start;
     const speed = Math.min(30, 14 + Math.abs(distance) * 1.9);
@@ -186,7 +155,9 @@ export function initSelected(root: HTMLElement) {
     });
   }
   function go(i: number) {
-    select(target + wrap(i - target + n / 2) - n / 2);
+    select(
+      Math.round(position) + wrap(i - Math.round(position) + n / 2) - n / 2,
+    );
   }
   if (n === 1) {
     describe(0);
@@ -197,8 +168,10 @@ export function initSelected(root: HTMLElement) {
     cards[0].disabled = true;
     return;
   }
-  previous.onclick = () => select(target - 1);
-  next.onclick = () => select(target + 1);
+  const stepFrom = () =>
+    Math.abs(target - position) > 1.5 ? Math.round(position) : target;
+  previous.onclick = () => select(stepFrom() - 1);
+  next.onclick = () => select(stepFrom() + 1);
   cards.forEach((card) => {
     card.onclick = () => go(cards.indexOf(card));
   });
@@ -216,10 +189,12 @@ export function initSelected(root: HTMLElement) {
         ? 0
         : e.key === "End"
           ? n - 1
-          : wrap(target + (e.key === "ArrowRight" ? 1 : -1)),
+          : wrap(stepFrom() + (e.key === "ArrowRight" ? 1 : -1)),
     );
-    if (e.target instanceof HTMLButtonElement && cards.includes(e.target))
+    if (e.target instanceof HTMLButtonElement && cards.includes(e.target)) {
+      settle();
       cards[wrap(target)].focus({ preventScroll: true });
+    }
   };
   fan.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
@@ -239,7 +214,7 @@ export function initSelected(root: HTMLElement) {
       drag.moving = true;
       fan.setPointerCapture(e.pointerId);
       travel?.kill();
-      finishEntrance();
+
       drag.origin = position;
     }
     const dt = e.timeStamp - drag.time;
@@ -265,60 +240,13 @@ export function initSelected(root: HTMLElement) {
         }
         drag = null;
       };
-  function deal() {
-    const front = cards[active];
-    const previousOrder = cards.slice();
-    // Reserve the lead for a different project, then shuffle the rest.
-    const lead = wrap(active + 1 + Math.floor(Math.random() * (n - 1)));
-    [cards[0], cards[lead]] = [cards[lead], cards[0]];
-    for (let i = n - 1; i > 1; i--) {
-      const j = 1 + Math.floor(Math.random() * i);
-      [cards[i], cards[j]] = [cards[j], cards[i]];
-    }
-    // A rotation alone would leave the same neighbours around each card.
-    const offset = previousOrder.indexOf(cards[0]);
-    if (
-      n > 2 &&
-      cards.every((card, i) => card === previousOrder[wrap(i + offset)])
-    ) {
-      [cards[1], cards[2]] = [cards[2], cards[1]];
-    }
-    cards.forEach((card, i) => {
-      card.querySelector("small")!.textContent =
-        number(i) + " / " + projects[Number(card.dataset.project)][1];
-    });
-    target = position = 0;
-    active = -1;
-    describe(0);
-    if (document.activeElement === front)
-      cards[0].focus({ preventScroll: true });
-    paint();
-  }
   shuffle.onclick = () => {
     drag = null;
-    settle();
-    entered = true;
-    gsap.killTweensOf(spread);
-    if (reduced.matches) return deal();
-    gsap.to(spread, {
-      value: 0,
-      duration: 0.235,
-      ease: "power2.inOut",
-      onUpdate: paint,
-      onComplete() {
-        deal();
-        gsap.to(spread, {
-          value: 1,
-          duration: 0.46,
-          ease: "power3.out",
-          onUpdate: paint,
-        });
-      },
-    });
+    const step = 1 + Math.floor(Math.random() * (n - 1));
+    select(Math.round(position) + n + step, true);
   };
   function adapt() {
     if (reduced.matches) {
-      finishEntrance();
       settle();
       gsap.set(caption, { clearProps: "transform,opacity" });
     }
@@ -329,21 +257,10 @@ export function initSelected(root: HTMLElement) {
   const observer = new ResizeObserver(resize);
   observer.observe(fan);
   reduced.addEventListener("change", adapt);
-  const entrance = new AbortController();
-  function checkEntrance() {
-    if (!entered && fan.getBoundingClientRect().top > innerHeight * 0.82) return;
-    entrance.abort();
-    if (!entered) unfold();
-  }
-  for (const event of ["scroll", "resize"]) {
-    window.addEventListener(event, checkEntrance, { passive: true, signal: entrance.signal });
-  }
-  checkEntrance();
   return () => {
-    entrance.abort();
     observer.disconnect();
     travel?.kill();
-    gsap.killTweensOf([spread, caption]);
+    gsap.killTweensOf(caption);
     reduced.removeEventListener("change", adapt);
     root.onkeydown = null;
     root.replaceChildren();

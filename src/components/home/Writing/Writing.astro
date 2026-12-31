@@ -1,22 +1,38 @@
 ---
 import SectionHeading from "@/components/shared/SectionHeading.astro";
-import BookEntry from "@/components/shared/BookEntry/BookEntry.astro";
-import { getCollection } from "astro:content";
-
-const posts = (await getCollection("blog", p => !p.data.draft)).sort((a,b) => +b.data.date - +a.data.date);
-const featured = [
-  { id: "how-i-use-grok-bot", note: "One job per bot" },
-  { id: "building-ai-agents-that-refuse-to-guess", note: "When to stop and ask" },
-  { id: "how-i-self-host-gbrain-for-multiple-coding-agents", note: "One memory, many agents" },
-];
+import Jacket from "@/components/blog/Jacket.astro";
+import { getCollection, render } from "astro:content";
+import { arrow } from "@/components/shared/arrow";
+import { notes } from "@/data/book";
+import "./shelf.css";
+const newest = (await getCollection("blog", p=>!p.data.draft)).sort((a,b)=>+b.data.date-+a.data.date).slice(0,14);
+const format = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const posts = await Promise.all(newest.map(async post=>{
+  const {remarkPluginFrontmatter}=await render(post);
+  return {...post,minutes:parseInt(remarkPluginFrontmatter.minutesRead,10)||1};
+}));
+const cloth = [["#3049a8","#fff2cd"],["#f3ebda","#243e93"],["#233970","#fff2cd"],["#20483c","#fff2cd"],["#3049a8","#fff2cd"],["#ebb15d","#492e18"],["#aac4b6","#18392e"]];
 ---
-<section id="writing" aria-labelledby="writing-title">
+{posts.length>0 && <section id="writing" aria-labelledby="writing-title">
   <SectionHeading id="writing-title">Writing<a slot="action" href="/blog">All posts</a></SectionHeading>
-  {featured.map(({id, note}, i) => {
-    const index = posts.findIndex(post => post.id === id);
-    return index >= 0 && <BookEntry post={posts[index]} number={i+1} note={note} />;
-  })}
-</section>
-<style>
-  #writing { border-top: 1px solid; container-type: inline-size; }
-</style>
+  <div class="shelf-stage">
+    <div class="volumes-row" role="group" aria-label="Recent articles">
+      {posts.map(({id,data},i)=>{
+        const [paper,ink]=cloth[i%cloth.length];
+        return <button class="volume" aria-pressed={i===0} aria-label={i===0 ? "Open article: "+data.title : data.title} tabindex={i===0?0:-1} style={{"--cloth":paper,"--letter":ink,"--rise":[96,94,100,99,98,92,96][i%7]+"%"}}>
+          <span class="binding" aria-hidden="true"><span>{data.title}</span></span>
+          <Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} />
+        </button>
+      })}
+    </div>
+  </div>
+  <div class="shelf-controls">
+    <div aria-live="polite" aria-atomic="true">{posts.map(({id,data,minutes},i)=>
+      <div class="book-info" hidden={i!==0}><a href={"/blog/"+id}>{data.title}</a>
+        {notes[id] && <p>{notes[id]}</p>}
+        <time datetime={data.date.toISOString()}>{format.format(data.date)}, {minutes} min read</time>
+      </div>)}</div>
+    {posts.length>1 && <><button aria-label="Previous article"><Fragment set:html={arrow("left")}/></button><button aria-label="Next article"><Fragment set:html={arrow("right")}/></button></>}
+  </div>
+</section>}
+<script src="./shelf.ts"></script>

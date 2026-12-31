@@ -1,9 +1,9 @@
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
 const ideas = [
-  () => import("./CameraRoll/roll").then(m => m.cameraRoll),
-  () => import("./challenge").then(m => m.challenge),
-  () => import("./notebook").then(m => m.notebook),
+  () => import("./CameraRoll/roll").then((m) => m.cameraRoll),
+  () => import("./challenge").then((m) => m.challenge),
+  () => import("./notebook").then((m) => m.notebook),
 ];
 const $ = (selector: string) => document.querySelector<HTMLElement>(selector)!;
 const stage = $("#stage"),
@@ -78,7 +78,8 @@ function hint(i: number | null) {
       cue.offsetWidth / 2,
       Math.min(rect.width - cue.offsetWidth / 2, x),
     ) + "px";
-  cue.style.top = el.closest<HTMLElement>("h1 > .line")!.offsetTop + row.offsetHeight + "px";
+  cue.style.top =
+    el.closest<HTMLElement>("h1 > .line")!.offsetTop + row.offsetHeight + "px";
   timeline.fromTo(
     words,
     { yPercent: -105, rotationX: -38, opacity: 0 },
@@ -109,23 +110,40 @@ function hover(i: number, on: boolean) {
       scale: on ? 1.25 : 1,
     });
     $(".photos .second").style.zIndex = on ? "1" : "0";
-  } else if (i === 1) {
-    move($(".block"), { y: on ? -6 : 0, rotation: on ? -3 : -8 });
-    const caret = $(".caret");
-    gsap.killTweensOf(caret);
-    if (on)
-      gsap.to(caret, {
-        opacity: 0,
-        delay: 0.15,
-        duration: 0.36,
-        repeat: -1,
-        yoyo: true,
-        ease: "steps(1)",
-      });
-    else gsap.set(caret, { opacity: 1 });
-  } else {
-    move($(".sheet"), { rotation: on ? 2 : 9, y: on ? -4 : 0 });
-    move($(".page"), { rotationY: on ? -48 : 0, skewY: on ? -5 : 0 });
+  }
+}
+let turn = 0;
+let volume = 0;
+function advance(i: number) {
+  if (!motionOK()) return;
+  if (i === 1) {
+    $(".cube").style.setProperty("--angle", (-24 - 90 * ++turn) + "deg");
+  } else if (i === 2) {
+    const books = [...stage.querySelectorAll<HTMLElement>(".volumes > span")];
+    volume = (volume + 1) % books.length;
+    books.forEach((book, j) => {
+      const open = j === volume;
+      book.toggleAttribute("data-open", open);
+      // The spine and face occupy fixed slots. Move and scale the binding only.
+      const offset = j === 0 ? 0 : j <= volume ? -0.39 : 0;
+      move(
+        book,
+        {
+          x: offset * parseFloat(getComputedStyle(book).fontSize),
+          scaleX: (open ? 0.56 : 0.17) / (j === 0 ? 0.56 : 0.17),
+          transformOrigin: "left",
+        },
+        0.28,
+      );
+      move(
+        book.querySelector("svg")!,
+        {
+          opacity: open ? 1 : 0,
+          scaleX: open ? (j === 0 ? 1 : 0.17 / 0.56) : 0.15,
+        },
+        0.23,
+      );
+    });
   }
 }
 function openIdea(i: number, trigger: HTMLElement) {
@@ -137,14 +155,17 @@ function openIdea(i: number, trigger: HTMLElement) {
   pending.setAttribute("role", "status");
   pending.textContent = "Loading…";
   content.replaceChildren(pending);
-  ideas[i]().then(mount => {
-    // Closing or switching objects invalidates this particular request.
-    if (!dialog.open || !pending.isConnected) return;
-    pending.remove();
-    cleanup = mount(content);
-  }, () => {
-    pending.textContent = "Couldn’t load this. Close and try again.";
-  });
+  ideas[i]().then(
+    (mount) => {
+      // Closing or switching objects invalidates this particular request.
+      if (!dialog.open || !pending.isConnected) return;
+      pending.remove();
+      cleanup = mount(content);
+    },
+    () => {
+      pending.textContent = "Couldn’t load this. Close and try again.";
+    },
+  );
   dialog.scrollTop = 0;
   const rect = trigger.getBoundingClientRect();
   const offset = rect.top + rect.height / 2 - innerHeight / 2;
@@ -193,8 +214,12 @@ function setup() {
     button.addEventListener("focus", preload, { once: true });
     button.onpointerenter = (e) => {
       if (e.pointerType === "touch") return;
+      advance(i);
       clearTimeout(timer);
-      timer = setTimeout(() => { preload(); reveal(i); }, 200);
+      timer = setTimeout(() => {
+        preload();
+        reveal(i);
+      }, 200);
     };
     button.onpointerleave = (e) => {
       if (e.pointerType === "touch") return;
@@ -207,7 +232,8 @@ function setup() {
     button.onblur = () => {
       if (active === i) clear();
     };
-    button.onpointerdown = () => {
+    button.onpointerdown = (event) => {
+      if (event.pointerType === "touch") advance(i);
       if (motionOK()) move(motion, { scale: 0.93, y: 4 }, 0.07);
     };
     button.onpointerup =

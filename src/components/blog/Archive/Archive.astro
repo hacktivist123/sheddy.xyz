@@ -2,21 +2,11 @@
 import { arrow } from "@/components/shared/arrow";
 import ArchiveSearch from "@/components/shared/ArchiveSearch.astro";
 import { getCollection, render } from "astro:content";
-import Cover from "../Cover.astro";
-import { coverStyle, inks, subject } from "@/data/book";
+import Jacket from "../Jacket.astro";
+import { notes, inks, subject } from "@/data/book";
 import ArchiveEntry from "./ArchiveEntry.astro";
 import "./archive.css";
 
-const notes: Record<string,string> = {
-  "how-i-use-grok-bot":"One job per bot",
-  "building-ai-agents-that-refuse-to-guess":"When to stop and ask",
-  "how-i-self-host-gbrain-for-multiple-coding-agents":"One shared memory",
-  "building-a-simple-mcp-sandbox-for-poke":"A safer place to test",
-  "best-practices-for-writing-agent-skills":"Small skills that travel",
-  "moving-codex-app-history":"Taking context with me",
-  "how-i-run-openclaw-behind-traefik-and-tailscale-in-my-homelab":"Behind the proxy",
-  "how-i-actually-work-with-ai-opencode-antigravity-codex":"My daily setup"
-};
 const posts = (await getCollection("blog", p=>!p.data.draft)).sort((a,b)=>+b.data.date - +a.data.date);
 const primary = Object.keys(inks) as (keyof typeof inks)[];
 const tags = new Map<string,string>(primary.map(t=>[t.toLowerCase(),t]));
@@ -66,9 +56,9 @@ const extra = [...tags.values()].filter(t=>!primary.some(name=>name===t)).sort((
         </button>
       })}
     </div>
-    <a class="feature" href={latest.href}>
-      <div class="face" style={coverStyle(latest.topics[0])}><small>{latest.dateLabel}</small><strong>{latest.data.title}</strong><div class="print"><Cover id={latest.id} tag={latest.topics[0]}/></div></div>
-      <small class="duration">Latest / {latest.minutes} min</small>
+    <a class="feature" aria-describedby="feature-duration" aria-label={latest.data.title} href={latest.href}>
+      <div class="face"><Jacket id={latest.id} tag={latest.topics[0]} title={latest.data.title} number={1} /></div>
+      <small class="duration" id="feature-duration"><span>{latest.dateLabel} · </span>Latest / {latest.minutes} min</small>
     </a>
     <p><span class="shelf-guide">Each spine is one post. </span><span class="scroll-guide">Scroll the shelf. </span>Color shows the topic. Width shows reading time.</p>
   </div>}

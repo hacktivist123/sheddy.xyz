@@ -12,7 +12,7 @@
 @supports (animation-timeline: view()) and (animation-range: entry 90%) {
   @media (prefers-reduced-motion: no-preference) and ((max-width: 768px) or (pointer: coarse)) {
     /* Keep the timeline separate from the animation shorthand for Chrome. */
-    #stage h1, #writing .essay .book, #moving-posters, #rotation .sleeve {
+    #stage h1, #writing .shelf-stage, #moving-posters, #rotation .sleeve {
       animation-fill-mode: both;
       animation-timing-function: linear;
       animation-timeline: view(block);
@@ -22,13 +22,7 @@
       animation-range: exit 0% exit 100%;
     }
 
-    #writing .essay .book {
-      animation-name: home-cover;
-      animation-range: entry 0% cover 32%;
-    }
-    #writing .essay:nth-of-type(even) .book { --angle: 10deg; }
-
-    #moving-posters, #rotation .sleeve {
+    #writing .shelf-stage, #moving-posters, #rotation .sleeve {
       animation-name: home-rise;
       animation-range: entry 0% cover 33%;
     }
@@ -61,10 +55,6 @@
 
     @keyframes home-exit {
       to { translate: 0 -36px; opacity: 0.4; }
-    }
-    @keyframes home-cover {
-      from { translate: 0 40px; rotate: var(--angle, -10deg); }
-      to { translate: 0 0; rotate: 0deg; }
     }
     @keyframes home-rise {
       from { translate: 0 54px; scale: 0.94; opacity: 0.68; }

@@ -1,0 +1,31 @@
+---
+import Cover from "./Cover.astro";
+import { coverStyle, subject } from "@/data/book";
+interface Props {id:string; tag?:string; title:string; number:number}
+const {id,tag,title,number}=Astro.props;
+---
+<span class="jacket" style={coverStyle(tag)} aria-hidden="true">
+  <small><span>{subject(tag)}</span><span>{String(number).padStart(2,"0")}</span></small>
+  <span class="print"><Cover id={id} tag={tag}/></span>
+  <strong>{title}</strong>
+</span>
+<style>
+.jacket {
+  position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  width:100%;height:100%;container-type:inline-size;
+  padding:10% 8% 12% 15%;isolation:isolate;
+  border-radius:2px 6px 6px 2px;
+  box-shadow:inset 1px 2px 2px #fff4, inset -1px -2px 2px #10131f30,0 -3px #efe7d5,0 4px 8px #191b1921;
+}
+.jacket:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#0004,transparent 3%,#ffffff29 6%,#0002 9%,transparent 11%),
+    repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,#00000007 0 1px,transparent 1px 3px);
+}
+.jacket small{display:flex;justify-content:space-between;gap:6px;font:500 clamp(9px,6cqw,14px)/1.2 var(--sans)}
+.jacket strong{font:500 clamp(12px,10cqw,26px)/1.13 var(--sans);letter-spacing:-.038em;text-wrap:balance;overflow-wrap:anywhere}
+.print{display:grid;place-items:center;min-height:0;padding:6% 0}
+.print :global(.cover){height:100%;width:80%;min-height:0;aspect-ratio:auto;box-shadow:none}
+.print :global(svg){width:100%;height:100%;min-height:0}
+</style>

@@ -39,3 +39,15 @@ export function coverStyle(tag?: string) {
     color: group === "AI" || group === "Go" ? "#fff2cd" : "#1c342e",
   };
 }
+
+export const notes: Record<string, string> = {
+  "how-i-use-grok-bot": "One job per bot",
+  "building-ai-agents-that-refuse-to-guess": "When to stop and ask",
+  "how-i-self-host-gbrain-for-multiple-coding-agents": "One shared memory",
+  "building-a-simple-mcp-sandbox-for-poke": "A safer place to test",
+  "best-practices-for-writing-agent-skills": "Small skills that travel",
+  "moving-codex-app-history": "Taking context with me",
+  "how-i-run-openclaw-behind-traefik-and-tailscale-in-my-homelab":
+    "Behind the proxy",
+  "how-i-actually-work-with-ai-opencode-antigravity-codex": "My daily setup",
+};

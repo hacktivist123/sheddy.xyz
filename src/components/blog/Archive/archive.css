@@ -112,49 +112,13 @@ body.composing {
   flex-direction: column;
   gap: 13px;
 }
-.face {
-  height: var(--height);
-  padding: 8%;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  border-radius: 2px 5px 5px 2px;
-  box-shadow:
-    inset 5px 0 #1112,
-    0 3px 4px #18291a33;
-}
-.face small {
-  font: clamp(10px, 1cqw, 13px) var(--mono);
-}
-.face strong {
-  font: 500 clamp(14px, 1.5cqw, 20px)/1.14 var(--sans);
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.print {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.print .cover {
-  height: 100%;
-  min-height: 0;
-  aspect-ratio: auto;
-  box-shadow: none;
-}
-.print .cover svg {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  max-width: 90%;
-}
-
+.face {height:var(--height);transform-origin:left center;}
+.feature {perspective:800px}
+.book {position:relative;aspect-ratio:3/4}
+.book .jacket {position:absolute;inset:0}
+.entry .book .jacket :is(strong,small) {display:none}
+.book .jacket .print {grid-row:1/-1}
+.entry > a:focus-visible .book, .open .entry .book {transform:translateY(-4px) rotate(-4deg) scale(1.18)}
 .duration {
   font: var(--meta-size) var(--mono);
   color: var(--muted);
@@ -454,7 +418,7 @@ body.composing {
   }
   @media (hover: hover) {
     article:not(.open) .entry > a:hover .book {
-      transform: translateY(-4px) rotate(-4deg);
+      transform: translateY(-4px) rotate(-4deg) scale(1.18);
     }
   }
 }

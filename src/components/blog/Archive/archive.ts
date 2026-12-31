@@ -261,16 +261,14 @@ function selectSpine(spine: HTMLButtonElement) {
   spine.tabIndex = 0;
   spine.setAttribute("aria-pressed", "true");
   const row = rows.find((item) => item.dataset.id === spine.dataset.post)!;
-  const cover = row.querySelector<HTMLElement>(".cover")!;
+  const jacket = row.querySelector<HTMLElement>(".jacket")!;
   const face = find(".face");
-  face.style.background = cover.style.background;
-  face.style.color = cover.style.color;
-  find(".face small").textContent = row.dataset.date!;
-  find(".face strong").textContent = row.querySelector("h2")!.textContent;
-  find(".print").replaceChildren(cover.cloneNode(true));
+  face.replaceChildren(jacket.cloneNode(true));
+  feature.setAttribute("aria-label", row.querySelector("h2")!.textContent!);
+  if (motionOK()) gsap.fromTo(face, {y: 6, rotationY:-14}, {y:0, rotationY:0, duration:.26, ease:"power3.out", overwrite:true});
   feature.href = row.querySelector("a")!.href;
   find(".duration").textContent =
-    (spine === spines.at(-1) ? "Latest / " : "") + row.dataset.minutes + " min";
+    row.dataset.date + " · " + (spine === spines.at(-1) ? "Latest / " : "") + row.dataset.minutes + " min";
 }
 let pinned = false;
 spines.forEach((spine, i) => {

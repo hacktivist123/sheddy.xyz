@@ -1,5 +1,6 @@
 #selected {
   container-type: inline-size;
+  font-family: Geist, var(--sans);
   color: var(--ink);
   border-top: 1px solid currentColor;
   padding: 26px 0 52px;
@@ -26,27 +27,22 @@
 }
 #selected h2 {
   font:
-    420 clamp(36px, 5.8cqw, 64px)/1.18 Switzer,
+    420 clamp(28px, 4.2cqw, 48px)/1.18 Geist,
     sans-serif;
   letter-spacing: -0.055em;
   margin: 0;
 }
-#selected em {
-  font:
-    italic 1.16em/1 "Instrument Serif",
-    Georgia,
-    serif;
-  letter-spacing: -0.03em;
-}
+#selected em {font-style: normal; color: var(--action);}
 #selected small {
   font:
     var(--meta-size)/1.3 var(--mono);
   letter-spacing: 0.045em;
 }
 #selected .sw-fan {
-  --cw: clamp(198px, 26cqw, 287px);
+  margin-inline: calc(-1 * var(--gutter));
+  --cw: clamp(198px, 23cqw, 310px);
   position: relative;
-  height: calc(var(--cw) * 1.84);
+  height: calc(var(--cw) * 1.66);
   isolation: isolate;
   overflow: clip;
   touch-action: pan-y pinch-zoom;
@@ -58,7 +54,7 @@
   position: absolute;
   width: var(--cw);
   left: 50%;
-  top: 42%;
+  top: 50%;
   aspect-ratio: 0.79;
   overflow: hidden;
   display: flex;
@@ -117,7 +113,7 @@
   filter: drop-shadow(1px 5px 5px #1516131e);
 }
 #selected .sw-summary {
-  max-width: 620px;
+  max-width: 570px;
   margin: 0 auto;
   gap: 12px;
   text-align: center;
@@ -143,14 +139,14 @@
 }
 #selected h3 {
   font:
-    470 clamp(23px, 3.5cqw, 38px)/1.2 Switzer,
+    470 clamp(23px, 2.5cqw, 30px)/1.2 Geist,
     sans-serif;
   letter-spacing: -0.045em;
   margin: 0;
 }
 #selected p {
   font:
-    400 clamp(16px, 1.8cqw, 19px)/1.4 Switzer,
+    400 clamp(16px, 1.8cqw, 19px)/1.4 Geist,
     sans-serif;
   letter-spacing: -0.02em;
   color: var(--muted);
@@ -224,6 +220,10 @@
 }
 #selected .sw-shuffle {
   font-size: 14px;
+  padding: 0 16px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
   color: var(--action);
   height: 44px;
   letter-spacing: -0.01em;

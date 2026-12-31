@@ -19,29 +19,6 @@ export function scrollEffects(setTramReady: (ready: boolean) => void, mobile: bo
       },
     });
 
-    for (const row of document.querySelectorAll(".essay")) {
-      // Transform a parent-independent CSS property so hovering a cover
-      // can still lift and straighten it mid-scroll.
-      gsap.fromTo(
-        row.querySelector(".book"),
-        {
-          "--offset": "32px",
-          "--tilt": row.matches(":nth-of-type(even)") ? "9deg" : "-9deg",
-        },
-        {
-          "--offset": "0px",
-          "--tilt": "0deg",
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: row,
-            start: "top 98%",
-            end: "center 70%",
-            scrub: 0.2,
-          },
-        },
-      );
-    }
-
     // Use a separate transform layer from the horizontal drag gestures.
     gsap.fromTo(
       ".reel-window",

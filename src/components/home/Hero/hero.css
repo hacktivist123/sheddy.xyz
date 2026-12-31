@@ -49,8 +49,8 @@ body { --edge: clamp(22px, 3vw, 48px); }
 }
 h1 {
   font:
-    440 min(8.1cqw, 124px)/1.17 var(--sans);
-  letter-spacing: -0.051em;
+    400 min(8.1cqw, 124px)/1.28 Geist, var(--sans);
+  letter-spacing: -0.045em;
   margin: 0;
   cursor: text;
 }
@@ -106,74 +106,60 @@ h1 em.line {
   width: 0.79em;
   height: 0.79em;
 }
-.key .motion {
+@font-face {
+  font-family: Geist;
+  src: url(/home/fonts/geist-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.key .motion, .book .motion {
   width: 1.2em;
   height: 1em;
+  border-bottom: .045em ridge var(--line);
 }
-.block {
-  display: grid;
-  justify-items: center;
-  align-items: start;
-  background: linear-gradient(#3959b0, #24439c);
-  width: 100%;
-  height: 89%;
-  border-radius: 0.19em;
-  transform: rotate(-8deg);
-  box-shadow:
-    0 0.055em #182f70,
-    0 0.12em 0.12em #19245038;
-  padding-top: 0.03em;
+.cube {
+  width: .76em;
+  height: .76em;
+  transform-style: preserve-3d;
+  transform: perspective(5em) rotateX(-7deg) rotateY(var(--angle, -24deg));
 }
-.cap {
-  width: 89%;
-  height: 86%;
-  display: grid;
-  place-items: center;
-  border-radius: 0.15em;
-  box-shadow:
-    inset 0 2px 3px #ffffff77,
-    0 4px 5px #00146177;
-  background: linear-gradient(160deg, #516ecc, #3854bc);
+@media (prefers-reduced-motion: no-preference) {
+  .cube { transition: transform .46s cubic-bezier(.23,1,.32,1); }
 }
-.cap svg {
-  width: 53%;
-}
-.book .motion {
-  width: 0.84em;
-  height: 0.88em;
-  perspective: 400px;
-}
-.sheet,
-.page {
-  display: block;
-  position: relative;
-  width: 86%;
-  height: 96%;
-  border: 1px solid #c6c3b9;
-}
-.sheet {
-  transform: rotate(9deg);
-  background: repeating-linear-gradient(#fffdf8 0 8%, #b9cbe5 8% 9.5%);
-  box-shadow:
-    -2px 3px #e6e4db,
-    -3px 4px #b8b9ac,
-    0 5px 6px #22343a1c;
-}
-.page {
+.cube > * {
   position: absolute;
-  inset: -2px auto auto 1px;
-  width: 103%;
-  height: 100%;
-  background:
-    linear-gradient(90deg, transparent 16%, #df978a 16% 17%, transparent 17%),
-    repeating-linear-gradient(#fffdf8 0 8%, #bfd1e6 8% 9.5%);
-  transform-origin: left;
-  box-shadow: 1px 2px 3px #36211c15;
-}
-.page svg {
+  inset: 0;
   width: 100%;
-  display: block;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: .045em;
+  background: repeating-linear-gradient(#ffffff09 0 1px,transparent 1px 3px),linear-gradient(130deg,#526aca,#233e9d);
+  color: white;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotateY(var(--turn,0deg)) translateZ(.38em);
 }
+.cube > :nth-child(2) {--turn:90deg;background:linear-gradient(110deg,#fff7e4,#d9d1bf);color:#3049a8}
+.cube > :nth-child(3) {--turn:180deg;background:#20483c}
+.cube > :nth-child(4) {--turn:270deg;background:#b65e29}
+.cube > :last-child {transform:rotateX(90deg) translateZ(.38em);background:#ebe4d3}
+.book .motion { width:1.45em;height:.87em }
+.volumes {display:flex;align-items:end;gap:.018em;width:96%;height:100%}
+.volumes > span {
+  position:relative;
+  width:.17em;
+  border-radius:.025em;
+  box-shadow:inset 1px 0 #fff4,inset -2px 0 #0002;
+  background-image:linear-gradient(90deg,#0002,transparent 45%,#0001),repeating-linear-gradient(#fff2 0 1px,transparent 1px 3px);
+}
+.volumes > span:before {content:"";position:absolute;inset:13% 0;border-block:1px solid}
+.volumes svg {position:absolute;width:.53em;top:50%;left:50%;transform:translate(-50%,-50%) scaleX(.15);opacity:0}
+.volumes > span:first-child {width:.56em}
+.volumes > span[data-open]:before {border:0}
+.volumes > span:first-child svg {opacity:1;transform:translate(-50%,-50%)}
 /* GSAP resets inline translate during the intro. Keep cue spacing independent. */
 #stage :is(.two, .three, #noun, #ending) {
   --cue-offset: 0px;
@@ -380,7 +366,6 @@ html.dark {
     background: radial-gradient(ellipse closest-side, #1a2c49, transparent);
   }
   h1 em.line {color:#c4d9ff}
-  .block {box-shadow:0 4px 0 #14265f,0 7px 14px #060c1977}
   .credits .company[data-company="traefik"] {--brand:#97dfff}
   .credits .company[data-company="cloud-foundry"] {--brand:#f1f3fa}
   .credits .hertz img {filter:brightness(1.7)}

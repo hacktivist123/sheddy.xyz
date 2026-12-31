@@ -1,5 +1,5 @@
 ---
-import Cover from "@/components/blog/Cover.astro";
+import Jacket from "../Jacket.astro";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -23,7 +23,7 @@ const {post: {id, data, href, dateLabel, topics, minutes, sections, quote}, inde
   <div class="year" hidden></div>
   <div class="entry">
     <a href={href}>
-      <span class="book"><Cover id={id} tag={topics[0]}/></span>
+      <span class="book"><Jacket id={id} tag={topics[0]} title={data.title} number={i+1}/></span>
       <div>
         <h2>{data.title}</h2>
         {note && <span class="note">{note}</span>}
