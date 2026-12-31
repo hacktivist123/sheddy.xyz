@@ -111,6 +111,16 @@ export default defineConfig({
   ],
 
   vite: {
+    build: {
+      rolldownOptions: {
+        output: {
+          // Cache Three's shared scene primitives separately from its WebGL renderer.
+          codeSplitting: {
+            groups: [{ name: "three-core", test: /\/three\/build\/three\.core\.js$/ }],
+          },
+        },
+      },
+    },
     plugins: [
       tailwindcss(),
       {
