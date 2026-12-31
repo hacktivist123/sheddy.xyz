@@ -1452,3 +1452,20 @@ button:focus-visible {
 :host([data-night]) .glass .toggle:hover {background:#d6e5ff}
 :host([data-night]) .glass input {background:linear-gradient(90deg,#b4d2ff var(--played),#ffffff36 var(--played)) center/100% 3px no-repeat}
 :host([data-night]) .glass input::-webkit-slider-thumb {background:#b4d2ff}
+
+.desk-file {
+  position: absolute;
+  top: 50px;
+  left: 14px;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  color: white;
+  text-shadow: 0 1px 4px #000;
+  font-size: 12px;
+}
+.desk-file img {
+  border: 2px solid white;
+  border-radius: 6px;
+  object-fit: cover;
+}

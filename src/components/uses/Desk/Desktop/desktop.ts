@@ -1,6 +1,6 @@
 import { workspaceApps } from "./workspace-apps";
 import { gsap } from "gsap";
-export function mountDesktop(host: HTMLElement) {
+export function mountDesktop(host: HTMLElement, openScene: () => void) {
   const root = host.shadowRoot!;
   const stage = root.querySelector<HTMLElement>(".world")!;
   const icons = Object.fromEntries(
@@ -109,6 +109,7 @@ export function mountDesktop(host: HTMLElement) {
  <button id="front" data-menu="App">Finder</button>
  <div class="menus">${["File", "Edit", "View", "Go", "Window", "Help"].map((n) => `<button data-menu="${n}">${n}</button>`).join("")}</div>
  <div class="status">${symbol("battery")}${symbol("wifi")}<button aria-label="Spotlight">${symbol("search")}</button><button data-menu="Control" aria-label="Control Centre">${symbol("control")}</button><time><span class="date"></span>　<span class="tick"></span></time></div></div>
+ <button class="desk-file"><img alt="" width="60" height="40" src="/uses/desk.webp"/>My desk.glb</button>
  <div class="files">${folders.map((n) => `<button data-folder="${n}"><img alt="" draggable="false" src="${folder}"><span>${n}</span></button>`).join("")}</div>
  <div class="dock" role="group" aria-label="Apps">${names.map((n) => `<button aria-label="${n}"><img alt="" draggable="false" src="${icons[n]}"></button>`).join("")}</div>
  <div class="popup" hidden></div>`;
@@ -268,6 +269,7 @@ export function mountDesktop(host: HTMLElement) {
     $$<HTMLButtonElement>(".files button").forEach(
       (b) => (b.onclick = () => openApp("Finder", b.dataset.folder)),
     );
+    $(".desk-file").onclick = openScene;
     const dock = $(".dock");
     const buttons = $$("button", dock);
     buttons.forEach((btn, i) => {

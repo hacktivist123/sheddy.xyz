@@ -5,6 +5,7 @@ import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
 import Canvas from "@/layouts/Canvas.astro";
 import Postcard from "@/components/shared/Footer/Postcard.astro";
 import SetupIcon from "@/components/uses/Inventory/SetupIcon.astro";
+import {equipment} from "@/components/uses/Desk/Scene/equipment";
 import Desk from "@/components/uses/Desk/Desk.astro";
 import { tools, inventory } from "../data/uses";
 import "@/components/uses/Inventory/uses.css";
@@ -24,7 +25,7 @@ import "@/components/uses/Inventory/uses.css";
       <div class="uses">
         <div class="heading">
           <h1>On my <i>desk.</i></h1>
-          <small>What I work with</small>
+          <small>Have a look around</small>
         </div>
         <Desk />
         {inventory.length > 0 && <>
@@ -36,13 +37,16 @@ import "@/components/uses/Inventory/uses.css";
           {inventory.map(([title,summary,items])=>(
             <details>
               <summary>{title}<span>{summary}</span></summary>
-              {items.map(([id,note])=>(
+              {items.map(([id,note])=>{
+                const name=typeof id==="number" ? tools[id][0] : id
+                const target=equipment.findIndex(item=>item[1]===name)
+                return (
                 <div class="entry">
-                  <b><SetupIcon name={typeof id==="number" ? tools[id][0] : id}/><span>{typeof id==="number" ? tools[id][0] : id}</span></b>
+                  <b><SetupIcon name={name}/><span>{name}</span></b>
                   <p>{note}</p>
-                  {typeof id==="number" && <button data-id={id} aria-label={`${title === "Coffee" ? "View in 3D" : "On the desk"} · ${tools[id][0]}`}>{title==="Coffee"?"View in 3D":"On the desk"}<Fragment set:html={arrow("forward")} /></button>}
+                  {target>=0 ? <button data-locate={target} aria-label={`Find ${name} on desk`}>Find on desk</button> : typeof id==="number" && <button data-id={id} aria-label={`${title === "Coffee" ? "View in 3D" : "On the desk"} · ${tools[id][0]}`}>{title==="Coffee"?"View in 3D":"On the desk"}<Fragment set:html={arrow("forward")} /></button>}
                 </div>
-              ))}
+              )})}
               {title === "Coffee" && (
                 <p class="coffee-credit">
                   <a href="https://freesound.org/people/dhi67540/sounds/818812/">Brewing sound by dhi67540</a> ·

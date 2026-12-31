@@ -49,6 +49,24 @@ export const tools = [
 ] as const;
 export const inventory = [
   [
+    "On the desk",
+    "Displays, keyboard, microphone and more",
+    [
+      ["Samsung S27A800U", "27-inch landscape monitor"],
+      ["BenQ PD2705U", "27-inch portrait monitor"],
+      ["AULA F75 Pro", "Mechanical keyboard"],
+      ["FIFINE A6T", "USB microphone and boom arm"],
+      ["AnkerWork C310", "4K webcam"],
+      ["iTek wireless charger", "iPhone and AirPods"],
+      ["Digital clock", "Under the Samsung"],
+      ["TYUTE corner lamp", "LED corner lamp"],
+      ["Phone stand", "Folding stand"],
+      ["Books", "Behind the microphone"],
+      ["Succulent", "Beside the speaker"],
+      ["Electric desk", "Height adjustable"],
+    ],
+  ],
+  [
     "Code and terminal",
     "Zed, Rex and my shell",
     [

@@ -1,0 +1,322 @@
+.uses .heading small {
+  transform: rotate(-3deg);
+}
+.uses [hidden],
+.desk-scene [hidden] {
+  display: none !important;
+}
+.desk-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  height: clamp(350px, min(60vw, 59svh), 615px);
+  background: radial-gradient(ellipse at 52% 64%, #393440, #1b1a22 72%);
+}
+.desk-scene :is(canvas, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.desk-scene canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.desk-scene canvas:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -5px;
+}
+.desk-scene[data-peek] canvas {
+  cursor: pointer;
+}
+.desk-scene canvas:active {
+  cursor: grabbing;
+}
+.desk-expanded {
+  overflow: hidden;
+}
+.desk-fullscreen {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  background: #16161c;
+}
+.desk-fullscreen .desk-scene,
+.desk-scene:fullscreen {
+  height: 100dvh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.desk-fullscreen canvas,
+.desk-scene:fullscreen canvas {
+  touch-action: none;
+}
+.desk-scene :is([data-tag], [data-dot]) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.desk-scene[data-peek] :is([data-tag], [data-dot]) {
+  opacity: 1;
+}
+.desk-scene [data-tag] {
+  white-space: nowrap;
+  color: white;
+  background: #16161cf2;
+  border: 1px solid #fff2;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #0003;
+  font: 500 14px Switzer, sans-serif;
+  padding: 7px 12px;
+}
+.desk-scene [data-dot] {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #3156da;
+  box-shadow: 0 0 0 4px #fff4;
+}
+.desk-glass {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  isolation: isolate;
+  color: white;
+}
+.desk-glass:before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  z-index: -1;
+  border-radius: 22px;
+  border: 1px solid #ffffff38;
+  background: linear-gradient(145deg, #ffffff14, transparent), #181820bd;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 3px 12px #0003, inset 0 1px #fff1;
+}
+.desk-scene .desk-glass button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: white;
+  touch-action: manipulation;
+}
+.desk-glass button:focus-visible {
+  outline: 2px solid #b7d3ff;
+  outline-offset: -6px;
+  border-radius: 24px;
+}
+.desk-glass button[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: default;
+}
+.desk-glass [data-camera="reset"]:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 15px;
+  width: 1px;
+  background: #fff4;
+}
+.desk-glass [data-camera="full"][aria-pressed="true"] path:first-child,
+.desk-glass [data-camera="full"]:not([aria-pressed="true"]) path:last-child {
+  display: none;
+}
+.desk-glass button:after {
+  content: "";
+  position: absolute;
+  inset: 7px 4px;
+  border-radius: 20px;
+}
+.desk-glass button:active:after {
+  background: #fff3;
+}
+@media (any-pointer: coarse) {
+  .desk-scene .desk-glass button {
+    width: 44px;
+  }
+}
+.desk-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--paper) 92%, var(--ink));
+  padding: 5px;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px auto 14px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px #141a2210;
+}
+.desk-dock button {
+  position: relative;
+  width: clamp(44px, 11.5vw, 68px);
+  height: clamp(44px, 12vw, 62px);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+}
+.desk-dock img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #0a102328);
+  pointer-events: none;
+}
+.desk-dock button:first-child img {
+  width: 85%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.desk-dock button[aria-pressed="true"] {
+  background: var(--paper);
+  box-shadow: 0 2px 4px #1112, 0 0 0 1px #1111;
+}
+.desk-dock button span {
+  display: none;
+  position: absolute;
+  bottom: 115%;
+  padding: 6px 11px;
+  background: #171a20;
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  z-index: 4;
+}
+.desk-dock button:focus-visible span {
+  display: block;
+}
+@media (hover: hover) and (pointer: fine) {
+  .desk-glass button:not([aria-disabled="true"]):hover:after {
+    background: #fff2;
+  }
+  .desk-dock button:hover span {
+    display: block;
+  }
+  .desk-dock button:hover img {
+    transform: translateY(-3px);
+  }
+}
+.desk-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 24px;
+  min-height: 48px;
+}
+.desk-caption strong {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  font-weight: 550;
+}
+.desk-caption p {
+  color: var(--muted);
+  font-size: 15px;
+}
+.desk-caption button,
+.uses .entry button {
+  min-height: 44px;
+}
+.desk-caption button {
+  font-weight: 550;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.uses .entry button.active {
+  color: var(--blue);
+}
+.uses .entry b:has(> span:only-child) {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-dock img {
+    transition: transform 0.16s ease-out;
+  }
+  .desk-glass button:after,
+  .desk-scene [data-tag],
+  .desk-scene [data-dot] {
+    transition: opacity 0.14s ease, background-color 0.14s ease;
+  }
+}
+@media (max-width: 600px) {
+  .desk-scene {
+    height: auto;
+    aspect-ratio: 1.05;
+  }
+  .uses .heading {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .uses .heading h1 {
+    font-size: clamp(32px, 10vw, 44px);
+    white-space: nowrap;
+  }
+  .uses .heading small {
+    max-width: 115px;
+    text-align: right;
+    line-height: 1;
+    font-size: clamp(17px, 5.2vw, 22px);
+  }
+  .desk-caption {
+    position: relative;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .desk-caption strong {
+    display: block;
+    font-size: 18px;
+    min-height: 32px;
+    padding-right: 116px;
+  }
+  .desk-caption button {
+    position: absolute;
+    right: 0;
+    top: -9px;
+    font-size: 14px;
+  }
+  .desk-dock button:first-child span {
+    left: 0;
+  }
+  .desk-dock button:last-child span {
+    right: 0;
+  }
+  .desk-dock button:nth-child(2) span {
+    left: -26px;
+  }
+}
+@media (max-width: 380px) {
+  .desk-dock {
+    gap: 0;
+    padding: 4px;
+  }
+  .desk-dock button {
+    width: 44px;
+  }
+}
+@media (max-width: 355px) {
+  .desk-dock {
+    width: 220px;
+  }
+}

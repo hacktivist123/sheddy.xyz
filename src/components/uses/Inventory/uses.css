@@ -330,9 +330,7 @@
   @media (max-width: 840px) {
     .heading {
       margin: var(--page-top) 0 24px;
-      align-items: flex-start;
       gap: 6px;
-      flex-direction: column;
     }
     .entry {
       align-items: stretch;
