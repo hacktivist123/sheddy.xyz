@@ -35,7 +35,7 @@ const description = "I build developer tools and write about them. Selected open
     <link rel="icon" href="/favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href="/home/fonts/switzer.woff2" crossorigin />
   </head>
-  <body>
+  <body class="home">
     <Canvas>
       <div slot="intro" class="intro-copy"><Hero /></div>
       <SelectedWork />
@@ -93,3 +93,17 @@ const description = "I build developer tools and write about them. Selected open
     </script>
   </body>
 </html>
+
+<style is:global>
+  .home .canvas {
+    --home-section-gap: clamp(84px, 9.5vw, 156px);
+    --section-size: clamp(28px, 2.85vw, 44px);
+  }
+  .home #writing {
+    border-top: none;
+    padding-bottom: var(--home-section-gap);
+  }
+  .home #writing .portfolio-heading {
+    padding-block: 0 20px;
+  }
+</style>

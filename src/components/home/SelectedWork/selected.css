@@ -2,8 +2,7 @@
   container-type: inline-size;
   font-family: Geist, var(--sans);
   color: var(--ink);
-  border-top: 1px solid currentColor;
-  padding: 26px 0 52px;
+  padding-block: clamp(32px, 5vw, 76px) var(--home-section-gap);
 }
 #selected :is(button, a) {
   font: inherit;
@@ -27,7 +26,7 @@
 }
 #selected h2 {
   font:
-    420 clamp(28px, 4.2cqw, 48px)/1.18 Geist,
+    420 var(--section-size)/1.18 Geist,
     sans-serif;
   letter-spacing: -0.055em;
   margin: 0;
@@ -121,6 +120,7 @@
 #selected .sw-summary button {
   display: grid;
   place-items: center;
+  margin-top: 18px;
   width: 46px;
   height: 46px;
   flex: none;
@@ -138,19 +138,20 @@
 }
 #selected h3 {
   font:
-    470 clamp(23px, 2.5cqw, 30px)/1.2 Geist,
+    470 clamp(23px, 2.1cqw, 26px)/1.2 Geist,
     sans-serif;
   letter-spacing: -0.045em;
   margin: 0;
 }
 #selected p {
   font:
-    400 clamp(16px, 1.8cqw, 19px)/1.4 Geist,
+    400 clamp(16px, 1.55cqw, 18px)/1.4 Geist,
     sans-serif;
   letter-spacing: -0.02em;
   color: var(--muted);
   margin: 0;
-  text-wrap: balance;
+  max-width: 390px;
+  text-wrap: pretty;
 }
 #selected .sw-caption a {
   color: var(--action);
@@ -189,6 +190,7 @@
     gap: 8px;
   }
   #selected .sw-summary button {
+    margin-top: 0;
     width: 44px;
     height: 44px;
     grid-row: 1;
@@ -203,6 +205,9 @@
   #selected .sw-caption {
     grid-row: 1;
     grid-column: 1/-1;
+  }
+  #selected p {
+    text-wrap: balance;
   }
   #selected h3 {
     padding: 0 45px;
