@@ -19,7 +19,7 @@ const tags = ["#e8e4d8","#dbe4f7","#dbe8de","#ede4f7","#f3e6c7"];
   <meta charset="utf-8"/>
   <ThemeHead />
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <PortfolioMeta card="bookmarks" title={(slug && selected ? selected.title + " · " : "") + "Bookmarks · Shedrack Akintayo"} description={slug && selected ? `${selected.title} bookmarks from Shedrack Akintayo’s collection of saved links.` : "Links I keep coming back to, grouped by topic."} />
+  <PortfolioMeta card="bookmarks" title={(slug && selected ? selected.title + " · " : "") + "Bookmarks · Shedrack Akintayo"} description={slug && selected ? [selected.title, ...selected.links.slice(0,2).map(item => item.title)].join(" · ") : "Links I keep coming back to, grouped by topic."} />
   <link rel="icon" href="/favicon.svg"/>
 </head>
 <body>

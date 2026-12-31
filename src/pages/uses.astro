@@ -43,7 +43,7 @@ import "@/components/uses/Inventory/uses.css";
                 return (
                 <div class="entry">
                   <b><SetupIcon name={name}/><span>{name}</span></b>
-                  <p>{note}</p>
+                  {note && <p>{note}</p>}
                   {target>=0 ? <button data-locate={target} aria-label={`Find ${name} on desk`}>Find on desk</button> : typeof id==="number" && <button data-id={id} aria-label={`${title === "Coffee" ? "View in 3D" : "On the desk"} · ${tools[id][0]}`}>{title==="Coffee"?"View in 3D":"On the desk"}<Fragment set:html={arrow("forward")} /></button>}
                 </div>
               )})}

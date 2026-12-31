@@ -1,17 +1,20 @@
 ---
 import { arrow } from "@/components/shared/arrow";
+import CameraControls from "./CameraControls.astro";
+import controls from "./Scene/controls.css?inline";
+import "./Scene/controls.css";
 import Projection from "./Projection/Projection.astro";
 import apps from "./Desktop/workspace-apps.css?inline";
 import styles from "./Desktop/desktop.css?inline";
 import {equipment} from "./Scene/equipment"
 import "./Scene/scene.css"
 const items = [
-  ["mac", "MacBook Air", "Midnight"],
-  ["pad", "reMarkable 2", "Notes and reading"],
-  ["pod", "HomePod mini", "Blue"],
-  ["phones", "Nothing Headphone (1)", "White"],
-  ["track", "Magic Trackpad", "White"],
-  ["cup", "Coffee mug", "Ceramic"],
+  ["mac", "MacBook Air"],
+  ["pad", "reMarkable 2"],
+  ["pod", "HomePod mini"],
+  ["phones", "Nothing Headphone (1)"],
+  ["track", "Magic Trackpad"],
+  ["cup", "Coffee mug"],
 ];
 ---
 <div id="desk-model">
@@ -19,20 +22,7 @@ const items = [
     <img class="desk-poster" src="/uses/desk.webp" alt="My white desk with two monitors and a charcoal and pink keyboard" fetchpriority="high" />
     <canvas tabindex="0" hidden aria-label="Explore my desk. Drag or use arrow keys to rotate, pinch or use plus and minus to zoom, double-tap or press Home to reset."></canvas>
     <span data-dot aria-hidden="true"></span><span data-tag aria-hidden="true"></span>
-    <div class="desk-glass" role="group" aria-label="Camera controls" hidden>
-      {[
-         ["less","Zoom out","M5 12h14"],
-         ["more","Zoom in","M5 12h14M12 5v14"],
-         ["reset","Reset view","M4 4v6h6M4 10a8 8 0 1 1 1 7"],
-         ["full","Fullscreen","M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"]
-       ].map(([key,label,path])=>
-        <button data-camera={key} aria-label={label}>
-          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
-            <path d={path}/>
-            {key==="full"&&<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>}
-          </svg>
-        </button>)}
-    </div>
+    <CameraControls />
   </div>
 </div>
 <div id="desk-space" hidden>
@@ -45,7 +35,7 @@ const items = [
   })();
 </script>
 <template shadowrootmode="open">
-<style is:inline set:html={styles+apps}></style>
+<style is:inline set:html={styles+apps+controls}></style>
 <div class="world">
   <div class="inspect" hidden>
     <button class="back"><Fragment set:html={arrow("back")} /> Back to desk</button>
@@ -54,9 +44,8 @@ const items = [
     <button class="touch-cap" hidden aria-label="Toggle music"></button>
     <Projection />
     <button class="brew" hidden><img src="/uses/capsule.webp" width="32" height="32" alt=""/>Double Espresso Dolce</button>
-    <div class="rotation">
-      <button aria-label="Rotate left"><Fragment set:html={arrow("counterclockwise")} /></button><span role="status">Drag to rotate</span><button aria-label="Rotate right"><Fragment set:html={arrow("clockwise")} /></button>
-    </div>
+    <CameraControls />
+    <span class="model-status" role="status"></span>
   </div>
   <div class="desktop" tabindex="-1" hidden role="region" aria-label="Simulated Mac desktop"></div>
 </div>
@@ -65,8 +54,8 @@ const items = [
 </div>
 
 <div class="desk-dock" role="group" aria-label="Desk views">
-  {[["desk","Whole desk"],...items].map(([file,name,detail])=>
-    <button data-object={file} data-name={name} data-detail={detail} data-piece={equipment.findIndex(item=>item[1]===name)} aria-label={name}>
+  {[["desk","Whole desk"],...items].map(([file,name])=>
+    <button data-object={file} data-name={name} data-piece={equipment.findIndex(item=>item[1]===name)} aria-label={name}>
       <img src={`/uses/${file}.webp`} draggable="false" alt=""/>
       <span aria-hidden="true">{name}</span>
     </button>

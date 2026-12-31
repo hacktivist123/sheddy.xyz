@@ -515,7 +515,7 @@ button:focus-visible {
 .inspect {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 29% 5%, #faf9f5, #e5e3de 92%);
+  background: radial-gradient(ellipse at 50% 35%, #faf9f5, #dedbd5);
   isolation: isolate;
 }
 .inspect {
@@ -526,10 +526,10 @@ button:focus-visible {
 .inspect canvas,
 .poster {
   width: 100%;
-  height: calc(100% - 116px);
+  height: calc(100% - 64px);
   position: absolute;
   object-fit: contain;
-  touch-action: none;
+  touch-action: pan-y;
   cursor: grab;
 }
 .inspect canvas:active {
@@ -538,8 +538,7 @@ button:focus-visible {
 .inspect canvas:focus-visible {
   outline-offset: -3px;
 }
-.inspect .back,
-.rotation {
+.inspect .back {
   position: absolute;
   z-index: 1;
 }
@@ -548,23 +547,6 @@ button:focus-visible {
   left: 22px;
   min-height: 44px;
   font-weight: 550;
-}
-.rotation {
-  bottom: 10px;
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  font-size: 13px;
-}
-.rotation button {
-  width: 44px;
-  height: 44px;
-  background: #fffb;
-  border-radius: 50%;
-  font-size: 23px;
-}
-.rotation button:hover {
-  background: white;
 }
 .bar,
 .row,
@@ -586,8 +568,8 @@ button:focus-visible {
   color: #214738;
   margin-top: 6px;
 }
-:host {
-  padding-bottom: clamp(18px, 3cqw, 36px);
+.world:has(.desktop:not([hidden])) {
+  margin-bottom: clamp(18px, 3cqw, 36px);
 }
 .desktop {
   background: #29404c url("/uses/lake.webp") center/cover;
@@ -928,17 +910,24 @@ button:focus-visible {
 .desktop:focus {
   outline: none;
 }
-.fallback .rotation button,
 .fallback canvas {
   display: none;
 }
-.rotation {
+.model-status {
+  position: absolute;
+  bottom: 20px;
   text-align: center;
+  font-size: 13px;
+}
+.inspect:not(.fallback,.brewing) .desk-glass:not([hidden]) ~ .model-status {
+  clip-path: inset(50%);
 }
 .inspect {
   container-type: size;
 }
-.projecting .rotation {
+.projecting .model-status,
+:is(.projecting,.brewing) .desk-glass:not(:has([aria-pressed="true"])),
+:is(.projecting,.brewing) .desk-glass button:not([data-camera="full"]) {
   display: none;
 }
 .projecting .poster,
@@ -1204,12 +1193,6 @@ button:focus-visible {
 .brew:hover {
   background: white;
 }
-.brewing .rotation button {
-  display: none;
-}
-.brewing .rotation {
-  height: 44px;
-}
 @container (max-width:460px) {
   .brew {
     font-size: 12px;
@@ -1234,12 +1217,14 @@ button:focus-visible {
   --sheet:#172a48;
   --tint:#40598a;
 }
-:host([data-night]) .world,
 :host([data-night]) .inspect:not(.projecting) {
+  background: radial-gradient(ellipse at 50% 35%, #304568, #111d31);
+}
+:host([data-night]) .world {
   background:radial-gradient(ellipse at 48% 38%,#344f77 0%,#1b2b43 53%,#121f34);
 }
 :host([data-night]) .return {color:var(--action)}
-:host([data-night]) :is(.rotation button,.brew) {background:#253b59;color:var(--ink)}
+:host([data-night]) .brew {background:#253b59;color:var(--ink)}
 :host([data-night]) .desktop {background-image:linear-gradient(#0a173544,#060e2666),url("/uses/lake.webp")}
 :host([data-night]) :is(.bar,.dock,.popup) {
   background:#111d32d9;color:#f1f3fa;border-color:#ffffff26;

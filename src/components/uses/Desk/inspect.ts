@@ -1,3 +1,4 @@
+import { bindCamera } from "./Scene/camera";
 import { musicPlayer } from "./Projection/projection";
 import { gsap } from "gsap";
 import type { DeskViewer } from "./Viewer/viewer";
@@ -9,36 +10,19 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     canvas = $<HTMLCanvasElement>("canvas"),
     poster = $<HTMLImageElement>(".poster"),
     back = $(".back"),
-    status = $(".rotation span");
+    glass = $(".desk-glass"),
+    status = $(".model-status");
   let studio: Promise<typeof import("./Viewer/viewer")> | undefined,
     instance: DeskViewer,
-    current: { object: string } | null,
-    drag: [number, number] | null,
-    frame: number,
-    dx = 0,
-    dy = 0;
+    current: { object: string } | null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const player = musicPlayer(panel, () => instance, reduced);
   const brew = $(".brew");
   let busy = false,
     returnTimer: ReturnType<typeof setTimeout>;
-  const spin = { angle: 0 };
-  function step(distance: number) {
-    if (busy) return;
-    gsap.killTweensOf(spin);
-    if (reduced.matches) return rotate(distance, 0);
-    spin.angle = 0;
-    let previous = 0;
-    gsap.to(spin, {
-      angle: distance,
-      duration: 0.36,
-      ease: "power3.out",
-      onUpdate() {
-        rotate(spin.angle - previous, 0);
-        previous = spin.angle;
-      },
-    });
-  }
+  let frame = 0,
+    dx = 0,
+    dy = 0;
   const rotate = (x: number, y: number) => {
     dx += x;
     dy += y;
@@ -56,13 +40,14 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
   resize.observe(canvas);
   function close() {
     if (!current) return;
+    camera.exitFullscreen();
+    glass.hidden = true;
     instance?.stop();
     document.dispatchEvent(new Event("vertuo:stop"));
     clearTimeout(returnTimer);
     busy = false;
     brew.hidden = true;
     panel.classList.remove("brewing", "station");
-    gsap.killTweensOf(spin);
     cancelAnimationFrame(frame);
     frame = dx = dy = 0;
     gsap.killTweensOf(poster);
@@ -103,18 +88,28 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       const model = await studio;
       if (!model.isObjectName(object)) throw new Error("Unknown desk object");
       if (current !== data) return;
-      instance ??= model.viewer(canvas);
+      instance ??= model.viewer(canvas, (zoom) => {
+        $('[data-camera="less"]').setAttribute(
+          "aria-disabled",
+          String(zoom === 1),
+        );
+        $('[data-camera="more"]').setAttribute(
+          "aria-disabled",
+          String(zoom === 2.5),
+        );
+      });
       await instance.show(object);
       if (current !== data) return;
       canvas.style.opacity = "1";
       poster.hidden = true;
+      glass.hidden = false;
       status.textContent = name + " · Drag to rotate";
       if (object === "station") stationReady();
     } catch (error) {
       if (current !== data) return;
       $(".touch-cap").hidden = object !== "pod";
       panel.classList.add("fallback");
-      status.textContent = name + " · " + detail;
+      status.textContent = detail ? name + " · " + detail : name;
       console.warn("3D view unavailable", error);
     }
   }
@@ -130,15 +125,18 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
   }
   function lock() {
     busy = true;
-    gsap.killTweensOf(spin);
     cancelAnimationFrame(frame);
     frame = dx = dy = 0;
   }
   async function activate() {
     if (busy || !current) return;
-    if (current.object === "pod") return player.activate();
+    if (current.object === "pod") {
+      instance.reset();
+      return player.activate();
+    }
     if (panel.classList.contains("station")) {
       lock();
+      instance.reset();
       brew.hidden = true;
       panel.classList.add("brewing");
       status.textContent = "Brewing Double Espresso Dolce…";
@@ -187,52 +185,30 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       if (!e.repeat) activate();
       return;
     }
-    if (player.visible() || busy) return;
-    const directions: Record<string, [number, number]> = {
-      ArrowLeft: [0.2, 0],
-      ArrowRight: [-0.2, 0],
-      ArrowUp: [0, 0.15],
-      ArrowDown: [0, -0.15],
-    };
-    const delta = directions[e.key];
-    if (delta) {
-      e.preventDefault();
-      rotate(...delta);
-    }
   });
-  canvas.onpointerdown = (e) => {
-    if (!e.isPrimary || busy) return;
-    gsap.killTweensOf(spin);
-    canvas.setPointerCapture(e.pointerId);
-    drag = [e.clientX, e.clientY];
-    tapping =
-      ["pod", "cup", "station"].includes(current?.object ?? "") &&
-      poster.hidden &&
-      instance?.onTop(...drag);
-  };
-  let tapping = false;
-  canvas.onpointerup = (e) => {
-    if (
-      tapping &&
-      drag &&
-      Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 7 &&
-      instance.onTop(e.clientX, e.clientY)
-    )
-      activate();
-    tapping = false;
-  };
-  canvas.onpointermove = (e) => {
-    if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
-    if (tapping && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 7)
-      return;
-    tapping = false;
-    if (player.visible() || busy) return;
-    const k = 5 / Math.min(canvas.clientWidth, canvas.clientHeight);
-    rotate((drag[0] - e.clientX) * k, (e.clientY - drag[1]) * k);
-    drag = [e.clientX, e.clientY];
-  };
-  canvas.onlostpointercapture = () => (drag = null);
-  $<HTMLButtonElement>(".rotation button").onclick = () => step(Math.PI / 6);
-  $(".rotation button:last-child").onclick = () => step(-Math.PI / 6);
+  const ready = () => !busy && !player.visible() && !glass.hidden;
+  const camera = bindCamera(panel, canvas, {
+    rotate(x, y) {
+      if (ready()) rotate(x, y);
+    },
+    zoom(factor, immediate) {
+      return ready() && instance.zoom(factor, immediate || reduced.matches);
+    },
+    choose() {
+      if (!ready()) return;
+      cancelAnimationFrame(frame);
+      frame = dx = dy = 0;
+      instance.reset();
+    },
+    tap(e) {
+      if (
+        !busy &&
+        !glass.hidden &&
+        ["pod", "cup", "station"].includes(current?.object ?? "") &&
+        instance.onTop(e.clientX, e.clientY)
+      )
+        void activate();
+    },
+  });
   return { inspect, close };
 }

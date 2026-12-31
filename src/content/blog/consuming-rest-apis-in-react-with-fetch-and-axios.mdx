@@ -2,7 +2,7 @@
 title: Consuming REST APIs in React With Fetch and Axios
 draft: false
 date: '2020-06-04'
-summary: 'In this tutorial, we are going to learn about how to consume REST APIs in React using the fetch API and the Axios client. In the process, we will also build a simple react applications that is consuming an API. At the end of this tutorial, the readers would understand what a REST API is and how to consume them in React with the best practices.'
+summary: "We’ll build a React app that makes the same request with Fetch and Axios."
 tags:
   - React
   - APIS
@@ -11,20 +11,9 @@ tags:
 
 This article was originally published by myself on [Smashing Magazine](https://www.smashingmagazine.com/2020/06/rest-api-react-fetch-axios/)
 
-## Quick Summary
+We’ll build a React app that makes the same request with Fetch and Axios.
 
-In this tutorial, we are going to learn about how to consume REST APIs in React using the fetch API and the Axios client. In the process, we will also build a simple react applications that is consuming an API. At the end of this tutorial, the readers would understand what a REST API is and how to consume them in React with the best practices.
-
-## Introduction
-
-Consuming REST APIs in a React Application can be done in various ways but in this tutorial, we will be discussing how we can consume REST APIs using the most popular methods. These popular methods includes:
-
-- A Promise-Based HTTP client called Axios.
-- A browser in-built Web API called Fetch API.
-
-We will be discussing and implementing each of the above methods in-depth and show the cool features each of the methods possess.
-
-APIs are what we can use to supercharge our React applications with data. There are certain operations that can't be done on the client-side, so these operations are implemented on the server-side and then we can use APIs to consume the data on the client-side.
+There are certain operations that can't be done on the client-side, so these operations are implemented on the server-side and then we can use APIs to consume the data on the client-side.
 
 APIs consists of a set of data, that is often in JSON format with specified endpoints. When we access data from an API, we want to access specific endpoints within that API framework. We can also say that an API is a contractual agreement between two services over the shape of request and response. The code is just a byproduct. It also contains the terms of this data exchange.
 In React, there are various ways we can consume REST APIs in our applications, these ways include using the javascript inbuilt `fetch()` method and Axios which is a Promise based HTTP client for the browser and Node.js.

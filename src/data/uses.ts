@@ -61,8 +61,8 @@ export const inventory = [
       ["Digital clock", "Under the Samsung"],
       ["TYUTE corner lamp", "LED corner lamp"],
       ["Phone stand", "Folding stand"],
-      ["Books", "Behind the microphone"],
-      ["Succulent", "Beside the speaker"],
+      ["Books", ""],
+      ["Succulent", ""],
       ["Electric desk", "Height adjustable"],
     ],
   ],
@@ -81,8 +81,8 @@ export const inventory = [
     "Coding harnesses",
     "Amp and T3 Code",
     [
-      [2, "One of the two harnesses I switch between."],
-      [3, "My other coding harness."],
+      [2, "I use Amp with Grok Bot."],
+      [3, "I used T3 Code to build this portfolio."],
     ],
   ],
   [
@@ -115,7 +115,7 @@ export const inventory = [
         "Lenovo X13 Gen 2",
         "Home server · Ubuntu Server · Intel Core i5 · 256 GB storage",
       ],
-      [6, "White · My external trackpad."],
+      [6, ""],
       [4, "Taking notes, reading and reviewing agent plans."],
     ],
   ],
@@ -123,8 +123,8 @@ export const inventory = [
     "Audio",
     "Nothing Headphone (1) and HomePod mini",
     [
-      [7, "White · My over-ear headphones."],
-      [8, "Blue · My desk speaker."],
+      [7, "Over-ear headphones"],
+      [8, "Open the speaker and tap the top to play music."],
     ],
   ],
   [

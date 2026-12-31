@@ -10,7 +10,6 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: 18px;
-  height: clamp(350px, min(60vw, 59svh), 615px);
   background: radial-gradient(ellipse at 50% 35%, #faf9f5, #dedbd5);
 }
 html.dark .desk-scene {
@@ -39,25 +38,6 @@ html.dark .desk-scene {
 .desk-expanded {
   overflow: hidden;
 }
-.desk-fullscreen {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  background: #16161c;
-}
-.desk-fullscreen .desk-scene,
-.desk-scene:fullscreen {
-  height: 100dvh;
-  aspect-ratio: auto;
-  border-radius: 0;
-}
-.desk-fullscreen canvas,
-.desk-scene:fullscreen canvas {
-  touch-action: none;
-}
 .desk-scene :is([data-tag], [data-dot]) {
   position: absolute;
   top: 0;
@@ -85,74 +65,6 @@ html.dark .desk-scene {
   border: 2px solid white;
   background: #3156da;
   box-shadow: 0 0 0 4px #fff4;
-}
-.desk-glass {
-  position: absolute;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(10px, env(safe-area-inset-bottom));
-  display: flex;
-  isolation: isolate;
-  color: white;
-}
-.desk-glass:before {
-  content: "";
-  position: absolute;
-  inset: 3px 0;
-  z-index: -1;
-  border-radius: 22px;
-  border: 1px solid #ffffff38;
-  background: linear-gradient(145deg, #ffffff14, transparent), #181820bd;
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 3px 12px #0003, inset 0 1px #fff1;
-}
-.desk-scene .desk-glass button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 44px;
-  border: 0;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  color: white;
-  touch-action: manipulation;
-}
-.desk-glass button:focus-visible {
-  outline: 2px solid #b7d3ff;
-  outline-offset: -6px;
-  border-radius: 24px;
-}
-.desk-glass button[aria-disabled="true"] {
-  opacity: 0.42;
-  cursor: default;
-}
-.desk-glass [data-camera="reset"]:before {
-  content: "";
-  position: absolute;
-  left: 0;
-  height: 15px;
-  width: 1px;
-  background: #fff4;
-}
-.desk-glass [data-camera="full"][aria-pressed="true"] path:first-child,
-.desk-glass [data-camera="full"]:not([aria-pressed="true"]) path:last-child {
-  display: none;
-}
-.desk-glass button:after {
-  content: "";
-  position: absolute;
-  inset: 7px 4px;
-  border-radius: 20px;
-}
-.desk-glass button:active:after {
-  background: #fff3;
-}
-@media (any-pointer: coarse) {
-  .desk-scene .desk-glass button {
-    width: 44px;
-  }
 }
 .desk-dock {
   display: flex;
@@ -210,9 +122,6 @@ html.dark .desk-scene {
   display: block;
 }
 @media (hover: hover) and (pointer: fine) {
-  .desk-glass button:not([aria-disabled="true"]):hover:after {
-    background: #fff2;
-  }
   .desk-dock button:hover span {
     display: block;
   }
@@ -256,17 +165,12 @@ html.dark .desk-scene {
   .desk-dock img {
     transition: transform 0.16s ease-out;
   }
-  .desk-glass button:after,
   .desk-scene [data-tag],
   .desk-scene [data-dot] {
     transition: opacity 0.14s ease, background-color 0.14s ease;
   }
 }
 @media (max-width: 600px) {
-  .desk-scene {
-    height: auto;
-    aspect-ratio: 1.05;
-  }
   .uses .heading {
     flex-direction: row;
     align-items: center;

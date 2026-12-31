@@ -25,7 +25,10 @@ export function isObjectName(name: string | undefined): name is ObjectName {
   return !!name && Object.hasOwn(objects, name);
 }
 
-export function viewer(canvas: HTMLCanvasElement) {
+export function viewer(
+  canvas: HTMLCanvasElement,
+  onZoom?: (value: number) => void,
+) {
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
@@ -74,7 +77,9 @@ export function viewer(canvas: HTMLCanvasElement) {
   }
   let cupPose: { angle: number; elevation: number; size: number };
   let motion: gsap.core.Timeline | null;
+  let targetZoom = 1;
   function stop() {
+    gsap.killTweensOf(camera);
     motion?.kill();
     motion = null;
   }
@@ -100,7 +105,40 @@ export function viewer(canvas: HTMLCanvasElement) {
         size,
         bounds.getBoundingSphere(new T.Sphere()).radius * 2.03,
       );
+    targetZoom = camera.zoom = 1;
+    onZoom?.(1);
     resize(canvas.clientWidth, canvas.clientHeight);
+  }
+  function updateZoom() {
+    camera.updateProjectionMatrix();
+    draw();
+  }
+  function zoom(factor: number, immediate = false) {
+    const from = immediate ? camera.zoom : targetZoom;
+    const next = T.MathUtils.clamp(from / factor, 1, 2.5);
+    if (next === from) return false;
+    gsap.killTweensOf(camera);
+    targetZoom = next;
+    onZoom?.(next);
+    if (immediate) {
+      camera.zoom = next;
+      updateZoom();
+    } else {
+      gsap.to(camera, {
+        zoom: next,
+        duration: 0.36,
+        ease: "power2.out",
+        onUpdate: updateZoom,
+      });
+    }
+    return true;
+  }
+  function reset() {
+    gsap.killTweensOf(camera);
+    [elevation, angle] = poses[id];
+    targetZoom = camera.zoom = 1;
+    onZoom?.(1);
+    updateZoom();
   }
   function turn(dx: number, dy: number) {
     if (!model) return;
@@ -247,5 +285,5 @@ export function viewer(canvas: HTMLCanvasElement) {
     if (reduced) tl.progress(1);
     else tl.play();
   }
-  return { show, turn, resize, onTop, light, reveal, brew, stop };
+  return { show, turn, zoom, reset, resize, onTop, light, reveal, brew, stop };
 }

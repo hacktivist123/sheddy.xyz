@@ -1,10 +1,11 @@
 type Camera = {
   zoom(factor: number, immediate?: boolean): boolean;
   rotate(dx: number, dy: number, immediate?: boolean): void;
-  hit(event: PointerEvent): number;
-  hover(event?: PointerEvent): void;
+  tap?(event: PointerEvent): void;
+  hit?(event: PointerEvent): number;
+  hover?(event?: PointerEvent): void;
   choose(id: number): void;
-  action(id: number): (() => void) | undefined;
+  action?(id: number): (() => void) | undefined;
 };
 
 export function bindCamera(
@@ -22,7 +23,7 @@ export function bindCamera(
   function cancel() {
     window.clearTimeout(timer);
     tap = undefined;
-    camera.hover();
+    camera.hover?.();
   }
   function reset() {
     cancel();
@@ -37,7 +38,8 @@ export function bindCamera(
   button("reset").onclick = reset;
 
   // Safari on iPhone may only support fullscreen video.
-  const expanded = () => document.fullscreenElement === stage || modal.open;
+  const root = stage.getRootNode() as ShadowRoot | Document;
+  const expanded = () => root.fullscreenElement === stage || modal.open;
   function sync() {
     full.setAttribute(
       "aria-label",
@@ -48,30 +50,36 @@ export function bindCamera(
   const holder = stage.parentElement!;
   const modal = document.createElement("dialog");
   modal.className = "desk-fullscreen";
-  modal.setAttribute("aria-label", "Full desk view");
+
   modal.onclose = () => {
     holder.append(stage);
     document.documentElement.classList.remove("desk-expanded");
     modal.remove();
     sync();
-    if (!canvas.hidden && !holder.hidden) full.focus({ preventScroll: true });
+    if (!stage.hidden && !canvas.hidden && !holder.hidden)
+      full.focus({ preventScroll: true });
   };
   document.addEventListener("fullscreenchange", sync);
-  canvas.addEventListener("webglcontextlost", () => {
+  function exitFullscreen() {
     cancel();
     drag = undefined;
     span = 0;
     if (modal.open) modal.close();
-    if (document.fullscreenElement === stage) void document.exitFullscreen();
-  });
+    if (root.fullscreenElement === stage) void document.exitFullscreen();
+  }
+  canvas.addEventListener("webglcontextlost", exitFullscreen);
   full.onclick = async () => {
     cancel();
-    if (document.fullscreenElement === stage) return document.exitFullscreen();
+    if (root.fullscreenElement === stage) return document.exitFullscreen();
     if (modal.open) return modal.close();
     try {
       await stage.requestFullscreen();
     } catch {
-      document.body.append(modal);
+      modal.setAttribute(
+        "aria-label",
+        stage.getAttribute("aria-label") || "Fullscreen",
+      );
+      (root instanceof ShadowRoot ? root : document.body).append(modal);
       modal.append(stage);
       modal.showModal();
       document.documentElement.classList.add("desk-expanded");
@@ -80,6 +88,7 @@ export function bindCamera(
   };
   stage.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (expanded()) e.stopPropagation();
       if (modal.open) {
         e.preventDefault();
         modal.close();
@@ -115,7 +124,7 @@ export function bindCamera(
   });
   canvas.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0 || span) return;
-    camera.hover();
+    camera.hover?.();
     canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(e.pointerId);
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
@@ -123,7 +132,7 @@ export function bindCamera(
   canvas.onpointermove = (e) => {
     if (span) return;
     if (!drag) {
-      if (e.pointerType !== "touch") camera.hover(e);
+      if (e.pointerType !== "touch") camera.hover?.(e);
       return;
     }
     if (drag.id !== e.pointerId) return;
@@ -152,20 +161,20 @@ export function bindCamera(
       return reset();
     cancel();
     tap = { x: e.clientX, y: e.clientY, at: now };
-    const id = camera.hit(e);
+    if (camera.tap) return camera.tap(e);
+    const id = camera.hit?.(e) ?? -1;
     if (id >= 0)
       timer = window.setTimeout(async () => {
         if (holder.hidden) return;
-        const action = camera.action(id);
+        const action = camera.action?.(id);
         if (!action) return camera.choose(id);
         // Leave the fullscreen focus boundary before focusing an object.
         if (modal.open) modal.close();
-        if (document.fullscreenElement === stage)
-          await document.exitFullscreen();
+        if (root.fullscreenElement === stage) await document.exitFullscreen();
         action();
       }, 310);
   };
-  canvas.onpointerleave = () => camera.hover();
+  canvas.onpointerleave = () => camera.hover?.();
   canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
     if (e.pointerId === drag?.id) drag = undefined;
   };
@@ -174,7 +183,7 @@ export function bindCamera(
     "wheel",
     (e) => {
       if (
-        (document.activeElement !== canvas && !e.ctrlKey && !expanded()) ||
+        (root.activeElement !== canvas && !e.ctrlKey && !expanded()) ||
         e.metaKey ||
         e.altKey ||
         e.shiftKey
@@ -220,5 +229,5 @@ export function bindCamera(
   canvas.ontouchend = canvas.ontouchcancel = () => {
     span = 0;
   };
-  return cancel;
+  return { cancel, exitFullscreen };
 }

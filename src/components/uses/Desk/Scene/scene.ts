@@ -321,7 +321,7 @@ export async function mountScene(
   });
   resize();
   new ResizeObserver(resize).observe(stage);
-  const cancel = bindCamera(stage, canvas, {
+  const { cancel } = bindCamera(stage, canvas, {
     zoom(factor, immediate) {
       const zoom = clamp(
         0.23,

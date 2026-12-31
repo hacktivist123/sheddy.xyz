@@ -33,7 +33,7 @@ const skills = [
   ["Docs-as-code", "I manage documentation in Git and build publishing workflows for product teams."],
   ["Technical writing", "I test APIs and Kubernetes configurations before writing the guide. My five articles for Smashing Magazine have passed a million views."],
   ["Go development", "I build command-line tools and open-source software like Pullbase Agent."],
-  ["Editorial review", "I review engineering documentation for clarity and consistency across Cisco and Isovalent."],
+  ["Editorial review", ""],
   ["Developer relations", "I built the Cloud Foundry Foundation’s developer relations program for a community of over 14,000 developers."],
 ];
 const tabs = [
@@ -71,7 +71,7 @@ const tabs = [
             </div>
           </details>
         ))}
-        {name==="Skills" && skills.map(([name,description])=><div class="file-row"><h3>{name}</h3><p>{description}</p></div>)}
+        {name==="Skills" && skills.map(([name,description])=><div class="file-row"><h3>{name}</h3>{description && <p>{description}</p>}</div>)}
         {name==="Tools" && <TechStack />}
       </section>
     ))}

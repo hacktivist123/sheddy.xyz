@@ -1,0 +1,114 @@
+.desk-scene,
+:host .world:has(.desktop[hidden]):not(:has(.projecting)) {
+  height: clamp(350px, min(60vw, 59svh), 615px);
+  border-radius: 18px;
+}
+@media (max-width: 600px) {
+  .desk-scene,
+  :host .world:has(.desktop[hidden]):not(:has(.projecting)) {
+    height: auto;
+    aspect-ratio: 1.05;
+  }
+}
+.desk-fullscreen {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  background: #16161c;
+}
+.desk-fullscreen :is(.desk-scene, .inspect),
+:is(.desk-scene, .inspect):fullscreen {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.desk-fullscreen canvas,
+:is(.desk-scene, .inspect):fullscreen canvas {
+  touch-action: none;
+}
+.desk-glass {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  isolation: isolate;
+  z-index: 2;
+  color: white;
+}
+.desk-glass:before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  z-index: -1;
+  border-radius: 22px;
+  border: 1px solid #ffffff38;
+  background: linear-gradient(145deg, #ffffff14, transparent), #181820bd;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    0 3px 12px #0003,
+    inset 0 1px #fff1;
+}
+.desk-glass [data-camera] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: white;
+  touch-action: manipulation;
+}
+.desk-glass [data-camera]:focus-visible {
+  outline: 2px solid #b7d3ff;
+  outline-offset: -6px;
+  border-radius: 24px;
+}
+.desk-glass [data-camera][aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: default;
+}
+.desk-glass [data-camera="reset"]:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 15px;
+  width: 1px;
+  background: #fff4;
+}
+.desk-glass [data-camera="full"][aria-pressed="true"] path:first-child,
+.desk-glass [data-camera="full"]:not([aria-pressed="true"]) path:last-child {
+  display: none;
+}
+.desk-glass [data-camera]:after {
+  content: "";
+  position: absolute;
+  inset: 7px 4px;
+  border-radius: 20px;
+}
+.desk-glass [data-camera]:active:after {
+  background: #fff3;
+}
+@media (any-pointer: coarse) {
+  .desk-glass [data-camera] {
+    width: 44px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .desk-glass [data-camera]:not([aria-disabled="true"]):hover:after {
+    background: #fff2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-glass [data-camera]:after {
+    transition: background-color 0.14s ease;
+  }
+}

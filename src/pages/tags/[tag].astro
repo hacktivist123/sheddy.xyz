@@ -15,9 +15,14 @@ export async function getStaticPaths(){
   });
 }
 interface Props { topic:Topic }
-const {topic}=Astro.props
+const {topic}=Astro.props;
+const counts = formats.filter(f => topic[f].length).map(f => {
+  const n = topic[f].length;
+  return n + " " + (n === 1 ? f.slice(0,-1) : f).toLowerCase();
+});
+const description = [counts.join(", "), ...formats.flatMap(f => topic[f]).slice(0,2).map(item => item.title)].filter(Boolean).join(" · ") || topic.name;
 ---
-<Page title={topic.name+" · Topics"} href={topic.href} description={`Explore ${topic.name} with Shedrack Akintayo. ${formats.flatMap(f => topic[f]).slice(0, 2).map(item => item.title).join(" · ")}`}>
+<Page title={topic.name+" · Topics"} href={topic.href} description={description}>
   <div id="detail">
     <a class="return" href="/tags"><Fragment set:html={arrow("back")} />All topics</a>
     <header><h1><i>{topicInitial(topic.name)} /</i> <BreakableText text={topic.name} /></h1></header>

@@ -1,0 +1,14 @@
+<div class="desk-glass" role="group" aria-label="Camera controls" hidden>
+      {[
+         ["less","Zoom out","M5 12h14"],
+         ["more","Zoom in","M5 12h14M12 5v14"],
+         ["reset","Reset view","M4 4v6h6M4 10a8 8 0 1 1 1 7"],
+         ["full","Fullscreen","M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"]
+       ].map(([key,label,path])=>
+        <button data-camera={key} aria-label={label}>
+          <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+            <path d={path}/>
+            {key==="full"&&<path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/>}
+          </svg>
+        </button>)}
+    </div>

@@ -87,13 +87,12 @@ function open(id: number, app?: string) {
     inspector.inspect({
       object: capsule ? "capsule" : "station",
       name: capsule ? app : "Nespresso Vertuo Pop",
-      detail: capsule ? "Vertuo" : "Liquorice Black",
     });
   } else
     inspector.inspect({
       object: button.dataset.object!,
       name: button.dataset.name!,
-      detail: button.dataset.detail,
+      detail: equipment[id]?.[2],
     });
 }
 function show(id: number) {

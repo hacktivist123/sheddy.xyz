@@ -17,7 +17,7 @@
     "publisher": "Cloud Native Now",
     "title": "Not Your Grandpa’s Packet Filter",
     "url": "https://cloudnativenow.com/topics/not-your-grandpas-packet-filter-ebpf-in-cloud-native-networking/",
-    "summary": "What happens to a packet when eBPF programs can inspect it inside the Linux kernel? A look at the networking decisions that makes possible.",
+    "summary": "How eBPF programs inspect network packets inside the Linux kernel.",
     "image": "/work/articles/ebpf.webp"
   },
   {
@@ -45,7 +45,7 @@
     "publisher": "LogRocket",
     "title": "Creating charts in Node.js with billboard.js",
     "url": "https://blog.logrocket.com/how-to-use-billboard-js/",
-    "summary": "Build a chart with billboard.js and see how the data you pass in shapes what readers can see.",
+    "summary": "Pass data from Node.js to billboard.js and plot it.",
     "image": "/work/articles/billboard.webp"
   },
   {
@@ -87,7 +87,7 @@
     "publisher": "Smashing Magazine",
     "title": "Styling Components in React",
     "url": "https://www.smashingmagazine.com/2020/05/styling-components-react/",
-    "summary": "Compare ways to style a React component and see where the styles live as the component grows.",
+    "summary": "Compare CSS, Sass, CSS Modules, styled-components and JSS in React.",
     "image": "/work/articles/styling.webp"
   },
   {

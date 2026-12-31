@@ -371,3 +371,7 @@ html.dark .uses .entry {
 
 html.dark .uses .entry img:is([src$="/posh.png"],[src$="/openai.png"]) {filter:brightness(0) invert(94%)}
 html.dark .uses .entry img[src$="/nano.png"] {filter:brightness(1.6)}
+
+@media (min-width: 841px) {
+  .uses .entry button { margin-left: auto; }
+}
