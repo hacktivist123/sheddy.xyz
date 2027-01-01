@@ -167,7 +167,13 @@ function setup() {
   buttons.forEach((button, i) => {
     const motion = button.querySelector(".motion")!;
 
-    const preload = () => void ideas[i]().catch(() => {});
+    const preload = () => {
+      if (i === 0) {
+        void import("./CameraRoll/roll").then((m) => m.warmPhoto()).catch(() => {});
+      } else {
+        void ideas[i]().catch(() => {});
+      }
+    };
     button.addEventListener("pointerdown", preload, { once: true });
     button.addEventListener("focus", preload, { once: true });
     button.onpointerenter = (e) => {

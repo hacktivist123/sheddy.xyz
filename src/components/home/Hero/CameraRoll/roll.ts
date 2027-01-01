@@ -1,33 +1,63 @@
 import { arrow } from "@/components/shared/arrow";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
+
+const photos = [
+  ["Yellow facade", "A yellow building in the sun at a busy crossing"],
+  ["In orbit", "A curve of white lights above a concert crowd"],
+  ["Still water", "A white boat reflected in the water below the skyline"],
+  ["Cut glass", "A glowing globe of glass beads under a staircase"],
+  ["Ironwork", "An ornate black gate beneath a stone arch"],
+  ["Under the arches", "Curved steel ribs and glass over a station concourse"],
+  ["Out of focus", "Soft white points of light against magenta"],
+  ["Coffee break", "Coffee and a pastry on a sunlit wooden table"],
+  ["Silver curves", "Curved metal supports against a blue sky"],
+  ["After dark", "A Ferris wheel and a lit spire through bare branches"],
+  ["On the canal", "A crane by the water beneath wispy clouds"],
+  ["Lavender", "Purple flower spikes among green leaves"],
+  ["Window grid", "A grid of office windows under scattered clouds"],
+  ["Street art", "A painted wall beside a canal crane"],
+  ["Fountain", "A floodlit fountain against the night sky"],
+  ["House lights", "Rows of suspended lights over a stage"],
+  ["Cloud cover", "White clouds framed by glass towers"],
+  ["In neon", "A yellow sign reading Low Slow Big Bold on a red wall"],
+  ["Red spire", "A Gothic tower lit red and violet at night"],
+  ["Closing time", "A warmly lit shop window below a dark facade"],
+];
+const count = photos.length;
+const wrap = (n: number) => ((n % count) + count) % count;
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+function currentFrame() {
+  try {
+    const frame = Number(sessionStorage.getItem("roll-frame"));
+    if (Number.isInteger(frame) && frame >= 0 && frame < count) return frame;
+  } catch {}
+  return 0;
+}
+
+const files = import.meta.glob<ImageMetadata>("/src/assets/roll/*.webp", {
+  eager: true,
+  import: "default",
+});
+
+function loadPhoto(img: HTMLImageElement, i: number, slot: number) {
+  img.fetchPriority = slot === 0 ? "high" : Math.abs(slot) === 1 ? "auto" : "low";
+  if (img.src) return;
+  const path = "/src/assets/roll/" + num(i);
+  const full = files[path + ".webp"];
+  img.sizes = "(max-width: 550px) 170px, 263px";
+  const small = files[path + "-540.webp"];
+  img.srcset = `${small.src} ${small.width}w, ${full.src} ${full.width}w`;
+  img.src = full.src;
+}
+
+export function warmPhoto() {
+  loadPhoto(new Image(), currentFrame(), 0);
+}
+
 export function cameraRoll(root: HTMLElement) {
-  const photos = [
-    ["Yellow facade", "A yellow building in the sun at a busy crossing"],
-    ["In orbit", "A curve of white lights above a concert crowd"],
-    ["Still water", "A white boat reflected in the water below the skyline"],
-    ["Cut glass", "A glowing globe of glass beads under a staircase"],
-    ["Ironwork", "An ornate black gate beneath a stone arch"],
-    ["Under the arches", "Curved steel ribs and glass over a station concourse"],
-    ["Out of focus", "Soft white points of light against magenta"],
-    ["Coffee break", "Coffee and a pastry on a sunlit wooden table"],
-    ["Silver curves", "Curved metal supports against a blue sky"],
-    ["After dark", "A Ferris wheel and a lit spire through bare branches"],
-    ["On the canal", "A crane by the water beneath wispy clouds"],
-    ["Lavender", "Purple flower spikes among green leaves"],
-    ["Window grid", "A grid of office windows under scattered clouds"],
-    ["Street art", "A painted wall beside a canal crane"],
-    ["Fountain", "A floodlit fountain against the night sky"],
-    ["House lights", "Rows of suspended lights over a stage"],
-    ["Cloud cover", "White clouds framed by glass towers"],
-    ["In neon", "A yellow sign reading Low Slow Big Bold on a red wall"],
-    ["Red spire", "A Gothic tower lit red and violet at night"],
-    ["Closing time", "A warmly lit shop window below a dark facade"],
-  ];
-  const count = photos.length;
-  const wrap = (n: number) => ((n % count) + count) % count;
-  const num = (i: number) => String(i + 1).padStart(2, "0");
-  let active = 0,
+  let active = currentFrame(),
     drag: {
       start: number;
       last: number;
@@ -36,10 +66,6 @@ export function cameraRoll(root: HTMLElement) {
       v: number;
     } | null = null,
     skip = false;
-  try {
-    const frame = Number(sessionStorage.getItem("roll-frame"));
-    if (Number.isInteger(frame) && frame >= 0 && frame < count) active = frame;
-  } catch {}
   root.innerHTML = `<section class="roll" aria-label="Camera roll">
     <div class="rr-nav"><span class="rr-name">Camera roll</span></div>
     <div class="rr-field">
@@ -60,7 +86,24 @@ export function cameraRoll(root: HTMLElement) {
       Array.from(root.querySelectorAll<E>(s));
   const field = find(".rr-field"),
     cards = all(".print");
+  const images = all<HTMLImageElement>(".print img");
   function caption() {
+    const center = images[active];
+    loadPhoto(center, active, 0);
+    for (const slot of [-1, 1]) {
+      const index = wrap(active + slot);
+      loadPhoto(images[index], index, slot);
+    }
+    const stageNext = () => {
+      if (!field.isConnected || center !== images[active]) return;
+      for (const slot of [-2, 2]) {
+        const index = wrap(active + slot);
+        loadPhoto(images[index], index, slot);
+      }
+    };
+    if (center.complete) stageNext();
+    else center.addEventListener("load", stageNext, { once: true });
+
     find(".rr-count").textContent =
       "Frame " + num(active) + " / " + num(count - 1);
     find(".rr-caption").textContent = photos[active][0];
@@ -88,8 +131,6 @@ export function cameraRoll(root: HTMLElement) {
       }
       const entering = b.hidden;
       b.hidden = false;
-      const img = b.querySelector("img")!;
-      if (!img.src) img.src = `/home/roll/${num(i)}.webp`;
       const angle = slot * 0.358 + dx / radius;
       const x = w / 2 + Math.sin(angle) * radius - width / 2;
       const y = h * 0.425 + (1 - Math.cos(angle)) * radius - height / 2;
