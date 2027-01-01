@@ -8,7 +8,7 @@ tags:
 summary: The JavaScript Debugger Statement is used to debug our javascript code. It can be placed inside a function so as to help debug the function whenever we need to.
 ---
 
-![hero image](https://cdn-images-1.medium.com/max/640/1*tVfk4Wueo1g3dik7jpGvGQ.jpeg)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/1.jpg" alt="hero image" width="640" height="640" fetchPriority="high" decoding="async" /></p>
 
 Yo! I'm going to give us tips on how to use the JavaScript Debugger statement effectively to debug our javaScript code effectively.
 
@@ -18,22 +18,22 @@ The JavaScript Debugger Statement is used to debug our javascript code. It can b
 
 ## How it Work
 
-![?????](https://cdn-images-1.medium.com/max/225/1*uUd-wqwPagw5mxEolBaN6w.jpeg)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/2.jpg" alt="?????" width="225" height="225" loading="lazy" decoding="async" /></p>
 
 For Example, Let's try reversing a string with javascript and Use the debugger statement to debug it.
 
-![This snippet uses the ES5 syntax as Rev(Reversed) and char(Character)](https://cdn-images-1.medium.com/max/729/1*OfYFmnK5NOnBvUxgZC9tbg.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/3.png" alt="This snippet uses the ES5 syntax as Rev(Reversed) and char(Character)" width="729" height="161" loading="lazy" decoding="async" /></p>
 Now we've established our code, ooh and if you noticed I'm using the ES5 syntax don't be scared if you haven't ported to ES5 you can still use the statement.
 
 Now lets drop in our debugger Statement. The debugger statement is to be put just before the main logic of the function. This is done because as we all know the computer reads from TOP to BOTTOM and from LEFT to RIGHT. So when the computer gets to reading the code and encounters the debugger statement it will because in execution and give us a chance to inspect some of the different variables that is in our program.
 
-![yaay! we put in our Debugger statement](https://cdn-images-1.medium.com/max/735/1*t-aCS6h4C1xzVSrONmCn5A.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/4.png" alt="yaay! we put in our Debugger statement" width="735" height="190" loading="lazy" decoding="async" /></p>
 
 This makes it extremely useful for debugging our code or developing and Algorithm solution.
 
 **To be able to use the debugger statement in a function, we'll have to call the function after defining it like so;**
 
-![so we are initializing the function with ‘asdf'](https://cdn-images-1.medium.com/max/748/1*-63G4_r_g0K77SrKEu3pUQ.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/5.png" alt="so we are initializing the function with ‘asdf'" width="748" height="250" loading="lazy" decoding="async" /></p>
 
 If we run this in debugger mode , when the computer reaches the debugger statement it will pause at execution and allow us to inspect the different variables in our code. (I know I'm Repeating myself Goddammit , It's for ya'll to understand the key concept).
 
@@ -57,7 +57,7 @@ node inspect <file you want to debug inside the folder>
 
 when you've run it this should be the output
 
-![This a mac-OS terminal, Git bash might be different or the linux terminal](https://cdn-images-1.medium.com/max/989/1*zUFWbqs0T5JA3lnT-w7RUA.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/6.png" alt="This a mac-OS terminal, Git bash might be different or the linux terminal" width="989" height="381" loading="lazy" decoding="async" /></p>
 
 You see where the debug statement is that's where we'll write our commands
 
@@ -73,13 +73,13 @@ Continue //or Cont //or C
 
 If you run the command this should be our output
 
-![](https://cdn-images-1.medium.com/max/1006/1*G3ty7DpLL5GtJlHWreUH6Q.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/7.png" alt="" width="1006" height="511" loading="lazy" decoding="async" /></p>
 
 In the terminal, you will see our entire function displayed and the debugger statement highlighted in Green. That's how sweet the debugger statement is.
 
 To inspect a variable let's say the (str), you can't just write str and expect it to work, if `str` is entered here is what will be displayed
 
-![](https://cdn-images-1.medium.com/max/1005/1*gP8UeKBlk17CuWhcCml3zg.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/8.png" alt="" width="1005" height="444" loading="lazy" decoding="async" /></p>
 To be able to make this work we'll have to enter the REPL mode which stands for READ EDIT something something(whatever)!
 
 To enter the REPL mode we run the commamnd
@@ -90,7 +90,7 @@ repl
 
 This should be the output
 
-![](https://cdn-images-1.medium.com/max/949/1*ZwfEdNcesfW7XS1907hMiQ.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/9.png" alt="" width="949" height="116" loading="lazy" decoding="async" /></p>
 
 ## Inspecting our Variables In REPL mode
 
@@ -98,7 +98,7 @@ When you are in REPL mode, It opens a JavaScript console that you can use to ins
 
 Typing str should bring out ‘asdf' because we assigned asdf as our str in our code.
 
-![it returns str i.e our variable assignment work](https://cdn-images-1.medium.com/max/987/1*1M9A_5aClHfDlJAYoikNfg.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/10.png" alt="it returns str i.e our variable assignment work" width="987" height="173" loading="lazy" decoding="async" /></p>
 
 Now what if we Put in the main logic of our function i.e we reverse the string ‘asdf' , if our function works, it will return ‘fdsa' so lets try it out . If i copy
 
@@ -108,7 +108,7 @@ str.split('').reduce((rev, char)=\> char + rev, '');
 
 and paste it in the repl console it should return the reversed string like this
 
-![code](https://cdn-images-1.medium.com/max/844/1*Pp_aZ0KXXdUplAw8oD6Juw.png)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/11.png" alt="code" width="844" height="245" loading="lazy" decoding="async" /></p>
 
 Remember to copy and paste in a terminal is
 
@@ -122,7 +122,7 @@ When in debug mode we'll run the code again just to show us another issue, in a 
 
 Since i assigned it in only one function this is the output when put in  **_C_**
 
-![It shows nothing](https://cdn-images-1.medium.com/max/997/1*yn4j6x8gL8YTaCMk2D8Ijw.png)<figcaption>It shows nothing</figcaption>
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/12.png" alt="It shows nothing" width="997" height="241" loading="lazy" decoding="async" /></p><figcaption>It shows nothing</figcaption>
 
 It shows just that message because there is no Debugger statement in our Code.
 
@@ -130,6 +130,6 @@ To Leave the Debugger type **_exit_**
 
 And That's it , **A Practical Intro to Javascript Debugger;**
 
-![meme](https://cdn-images-1.medium.com/max/260/1*eOCkAJeeX_UZXj2YvTtSJw.jpeg)
+<p><img src="/images/blog/practical-introduction-to-javascript-debugger/13.jpg" alt="meme" width="260" height="194" loading="lazy" decoding="async" /></p>
 
 Hit me up on [twitter](https://twitter.com/coder_blvck) to say HI! or Ask a Question.

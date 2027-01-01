@@ -72,7 +72,7 @@ function listen() {
     $(".wave").append(bar);
     return bar;
   });
-  $(".player").hidden = false;
+  player.hidden = false;
   seek.max = String(audio ? 1000 : sentences.length - 1);
   let current: HTMLAudioElement | SpeechSynthesisUtterance | null = null,
     started = false,
@@ -260,11 +260,12 @@ function listen() {
   window.addEventListener("pagehide", stop);
   display();
 }
+const player = $(".player");
 listen();
+delete player.dataset.pending;
 
 const body = document.body;
 const panel = $("#voice-panel");
-const player = $(".player");
 function placePanel() {
   if (!panel.matches(":popover-open")) return;
   const rect = $("#settings").getBoundingClientRect();

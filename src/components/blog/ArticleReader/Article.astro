@@ -48,7 +48,7 @@ const date=post.data.date.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"
             <h1><BreakableText text={title} />{ending && <i><BreakableText text={ending} /></i>}</h1>
             {preview && <div class="margin-note subtitle">When to stop and ask</div>}
             <div class="audio-home"></div>
-            <div class="player" hidden>
+            <div class="player" hidden data-pending>
               {hasRecording && <audio id="narration" hidden preload="none" src={recording}></audio>}
               {preview && <div class="album"><div><Cover id={post.id} tag={post.data.tags[0]}/></div><span>LISTEN　/　11 MIN<i>The essay</i></span></div>}
               <button id="play" aria-label="Play article">

@@ -100,6 +100,7 @@ body.composing {
   box-shadow: 0 1px 2px #534f3012;
 }
 .intro figure img {
+  height: auto;
   display: block;
   width: 100%;
   aspect-ratio: 454/510;

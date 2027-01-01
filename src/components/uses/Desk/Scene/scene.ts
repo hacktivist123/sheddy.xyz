@@ -433,11 +433,14 @@ export async function mountScene(
   await nextFrame();
   // A restored WebGL context needs a fresh environment before the first bake.
   canvas.removeEventListener("webglcontextlost", markLost);
-  if (renderer.getContext().isContextLost()) {
+  function waitForRestore() {
     availability(false);
-    await new Promise<void>((resolve) =>
+    return new Promise<void>((resolve) =>
       canvas.addEventListener("webglcontextrestored", () => resolve(), { once: true }),
     );
+  }
+  if (renderer.getContext().isContextLost()) {
+    await waitForRestore();
     lostDuringLoad = true;
   }
   if (lostDuringLoad) environment(renderer);
@@ -664,18 +667,22 @@ export async function mountScene(
   );
   await nextFrame();
   if (led) mountClock(canvas, led, schedule);
-  // Upload large textures separately so the first draw doesn't block on all of them.
   const maps = new Set<T.Texture<{ width: number; height: number }>>();
   scene.traverseVisible((mesh) => {
     if (mesh instanceof T.Mesh && mesh.material.map) maps.add(mesh.material.map);
   });
+  let batchStart = performance.now();
   for (const map of maps) {
     const { width, height } = map.image;
-    if (width * height < 1_500_000) continue;
     await uploadMap(renderer, map);
-    await (window.scheduler?.yield?.() ?? nextFrame());
+    if (width * height >= 1_500_000 || performance.now() - batchStart >= 8) {
+      await (window.scheduler?.yield?.() ?? nextFrame());
+      batchStart = performance.now();
+    }
   }
   await renderer.compileAsync(scene, cam);
+  await (window.scheduler?.yield?.() ?? nextFrame());
+  if (renderer.getContext().isContextLost()) await waitForRestore();
   compiled = true;
   new ResizeObserver(() => resize()).observe(stage);
   let idle = 0;

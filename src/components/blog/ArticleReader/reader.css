@@ -93,7 +93,7 @@
   font: italic 1.02em/0.98 var(--serif);
   letter-spacing: -0.025em;
 }
-.player:not([hidden]) {
+.player {
   display: flex;
   align-items: end;
   gap: 18px;
@@ -271,7 +271,7 @@
     font-size: clamp(40px, 10.8cqw, 62px);
     margin: 20px 0 26px;
   }
-  .player:not([hidden]) {
+  .player {
     gap: 10px;
   }
   .wave {
@@ -615,6 +615,12 @@
 }
 .reader [hidden] {
   display: none !important;
+}
+@media (scripting: enabled) {
+  .reader .player[hidden][data-pending] {
+    display: flex !important;
+    visibility: hidden;
+  }
 }
 .reader .column,
 .reader .prose {
