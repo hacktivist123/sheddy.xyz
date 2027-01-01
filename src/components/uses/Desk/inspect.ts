@@ -15,7 +15,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     status = $(".model-status");
   let studio: Promise<typeof import("./Viewer/viewer")> | undefined,
     instance: DeskViewer,
-    current: { object: string; openMac?: () => void } | null;
+    current: { object: string } | null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const player = musicPlayer(panel, () => instance, reduced);
   const hint = $<HTMLButtonElement>(".object-hint");
@@ -102,13 +102,12 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
     name: string;
     detail?: string;
     origin?: DOMRect;
-    openMac?: () => void;
   }) {
     close();
     canvas.setAttribute(
       "aria-label",
       data.object === "mac"
-        ? "MacBook Air. Use arrows to rotate or Enter to open my Mac."
+        ? "MacBook Air. Drag or use the arrow keys to rotate the model."
         : data.object === "cup"
           ? "Coffee mug. Use arrows to rotate or Enter to reveal the machine."
           : data.object === "pod"
@@ -198,7 +197,6 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
   async function activate() {
     if (busy || !current) return;
     clearHint();
-    if (current.openMac) return current.openMac();
     if (current.object === "pod") {
       instance.reset();
       return player.activate();
@@ -248,7 +246,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       return player.visible() ? player.close(true) : backToDesk();
     if (
       e.target === canvas &&
-      ["mac", "pod", "cup", "station"].includes(current?.object ?? "") &&
+      ["pod", "cup", "station"].includes(current?.object ?? "") &&
       poster.hidden &&
       ["Enter", " "].includes(e.key)
     ) {
@@ -275,7 +273,7 @@ export function mountInspector(host: HTMLElement, backToDesk: () => void) {
       if (
         !busy &&
         !glass.hidden &&
-        ["mac", "pod", "cup", "station"].includes(current?.object ?? "") &&
+        ["pod", "cup", "station"].includes(current?.object ?? "") &&
         instance.onTop(e.clientX, e.clientY)
       )
         void activate();

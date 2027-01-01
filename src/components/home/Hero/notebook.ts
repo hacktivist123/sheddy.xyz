@@ -40,7 +40,7 @@ export function notebook(root: HTMLElement) {
       .np *{box-sizing:border-box}
       .np button,.np a{color:inherit;font:inherit;letter-spacing:inherit;touch-action:manipulation}
       .np button{background:none;border:0;cursor:pointer;padding:0;min-height:44px}
-      .np button:focus-visible,.np a:focus-visible,.np article:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+      .np button:focus-visible,.np a:focus-visible,.np article:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
       .np .np-main{background:var(--action);color:white;padding:10px 17px;border-radius:30px}
       .np button:active{opacity:.7}
       .np button:not(.np-main):hover,.np a:hover{color:var(--action)}

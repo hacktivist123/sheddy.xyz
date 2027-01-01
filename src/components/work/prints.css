@@ -1,0 +1,38 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a[data-project-name] {
+    & svg,
+    & :is(.console-dial, .console-mark, .cloud-mark, .server-middle, .server-top, .file-back, .file-front, .summit-flag) {
+      transition: transform 220ms cubic-bezier(.23, 1, .32, 1), translate 220ms cubic-bezier(.23, 1, .32, 1);
+    }
+
+    :is(.file-front, .file-back, .cloud-mark) { transform-origin: 90px 80px; }
+    .console-dial { transform-origin: 129px 112px; }
+    .summit-flag { transform-origin: 123px 29px; }
+    .radar-sweep {
+      transform-origin: 90px 77px;
+      animation: radar-scan 2s linear infinite paused;
+    }
+
+    &:hover:not(:active) {
+      svg {
+        transform: perspective(500px) rotateX(8deg) rotateY(-9deg) scale(1.05);
+        translate: 0 -4%;
+        transition-duration: 220ms, 500ms;
+        transition-timing-function: cubic-bezier(.23, 1, .32, 1), linear(0, .46 10%, 1.13 22%, 1.32 30%, 1.3 34%, .95 51%, .9 60%, 1.02 80%, 1);
+      }
+      .console-dial { transform: rotate(110deg); }
+      .console-mark { translate: 0 -3px; }
+      .cloud-mark { transform: translateY(-4px) rotate(-13deg); }
+      .server-middle { translate: 0 -7px; }
+      .server-top { translate: 0 -14px; }
+      .file-back { transform: rotate(-9deg); }
+      .file-front { transform: rotate(5deg); }
+      .radar-sweep { animation-play-state: running; }
+      .summit-flag { transform: rotate(14deg); }
+    }
+  }
+}
+
+@keyframes radar-scan {
+  to { transform: rotate(1turn); }
+}

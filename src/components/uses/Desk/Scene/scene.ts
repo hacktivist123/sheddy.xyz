@@ -95,7 +95,7 @@ export async function mountScene(
   bytes: Promise<ArrayBuffer>,
   changed: (id: number) => void,
   availability: (ready: boolean) => void,
-  action: (id: number) => (() => void) | undefined,
+  action: (id: number, screen: boolean) => (() => void) | undefined,
 ) {
   const $ = (s: string) => stage.querySelector(s) as HTMLElement;
   const canvas = $("canvas") as HTMLCanvasElement,
@@ -747,7 +747,11 @@ export async function mountScene(
         preview(hit?.object.userData.item ?? -1, hit?.point);
       });
     },
-    hit: (e) => pick(e)?.object.userData.item ?? -1,
+    hit(e) {
+      const mesh = pick(e)?.object;
+      if (mesh) return { id: mesh.userData.item, screen: mesh === laptop };
+    },
+    keyboardAction: () => selected === laptop.userData.item ? action(selected, true) : undefined,
     action,
     choose(i) {
       choose(i === selected ? -1 : i);

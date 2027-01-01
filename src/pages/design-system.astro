@@ -4,12 +4,13 @@ import MarginMarks from "@/components/blog/ArticleReader/MarginMarks.astro";
 import ThemeHead from "@/components/shared/ThemeToggle/ThemeHead.astro";
 import Canvas from "@/layouts/Canvas.astro";
 import SectionHeading from "@/components/shared/SectionHeading.astro";
+import SelectedWork from "@/components/home/SelectedWork/SelectedWork.astro";
 import Writing from "@/components/home/Writing/Writing.astro";
 const palette = [
-  ["paper", "Page"], ["ink", "Headings and copy"], ["action", "Links and actions"],
+  ["paper", "Page"], ["ink", "Text and keyboard focus"], ["action", "Links and actions"],
   ["annotation", "Notes and reveals"], ["muted", "Descriptions and dates"],
   ["surface", "Floating panels"], ["wash", "Hover and selection"],
-  ["line", "Row dividers"], ["link-hover", "Active links"], ["blue", "Focus rings"],
+  ["line", "Row dividers"], ["link-hover", "Active links"], ["blue", "Illustration accents"],
 ];
 const formats = ["Books", "Index", "Shelf"];
 ---
@@ -80,21 +81,27 @@ const formats = ["Books", "Index", "Shelf"];
       </div>
       <MarginMarks />
     </div>
+    <SelectedWork />
     <dl>
-      <dt>Page transitions</dt><dd>Follow a link and a thin ink line traces the change of page. With reduced motion on, the page changes immediately.</dd>
+      <dt>Page transitions</dt><dd>A thin ink line traces page changes. Uses skips the line so the camera can lead you into the room. Reduced motion skips both animations.</dd>
       <dt>Reading aloud</dt><dd>On <a class="action-link" href="/blog/building-pullbase-concurrency-with-go">an article</a>, press play to hear the narration. The highlighted words follow the voice, and you can change the speed without losing your place.</dd>
       <dt>First contact</dt><dd>Hover over Writing in the header or focus it with Tab. Ink draws in 240 ms. On a phone, Index puts the same notes beside the links.</dd>
       <dt>Discovery</dt><dd>The <a href="/" class="action-link">sentence hero</a> keeps the words still as the photos, cube and books move. Click, tap or press Enter to open them.</dd>
-      <dt>Selected work</dt><dd>Swipe or use the arrows to browse projects. Each card links directly to its project. The title below links to the centered project.</dd>
+      <dt>Selected work</dt><dd>Swipe, scroll sideways or use the arrows. Hover over a card and the illustration bounces once. Kpeek’s radar sweeps until the pointer leaves.</dd>
       <dt>Sound</dt><dd>Sound starts off. The key clacks and the book turns a page. Browsing project cards stays silent. Keep every action clear with the speaker muted.</dd>
       <dt>Motion</dt><dd>Keep the anchor still while the object moves. Honour reduced motion and give dragging a button or keyboard alternative. Play video only while visible.</dd>
-      <dt>Room to experiment</dt><dd>Start with the task. The writing shelf shows how long each piece takes to read. The talk posters let you preview a recording before opening it. Try the idea with real content and keep it if the page becomes easier to use or more memorable.</dd>
+      <dt>Keyboard focus</dt><dd>Tab through the controls to see the ink outline. In the 3D viewer, an underline under the device name marks focus.</dd>
+      <dt>Spatial presence</dt><dd>On <a class="action-link" href="/uses/">Uses</a>, the blinds rise as the camera approaches the desk. Drag to look around. The window follows local time, and the full setup list sits below the room.</dd>
+      <dt>MacBook</dt><dd>Select the dock icon or laptop body to zoom in. Select it again to rotate the model. Click the screen on the desk to open the desktop, or focus the zoomed desk and press Enter.</dd>
     </dl>
     <a href="/" class="action-link">Back to the portfolio</a>
   </section>
 </Canvas>
 <script>
   import { THEME_CHANGE_EVENT } from "@/lib/theme";
+
+  import { initSelected } from "@/components/home/SelectedWork/selected";
+  initSelected(document.querySelector<HTMLElement>("#selected")!);
 
   function refreshPalette() {
     document.querySelector("#copied")!.textContent = "Tap a swatch to copy";

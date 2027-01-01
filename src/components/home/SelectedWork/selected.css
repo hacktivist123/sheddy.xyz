@@ -1,3 +1,4 @@
+@import "../../work/prints.css";
 #selected {
   container-type: inline-size;
   color: var(--ink);
@@ -14,7 +15,6 @@
   padding: 0;
 }
 #selected :focus-visible {
-  outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
 #selected .sw-heading {

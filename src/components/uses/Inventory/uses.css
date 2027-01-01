@@ -13,7 +13,6 @@
   button:focus-visible,
   a:focus-visible,
   summary:focus-visible {
-    outline: 3px solid #5983ff;
     outline-offset: 3px;
   }
   .heading,

@@ -57,6 +57,9 @@ function highlight(id: number) {
 function changed(id: number) {
   if (model.hidden) return;
   current = id;
+  if (id === mac)
+    canvas.setAttribute("aria-description", "Press Enter to open the MacBook screen.");
+  else canvas.removeAttribute("aria-description");
   highlight(id);
   const entry = equipment[id];
   caption.querySelector("strong")!.textContent = entry?.[1] ?? "The whole desk";
@@ -68,7 +71,7 @@ function changed(id: number) {
   caption.hidden = !entry && !failed && !!camera;
   caption.classList.toggle("sr-only", !!piece(id) && id >= 0);
   for (const b of pieces) {
-    if (Number(b.dataset.piece) === id && id >= 0 && id !== mac)
+    if (Number(b.dataset.piece) === id && id >= 0)
       b.setAttribute("aria-description", "Select again to inspect device");
     else b.removeAttribute("aria-description");
   }
@@ -103,7 +106,6 @@ function inspectPiece(button: HTMLButtonElement) {
     name: button.dataset.name!,
     detail: equipment[id]?.[2],
     origin,
-    openMac: id === mac ? () => open(mac) : undefined,
   });
 }
 function open(id: number, app?: string) {
@@ -123,7 +125,6 @@ function open(id: number, app?: string) {
     });
     return;
   }
-  if (id !== mac && !app) return inspectPiece(piece(id)!);
   enterDetail(id);
   if (id === mac) desktop.launch(app);
   else if (id === coffee) {
@@ -167,17 +168,12 @@ function availability(ready: boolean, initial = false) {
 }
 function select(id: number) {
   startDesk();
-  if (failed && id >= 0) open(id);
+  if (failed && id >= 0) inspectPiece(piece(id)!);
   else show(id);
 }
 for (const button of pieces) {
   const id = Number(button.dataset.piece);
   button.onclick = () => {
-    if (id === mac) {
-      startDesk();
-      open(id);
-      return;
-    }
     if (id >= 0 && !model.hidden && id === current) inspectPiece(button);
     else select(id);
   };
@@ -225,9 +221,10 @@ async function loadDesk() {
   const [, ready] = await Promise.all([
     bytes,
     import("./Scene/scene").then(({ mountScene }) =>
-      mountScene(stage, bytes, changed, availability, (id) => {
-        if (id !== mac && (id !== current || !piece(id))) return;
-        return () => open(id);
+      mountScene(stage, bytes, changed, availability, (id, screen) => {
+        if (id === mac && screen) return () => open(mac);
+        const button = piece(id);
+        if (button && id === current) return () => inspectPiece(button);
       }),
     ),
   ]);

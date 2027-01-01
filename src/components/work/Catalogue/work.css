@@ -1,3 +1,4 @@
+@import "../prints.css";
 .work {
   padding: var(--page-top) 0 115px;
   letter-spacing: -0.027em;
@@ -213,10 +214,10 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .work :is(.plate svg, .thumb svg, .thumb img, .byline img, #stories img) {
+  .work :is(.thumb img, .byline img, #stories img) {
     transition: transform 0.24s cubic-bezier(0.22, 0.8, 0.32, 1);
   }
-  .work a:hover :is(.plate svg, .thumb svg, .thumb img) {
+  .work a:hover .thumb img {
     transform: translateY(-2%) scale(1.045) rotate(-2deg);
   }
   .work a:not(#other-tools a):hover img {

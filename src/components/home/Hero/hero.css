@@ -277,12 +277,6 @@ dialog::backdrop {
     min-height: 1.29em;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .object:hover {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-  }
-}
 .credits,
 .credit-note,
 .credits > div span {

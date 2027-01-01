@@ -7,7 +7,6 @@ import { objects } from "./models";
 export type DeskViewer = ReturnType<typeof viewer>;
 type ObjectName = keyof typeof objects;
 const surfaces: Partial<Record<ObjectName, string>> = {
-  mac: "screen",
   pod: "touch",
   cup: "coffee",
   station: "dolce",
@@ -106,6 +105,7 @@ export function viewer(
         size,
         bounds.getBoundingSphere(new T.Sphere()).radius * 2.03,
       );
+    camera.near = name === "mac" ? size : 0.1;
     targetZoom = camera.zoom = 1;
     onZoom?.(1);
     resize(canvas.clientWidth, canvas.clientHeight);

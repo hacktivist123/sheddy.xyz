@@ -2,10 +2,11 @@ type Camera = {
   zoom(factor: number, immediate?: boolean): boolean;
   rotate(dx: number, dy: number, immediate?: boolean): void;
   tap?(event: PointerEvent): void;
-  hit?(event: PointerEvent): number;
+  hit?(event: PointerEvent): { id: number; screen: boolean } | undefined;
   hover?(event?: PointerEvent): void;
   choose(id: number): void;
-  action?(id: number): (() => void) | undefined;
+  keyboardAction?(): (() => void) | undefined;
+  action?(id: number, screen: boolean): (() => void) | undefined;
 };
 
 export function bindCamera(
@@ -60,12 +61,12 @@ export function bindCamera(
       full.focus({ preventScroll: true });
   };
   document.addEventListener("fullscreenchange", sync);
-  function exitFullscreen() {
+  async function exitFullscreen() {
     cancel();
     drag = undefined;
     span = 0;
     if (modal.open) modal.close();
-    if (root.fullscreenElement === stage) void document.exitFullscreen();
+    if (root.fullscreenElement === stage) await document.exitFullscreen();
   }
   canvas.addEventListener("webglcontextlost", exitFullscreen);
   full.onclick = async () => {
@@ -97,6 +98,12 @@ export function bindCamera(
     }
     if (e.target !== canvas || e.metaKey || e.ctrlKey || e.altKey) return;
     switch (e.key) {
+      case "Enter": {
+        const action = camera.keyboardAction?.();
+        if (!action || e.repeat) return;
+        void exitFullscreen().then(action);
+        break;
+      }
       case "Home":
         reset();
         break;
@@ -164,15 +171,14 @@ export function bindCamera(
     cancel();
     tap = { x: e.clientX, y: e.clientY, at: now };
     if (camera.tap) return camera.tap(e);
-    const id = camera.hit?.(e) ?? -1;
-    if (id >= 0)
+    const hit = camera.hit?.(e);
+    if (hit && hit.id >= 0)
       timer = window.setTimeout(async () => {
         if (holder.hidden) return;
-        const action = camera.action?.(id);
-        if (!action) return camera.choose(id);
+        const action = camera.action?.(hit.id, hit.screen);
+        if (!action) return camera.choose(hit.id);
         // Leave the fullscreen focus boundary before focusing an object.
-        if (modal.open) modal.close();
-        if (root.fullscreenElement === stage) await document.exitFullscreen();
+        await exitFullscreen();
         action();
       }, 310);
   };

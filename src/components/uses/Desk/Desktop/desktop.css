@@ -443,9 +443,15 @@ button {
   border: 0;
   cursor: pointer;
 }
-button:focus-visible {
-  outline: 2px solid #4388f5;
+:is(button, a, canvas) {
+  -webkit-tap-highlight-color: transparent;
+}
+:is(button, a):focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+:is(.chip, .primary):focus-visible {
+  outline-color: var(--ink);
 }
 [hidden] {
   display: none !important;
@@ -481,8 +487,17 @@ button:focus-visible {
 .inspect canvas:active {
   cursor: grabbing;
 }
-.inspect canvas:focus-visible {
-  outline-offset: -3px;
+.projecting canvas:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.inspect:not(.projecting) canvas {
+  outline: none;
+}
+.inspect canvas:focus-visible ~ .model-status {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
 }
 .inspect .back {
   position: absolute;
@@ -560,10 +575,10 @@ button:focus-visible {
   padding: 2px 5px;
   border-radius: 4px;
 }
-.files button:focus span {
-  background: #146ae6;
+.files button:focus-visible span {
+  background: #191b1a;
 }
-.files button:focus img {
+.files button:focus-visible img {
   background: #0003;
   border-radius: 6px;
 }
@@ -592,7 +607,7 @@ button:focus-visible {
   text-align: left;
 }
 .popup button:is(:hover, :focus-visible) {
-  background: #176de5;
+  background: #474946;
   color: white;
   outline: 0;
 }

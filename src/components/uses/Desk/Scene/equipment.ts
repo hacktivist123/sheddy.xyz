@@ -81,8 +81,8 @@ export const equipment = [
     "MacBook Air",
     "My daily driver, the 15-inch M5 MacBook Air.",
     "MacBookOpen",
-    0.26,
-    0.72,
+    -0.12,
+    0.42,
   ],
   ["Closed MacBook", "MacBook Pro", "M5 Pro.", "MacBookClosed", -0.19, 0.95],
   [
