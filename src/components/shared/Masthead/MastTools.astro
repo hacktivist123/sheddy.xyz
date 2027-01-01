@@ -1,0 +1,18 @@
+---
+import ThemeToggle from "@/components/shared/ThemeToggle/ThemeToggle.astro";
+---
+<div class="mast-tools">
+<button id="sound" type="button" aria-label="Sound" aria-pressed="false" aria-describedby="sound-tip">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class="sound-muted">
+      <path d="M3 3l18 18M8 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4l5 4v-6M10.4 7.1 13 5v4.7M17 9a5 5 0 0 1 .9 5"/>
+    </g>
+    <g class="sound-playing">
+      <path d="M3 10a1 1 0 0 1 1-1h4l5-4v14l-5-4H4a1 1 0 0 1-1-1z"/>
+      <path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6a8.5 8.5 0 0 1 0 12"/>
+    </g>
+  </svg>
+  <span id="sound-tip" role="tooltip">Sound off</span>
+</button>
+<ThemeToggle />
+</div>

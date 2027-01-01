@@ -7,6 +7,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { gsap } from "gsap";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { seatDistance, turnSeat, verticalFov } from "./seat";
 import { bindCamera } from "./camera";
 
 import { certificates } from "./frames";
@@ -104,7 +105,8 @@ export async function mountScene(
   const clamp = gsap.utils.clamp,
     V = T.Vector3,
     scene = new T.Scene(),
-    cam = new T.PerspectiveCamera(34, 1, 0.01, 30);
+    cam = new T.PerspectiveCamera(verticalFov, 1, 0.01, 30);
+  const seatPitch = 0.2, seatYaw = 0.02;
   const state = { wall: 1, yaw: 0.08, pitch: 0.32, zoom: 1, x: 0, y: 0, z: 0 },
     goal = { ...state };
   let selected = -1,
@@ -178,6 +180,15 @@ export async function mountScene(
         state.yaw - 0.57 * pan,
       )
       .add(center);
+    if (state.wall) {
+      const offset = new V()
+        .setFromSphericalCoords(distance, Math.PI / 2 - seatPitch, seatYaw)
+        .sub(cam.position)
+        .add(center)
+        .multiplyScalar(state.wall * (1 - pan));
+      cam.position.add(offset);
+      center.add(offset);
+    }
     cam.lookAt(center);
     cam.updateProjectionMatrix();
     renderer.render(scene, cam);
@@ -217,9 +228,9 @@ export async function mountScene(
     if (i <= 0)
       return {
         wall: 1,
-        yaw: 0.02,
-        pitch: 0.19,
-        zoom: homeDistance,
+        yaw: seatYaw,
+        pitch: seatPitch,
+        zoom: seatDistance(ratio),
         x: 0,
         y: 0.185,
         z: 0,
@@ -470,6 +481,7 @@ export async function mountScene(
   canvas.addEventListener("webglcontextlost", () => {
     gsap.killTweensOf(state);
     preview(-1);
+    delete stage.dataset.arriving;
     flight?.kill();
     availability(false);
   });
@@ -521,6 +533,7 @@ export async function mountScene(
     selected = -1;
     changed(-1);
     preview(-1);
+    delete stage.dataset.arriving;
     flight?.kill();
     gsap.killTweensOf(state);
 
@@ -535,7 +548,8 @@ export async function mountScene(
     }
     Object.assign(state, {
       ...end,
-      zoom: end.zoom * 1.46,
+      wall: 0,
+      zoom: homeDistance * 1.46,
       pitch: 0.086,
       y: 0.4,
       x: -0.19,
@@ -543,17 +557,37 @@ export async function mountScene(
     });
     // Paint the entrance pose before the browser can show the settled desk.
     blind.position.y = 0;
+    stage.dataset.arriving = "";
     render();
-    flight = gsap.timeline({ onUpdate: schedule });
-    flight.to(
-      blind.position,
-      { y: 1.84, duration: 1.74, ease: "power2.inOut" },
-      0,
-    );
-    flight.to(state, { ...end, duration: 2.24, ease: "power2.inOut" }, 0);
+    const start = { ...state };
+    const path = { progress: 0 };
+    const duration = 1.95;
+    flight = gsap.timeline({
+      onUpdate: schedule,
+      onComplete: () => { flight = undefined; },
+    });
+    flight.to(blind.position, { y: 1.84, duration: 1.4, ease: "power2.inOut" }, 0);
+    flight.to(path, {
+      progress: 1,
+      duration,
+      ease: "power1.inOut",
+      onUpdate() {
+        const t = path.progress;
+        const arc = Math.sin(Math.PI * t);
+        const mix = T.MathUtils.lerp;
+        state.wall = t;
+        state.zoom = start.zoom * (end.zoom / start.zoom) ** t;
+        state.x = mix(start.x, end.x, t) + 0.08 * arc;
+        state.y = mix(start.y, end.y, t) + 0.03 * arc;
+        state.yaw = mix(start.yaw, end.yaw, t) - 0.065 * arc;
+        state.pitch = mix(start.pitch, end.pitch, t);
+      },
+    }, 0);
+    flight.call(() => { delete stage.dataset.arriving; }, [], duration * 0.8);
   }
   function launch(host: HTMLElement, done: () => void) {
     cancel();
+    delete stage.dataset.arriving;
     flight?.kill();
     gsap.killTweensOf(state);
     preview(-1);
@@ -565,9 +599,10 @@ export async function mountScene(
     const start = { ...state },
       center = laptop.getWorldPosition(new V());
     const pan = start.wall * T.MathUtils.smoothstep(start.yaw, 0.2, 0.82);
-    start.x += (-2.31 - start.x) * pan;
-    start.y += (0.5 - start.y) * pan;
-    start.z += (desktop.min.z + 0.03 - start.z) * pan;
+    const target = cam.getWorldDirection(new V()).multiplyScalar(start.zoom).add(cam.position);
+    start.x = target.x;
+    start.y = target.y;
+    start.z = target.z;
     start.yaw -= 0.57 * pan;
     start.wall = 0;
     const normal = laptop.getWorldDirection(new V());
@@ -643,12 +678,32 @@ export async function mountScene(
   await renderer.compileAsync(scene, cam);
   compiled = true;
   new ResizeObserver(() => resize()).observe(stage);
-  canvas.addEventListener("pointerdown", stopEntrance);
+  let idle = 0;
+  function showControls() {
+    delete stage.dataset.quiet;
+    clearTimeout(idle);
+    idle = window.setTimeout(() => {
+      if (selected === -1) stage.dataset.quiet = "";
+    }, 4000);
+  }
+
+  const deskRoom = stage.closest(".desk-room")!;
+  for (const event of [
+    "pointermove",
+    "pointerdown",
+    "focusin",
+    "keydown",
+  ])
+    deskRoom.addEventListener(event, showControls, { passive: true });
+  showControls();
   function stopEntrance() {
     if (!stage.closest("[data-flying]") && flight) {
+      delete stage.dataset.arriving;
+      if (flight.isActive()) Object.assign(state, goal);
       flight.kill();
       flight = undefined;
       studio.blinds.position.y = 1.84;
+      schedule();
     }
   }
   let hoverFrame = 0;
@@ -669,11 +724,14 @@ export async function mountScene(
       return true;
     },
     rotate(dx, dy, immediate) {
+      stopEntrance();
       const start = immediate ? state : goal;
-      const next = {
-        yaw: clamp(-0.82, 0.82, start.yaw + dx),
-        pitch: clamp(0.035, selected > 0 ? 1.1 : 0.92, start.pitch + dy),
-      };
+      const next = selected <= 0
+        ? turnSeat(start, dx, dy, cam.aspect)
+        : {
+            yaw: clamp(-0.82, 0.82, start.yaw + dx),
+            pitch: clamp(0.035, 1.1, start.pitch + dy),
+          };
       if (immediate) {
         gsap.killTweensOf(state, "yaw,pitch");
         Object.assign(state, next);
@@ -685,7 +743,7 @@ export async function mountScene(
       cancelAnimationFrame(hoverFrame);
       if (!e) return preview(-1);
       hoverFrame = requestAnimationFrame(() => {
-        const hit = !gsap.isTweening(state) ? pick(e) : undefined;
+        const hit = !flight?.isActive() && !gsap.isTweening(state) ? pick(e) : undefined;
         preview(hit?.object.userData.item ?? -1, hit?.point);
       });
     },
@@ -699,6 +757,7 @@ export async function mountScene(
     enter,
     launch,
     stop: () => {
+      delete stage.dataset.arriving;
       flight?.kill();
       cancel();
     },

@@ -29,7 +29,9 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .desk-scene:has(canvas:not([hidden])) .desk-poster {
-    transition: opacity 180ms ease-out, visibility 0s 180ms;
+    transition:
+      opacity 180ms ease-out,
+      visibility 0s 180ms;
   }
 }
 .desk-scene :is(canvas, img) {
@@ -95,15 +97,68 @@
 .canvas:has(.desk-room) {
   padding-inline: 0;
 }
+
 .canvas:has(.desk-room) .mast {
-  margin-inline: var(--gutter);
+  position: absolute;
+  inset: max(12px, env(safe-area-inset-top)) 0 auto;
+  height: 44px;
+  margin-left: max(clamp(16px, 3vw, 44px), env(safe-area-inset-left));
+  margin-right: max(clamp(16px, 3vw, 44px), env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  color: white;
+}
+.canvas:has(.desk-room) .mast nav {
+  display: none;
+}
+.mast .brand,
+.mast #open-index {
+  pointer-events: auto;
+  color: white;
+  filter: drop-shadow(0 1px 3px #0006);
+}
+html .canvas .mast .brand svg {
+  color: white;
+  width: clamp(68px, 9vw, 105px);
+  height: auto;
+}
+.mast #open-index {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.mast #open-index span {
+  font-size: 21px;
+}
+.canvas:has(#desk-space:not([hidden])) .mast,
+.canvas:has([data-flying]) .mast {
+  display: none;
+}
+
+.desk-scene:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 125px;
+  background: linear-gradient(#10111dbc, transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#site-index .mast-tools {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
 }
 .desk-room,
 .setup-sheet {
   position: relative;
 }
 .desk-room {
-  height: max(320px, calc(100svh - var(--mast-height)));
+  height: 100svh;
   isolation: isolate;
   container-type: inline-size;
 }
@@ -165,6 +220,7 @@
   display: none;
 }
 .desk-room .desk-dock {
+  bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 2;
   font:
     13px -apple-system,
@@ -189,7 +245,9 @@
   font-size: 13px;
 }
 .desk-scene .desk-glass {
-  top: 10px;
+  right: 50%;
+  translate: 50% 0;
+  top: max(12px, env(safe-area-inset-top));
   bottom: auto;
 }
 .desk-scene .desk-glass:before,
@@ -205,7 +263,8 @@
 }
 .desk-caption {
   position: absolute;
-  top: 14px;
+  top: auto;
+  bottom: 112px;
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
@@ -230,19 +289,32 @@
 .uses .entry b:has(> span:only-child) {
   display: block;
 }
-@media (max-width: 600px) {
-  .desk-caption {
-    top: 64px;
-  }
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .desk-scene [data-tag] {
     transition: opacity 0.14s ease;
   }
 }
-@media (max-height: 480px) {
-  .canvas:has(.desk-room) { --mast-height: 68px; }
-  .desk-room { height: max(240px, calc(100svh - var(--mast-height))); }
+@container (width < 390px) {
+  .desk-room .desk-scene .desk-glass {
+    top: calc(52px + max(12px, env(safe-area-inset-top)));
+    right: 12px;
+    translate: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-room :is(.desk-dock, .desk-glass) {
+    transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .desk-room:has([data-arriving])
+    :is(.desk-dock, .desk-glass):not(:hover, :focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .desk-room:has([data-quiet])
+    :is(.desk-dock, .desk-glass):not(:hover, :focus-within) {
+    opacity: 0.74;
+  }
 }
 .desk-caption:has(.wait-dots) {
   top: auto;
@@ -254,7 +326,9 @@
   padding: 0;
   pointer-events: none;
 }
-.desk-caption:has(.wait-dots) strong { display: none; }
+.desk-caption:has(.wait-dots) strong {
+  display: none;
+}
 .desk-caption:has(.wait-dots) .wait-dots > span {
   background: white;
   box-shadow: 0 1px 3px #0009;

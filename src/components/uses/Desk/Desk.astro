@@ -32,9 +32,9 @@ const items = [
         const time = hour >= 7 && hour < 19 ? "day" : "night";
         const stage = poster.parentElement;
         const ratio = stage.clientWidth / stage.clientHeight;
-        const size = ratio < 0.63 ? "phone" : ratio < 0.98 ? "tablet"
-          : ratio < 1.29 ? "square" : ratio < 2.55 ? "wide" : "panorama";
         const settled = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const size = ratio < 0.63 ? "phone" : ratio < 0.98 ? "tablet"
+          : ratio < (settled ? 1.53 : 1.29) ? "square" : ratio < 2.55 ? "wide" : "panorama";
         stage.dataset.time = time;
         poster.src = `/uses/room-${size}-${time}${settled ? "-open" : ""}.webp`;
       })();

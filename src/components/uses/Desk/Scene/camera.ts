@@ -139,6 +139,8 @@ export function bindCamera(
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (camera.hit && !drag.moved && e.pointerType === "touch" && !expanded() &&
+        Math.abs(dy) > Math.abs(dx)) return;
     if (!drag.moved) cancel();
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: true };
     camera.rotate(

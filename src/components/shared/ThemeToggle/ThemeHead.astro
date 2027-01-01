@@ -1,7 +1,7 @@
 ---
 import InkTransition from "@/components/shared/Masthead/InkTransition.astro";
 ---
-<InkTransition />
+{Astro.props.transition !== false && <InkTransition />}
 <!-- Resolve before styles paint so navigation never flashes the other theme. -->
 <meta name="theme-color" content="#f8f8f5" />
 <script is:inline>
