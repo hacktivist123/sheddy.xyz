@@ -44,9 +44,16 @@
   cursor: grab;
   touch-action: pan-y;
 }
-.desk-scene canvas:focus-visible {
-  outline: 2px solid white;
-  outline-offset: -5px;
+.desk-scene:has(.desk-glass:not([hidden])) canvas:focus-visible {
+  outline: none;
+}
+.desk-scene canvas:focus-visible ~ .desk-glass::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 35%;
+  right: 35%;
+  border-bottom: 2px solid #17232c;
 }
 .desk-scene[data-peek] canvas {
   cursor: pointer;

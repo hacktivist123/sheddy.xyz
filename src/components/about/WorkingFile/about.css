@@ -162,7 +162,6 @@ body.composing {
   background: #e7e9de;
 }
 .file-tabs button:focus-visible,
-.sheet:focus-visible,
 summary:focus-visible {
   outline-offset: -3px;
 }
@@ -178,6 +177,13 @@ summary:focus-visible {
   background: #fffefa;
   box-shadow: 0 2px 4px #20352d10;
   border-radius: 7px;
+}
+.sheet:focus-visible {
+  outline: none;
+}
+.sheet:focus-visible header h2 {
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
 }
 .sheet header {
   display: flex;

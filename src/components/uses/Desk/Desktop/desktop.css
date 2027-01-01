@@ -487,11 +487,11 @@ button {
 .inspect canvas:active {
   cursor: grabbing;
 }
-.projecting canvas:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
+.projecting canvas:focus-visible ~ .projection .song strong {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
 }
-.inspect:not(.projecting) canvas {
+.inspect canvas {
   outline: none;
 }
 .inspect canvas:focus-visible ~ .model-status {

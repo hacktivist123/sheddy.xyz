@@ -48,7 +48,13 @@
     cursor: var(--drag, grab);
     user-select: none;
     -webkit-user-select: none;
-    outline-offset: 3px;
+  }
+  .reel-window:focus-visible {
+    outline: none;
+  }
+  .reel-window:focus-visible .slot[data-diff="0"] .word {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.08em;
   }
   @container gallery (max-width: 560px) {
     .reel-window {
