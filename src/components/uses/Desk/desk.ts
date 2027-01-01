@@ -123,7 +123,7 @@ function open(id: number, app?: string) {
     });
     return;
   }
-  if (id !== mac && id !== coffee) return inspectPiece(piece(id)!);
+  if (id !== mac && !app) return inspectPiece(piece(id)!);
   enterDetail(id);
   if (id === mac) desktop.launch(app);
   else if (id === coffee) {
@@ -226,7 +226,7 @@ async function loadDesk() {
     bytes,
     import("./Scene/scene").then(({ mountScene }) =>
       mountScene(stage, bytes, changed, availability, (id) => {
-        if (id !== mac && id !== coffee && (id !== current || !piece(id))) return;
+        if (id !== mac && (id !== current || !piece(id))) return;
         return () => open(id);
       }),
     ),
