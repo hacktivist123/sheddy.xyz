@@ -1,13 +1,28 @@
 import { arrow } from "@/components/shared/arrow";
-import portrait from "@/assets/portrait.jpg";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
 export function cameraRoll(root: HTMLElement) {
   const photos = [
-    [portrait.src, "On the clock", "Black shirt, arms folded"],
-    ["/home/fitness-profile.jpg", "After hours", "Blue running glasses"],
-    ["/home/headshot.webp", "Brick by brick", "A portrait by a brick wall"],
-    ["/home/photo.webp", "Short hair", "A portrait in a denim jacket"],
+    ["Yellow facade", "A yellow building in the sun at a busy crossing"],
+    ["In orbit", "A curve of white lights above a concert crowd"],
+    ["Still water", "A white boat reflected in the water below the skyline"],
+    ["Cut glass", "A glowing globe of glass beads under a staircase"],
+    ["Ironwork", "An ornate black gate beneath a stone arch"],
+    ["Under the arches", "Curved steel ribs and glass over a station concourse"],
+    ["Out of focus", "Soft white points of light against magenta"],
+    ["Coffee break", "Coffee and a pastry on a sunlit wooden table"],
+    ["Silver curves", "Curved metal supports against a blue sky"],
+    ["After dark", "A Ferris wheel and a lit spire through bare branches"],
+    ["On the canal", "A crane by the water beneath wispy clouds"],
+    ["Lavender", "Purple flower spikes among green leaves"],
+    ["Window grid", "A grid of office windows under scattered clouds"],
+    ["Street art", "A painted wall beside a canal crane"],
+    ["Fountain", "A floodlit fountain against the night sky"],
+    ["House lights", "Rows of suspended lights over a stage"],
+    ["Cloud cover", "White clouds framed by glass towers"],
+    ["In neon", "A yellow sign reading Low Slow Big Bold on a red wall"],
+    ["Red spire", "A Gothic tower lit red and violet at night"],
+    ["Closing time", "A warmly lit shop window below a dark facade"],
   ];
   const count = photos.length;
   const wrap = (n: number) => ((n % count) + count) % count;
@@ -28,7 +43,7 @@ export function cameraRoll(root: HTMLElement) {
   root.innerHTML = `<section class="roll" aria-label="Camera roll">
     <div class="rr-nav"><span class="rr-name">Camera roll</span></div>
     <div class="rr-field">
-      ${photos.map(([src, title, alt]) => `<button class="print" aria-label="View ${title}"><img draggable="false" src="${src}" alt="${alt}"></button>`).join("")}
+      ${photos.map(([title, alt]) => `<button class="print" aria-label="View ${title}"><img draggable="false" alt="${alt}"></button>`).join("")}
       <svg class="rr-ticks" viewBox="0 0 800 460" aria-hidden="true">
         ${Array.from({ length: 67 }, (_, i) => `<path d="M400 399v${i % 5 ? 8 : 16}" transform="rotate(${(i - 33) * 2} 400 752)" stroke="#24345b" opacity=".5"/>`).join("")}
         <path d="M393 390l7 7 7-7Z" fill="#2e49ad"/>
@@ -48,7 +63,7 @@ export function cameraRoll(root: HTMLElement) {
   function caption() {
     find(".rr-count").textContent =
       "Frame " + num(active) + " / " + num(count - 1);
-    find(".rr-caption").textContent = photos[active][1];
+    find(".rr-caption").textContent = photos[active][0];
     cards.forEach((b, i) =>
       b.setAttribute("aria-pressed", String(active === i)),
     );
@@ -65,13 +80,20 @@ export function cameraRoll(root: HTMLElement) {
       radius = width * 2.95;
     const animate = duration && motionOK();
     cards.forEach((b, i) => {
-      // Keep the fourth print behind the arc until it enters from either side.
-      const slot = wrap(i - active + 1) - 1,
-        hidden = slot > 1;
+      // Stage one extra print on each side of the three visible photos.
+      const slot = wrap(i - active + 2) - 2,
+        hidden = Math.abs(slot) > 1;
+      if (slot > 2) {
+        b.hidden = true;
+        return;
+      }
+      b.hidden = false;
+      const img = b.querySelector("img")!;
+      if (!img.src) img.src = `/home/roll/${num(i)}.webp`;
       const angle = slot * 0.358 + dx / radius;
       const x = w / 2 + Math.sin(angle) * radius - width / 2;
       const y = h * 0.425 + (1 - Math.cos(angle)) * radius - height / 2;
-      b.style.zIndex = String(i === active ? 5 : 4 - wrap(i - active));
+      b.style.zIndex = String(i === active ? 5 : 4 - Math.abs(slot));
       b.style.pointerEvents = hidden ? "none" : "";
       b.tabIndex = hidden ? -1 : 0;
       b.setAttribute("aria-hidden", String(hidden));

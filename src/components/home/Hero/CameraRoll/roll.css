@@ -107,14 +107,8 @@ dialog:has(.roll) #close {
   outline: 3px solid white;
   outline-offset: -6px;
 }
-.rr-field .print:nth-child(2) img {
-  object-position: center 42%;
-}
-.rr-field .print:nth-child(3) img {
-  object-position: center 18%;
-}
-.rr-field .print:nth-child(4) img {
-  object-position: center 26%;
+.rr-field .print[hidden] {
+  display: none;
 }
 .roll .rr-arrows button {
   display: grid;
