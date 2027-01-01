@@ -133,32 +133,81 @@ export function skyline(day: boolean) {
       x += w + r() * 18;
     }
   }
+  // Old Trafford sits behind the quays. Use the skyline's cool shadows
+  // and keep the lettering small enough to read as part of the East Stand.
   g.save();
   g.translate(2400, 600);
-  g.scale(0.97, 0.97);
-  rect(-162, -53, 324, 74, "#202039");
-  rect(-149, -51, 298, 40, gradient(-51, 40, "#a32841", "#54192e"));
-  rect(-166, -58, 332, 7, "#161f34");
-  for (let i = -156; i < 156; i += 12) {
-    rect(i, -12, 7, 25, "#10182a");
-    line(i, -57, i + 6, -76, "#bcbdd5", 1.6);
-    line(i + 6, -76, i + 12, -57, "#747ca4", 1.5);
-    rect(i, 1, 6, 3, "#ffe1a5");
+  const steel = day ? "#8997a1" : "#45485e";
+  const rim = day ? "#c0c7ca" : "#77748a";
+  const shade = day ? "#546777" : "#232a43";
+  const glass = day
+    ? gradient(-50, 60, "#81949f", "#acb4b5", "#5e7180")
+    : gradient(-50, 60, "#34334b", "#424057", "#20283d");
+
+  // Stepped side stands, set back from the glazed frontage.
+  for (const side of [-1, 1]) {
+    g.save();
+    g.scale(side, 1);
+    rect(93, -37, 58, 49, shade);
+    rect(105, -46, 33, 9, steel);
+    for (let i = 0; i < 6; i++) {
+      const x = 117 + i * 6;
+      const y = -45 + i * 3;
+      rect(x, y, 5, 46, i % 2 ? steel : shade);
+      line(x, y, x + 6, y + 3, rim, 2);
+    }
+    g.restore();
   }
-  line(-153, -76, 157, -76, "#c4cbe0", 2);
-  for (const x of [-154, -68, 68, 154]) {
-    line(x, -60, x, -103, "#c3cce1", 2);
-    line(x, -103, x - 29, -58, "#7782a4", 1.5);
-    line(x, -103, x + 29, -58, "#7782a4", 1.5);
-    halo(x, -103, 16, "#ff425777");
-    rect(x - 2, -105, 4, 3, "#ff7154");
+
+  // A shallow pitched canopy and the fine lattice above it.
+  rect(-114, -48, 228, 62, glass);
+  const roof = (x: number) => -66 + 0.0006 * x * x;
+  for (let x = -120; x < 120; x += 10) {
+    const y = roof(x + 5);
+    line(x, -49, x + 5, y, steel, 1.3);
+    line(x + 5, y, x + 10, -49, shade);
+    line(x, roof(x), x + 10, roof(x + 10), rim, 1.6);
+    rect(x, -48, 1, 58, shade);
+    if (!day && (x / 10) % 3) rect(x + 2, -15, 5, 2, "#d5aa836b");
   }
-  g.shadowBlur = day ? 0 : 10;
-  g.shadowColor = "#ff3021";
-  g.fillStyle = "#fff0e2";
-  g.font = "bold 18px Arial";
+  rect(-122, -53, 244, 6, steel);
+  rect(-122, -54, 244, 2, rim);
+  rect(-115, -47, 230, 4, shade);
+  for (const y of [-34, -23, -12, -1]) rect(-114, y, 228, 2, shade);
+  for (const side of [-1, 1]) {
+    g.save();
+    g.scale(side, 1);
+    // Canted corner supports and brick stair towers.
+    rect(46, -42, 22, 48, day ? "#895e5d" : "#533142");
+    rect(62, -42, 6, 48, "#261e343b");
+    for (const y of [-31, -20, -9]) {
+      rect(51, y, 9, 3, shade);
+      if (!day) rect(51, y, 4, 2, "#ecb9868c");
+    }
+    line(119, 9, 102, -62, shade, 13);
+    line(114, 9, 98, -62, steel, 8);
+    line(110, 9, 94, -62, rim, 2);
+    for (const x of [24, 74, 91]) line(x, -69, x, -51, steel, 1.6);
+    g.restore();
+  }
+  rect(-49, -43, 98, 14, shade);
+  g.fillStyle = day ? "#964643" : "#d5837a";
+  g.font = "bold 8px Arial";
   g.textAlign = "center";
-  g.fillText("MANCHESTER UNITED", 0, -24);
+  g.fillText("MANCHESTER UNITED", 0, -33);
+  // Break up the base with overlapping roofs on the near bank.
+  for (const [x, w, h] of [
+    [-162, 64, 16],
+    [-99, 61, 10],
+    [-38, 80, 18],
+    [42, 53, 13],
+    [94, 72, 22],
+  ]) {
+    rect(x, 14 - h, w, h, day ? "#647682" : "#19223a");
+    rect(x, 13 - h, w, 2, steel);
+    rect(x + 6, 10 - h, w / 4, 3, shade);
+    if (!day) rect(x + w * 0.6, 18 - h, 8, 2, "#ebc49799");
+  }
   g.restore();
   rect(0, 614, 4096, 46, day ? "#536365" : "#14182d");
   const lights: [number, string][] = [];
