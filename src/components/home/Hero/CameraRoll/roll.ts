@@ -43,7 +43,7 @@ export function cameraRoll(root: HTMLElement) {
   root.innerHTML = `<section class="roll" aria-label="Camera roll">
     <div class="rr-nav"><span class="rr-name">Camera roll</span></div>
     <div class="rr-field">
-      ${photos.map(([title, alt]) => `<button class="print" aria-label="View ${title}"><img draggable="false" alt="${alt}"></button>`).join("")}
+      ${photos.map(([title, alt], i) => `<button class="print" aria-label="View ${title}" aria-describedby="roll-photo-${i}"><img id="roll-photo-${i}" draggable="false" alt="${alt}"></button>`).join("")}
       <svg class="rr-ticks" viewBox="0 0 800 460" aria-hidden="true">
         ${Array.from({ length: 67 }, (_, i) => `<path d="M400 399v${i % 5 ? 8 : 16}" transform="rotate(${(i - 33) * 2} 400 752)" stroke="#24345b" opacity=".5"/>`).join("")}
         <path d="M393 390l7 7 7-7Z" fill="#2e49ad"/>
@@ -80,13 +80,13 @@ export function cameraRoll(root: HTMLElement) {
       radius = width * 2.95;
     const animate = duration && motionOK();
     cards.forEach((b, i) => {
-      // Stage one extra print on each side of the three visible photos.
       const slot = wrap(i - active + 2) - 2,
         hidden = Math.abs(slot) > 1;
       if (slot > 2) {
         b.hidden = true;
         return;
       }
+      const entering = b.hidden;
       b.hidden = false;
       const img = b.querySelector("img")!;
       if (!img.src) img.src = `/home/roll/${num(i)}.webp`;
@@ -105,12 +105,10 @@ export function cameraRoll(root: HTMLElement) {
         overwrite: true,
       };
       if (!dx) Object.assign(end, { width, height });
-      if (!animate) {
+      if (!animate || entering) {
         gsap.set(b, end);
         return;
       }
-      if (Math.abs(Number(gsap.getProperty(b, "x")) - x) > width * 1.95)
-        gsap.set(b, { ...end, opacity: 0 });
       gsap.to(b, { ...end, duration, ease: "power3.out" });
     });
   }
