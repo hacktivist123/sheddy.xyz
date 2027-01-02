@@ -16,15 +16,19 @@ const posts = await Promise.all(newest.map(async post=>{
   <SectionHeading id="writing-title">Writing<a slot="action" href="/blog">All posts</a></SectionHeading>
   <div class="shelf-stage">
     <div class="volumes-row" role="group" aria-label="Recent articles">
-      {posts.map(({id,data,minutes},i)=>{
-        const {background,color,pop}=edition(id,data.tags[0]);
-        return <button class="volume" aria-pressed={i===0} tabindex={i===0?0:-1} aria-label={i===0 ? "Open article: "+data.title : data.title}
-          style={{"--cloth":background,"--letter":color,"--pop":pop,"--depth":34+minutes*3+"px","--book-height":[376,360,384,368,376,352,372][i%7]+"px"}}>
-            <span class="page-block"></span>
-            <span class="book-front" aria-hidden="true"><Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} /></span>
-            <span class="binding" aria-hidden="true"><span>{data.title}</span></span>
-        </button>
-      })}
+      <div class="shelf-board">
+        <div class="shelf-books">
+          {posts.map(({id,data,minutes},i)=>{
+            const {background,color,pop}=edition(id,data.tags[0]);
+            return <button class="volume" aria-pressed={i===0} tabindex={i===0?0:-1} aria-label={i===0 ? "Open article: "+data.title : data.title}
+              style={{"--cloth":background,"--letter":color,"--pop":pop,"--depth":34+minutes*3+"px","--book-height":[376,360,384,368,376,352,372][i%7]+"px"}}>
+                <span class="page-block"></span>
+                <span class="book-front" aria-hidden="true"><Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} /></span>
+                <span class="binding" aria-hidden="true"><span>{data.title}</span></span>
+            </button>
+          })}
+        </div>
+      </div>
     </div>
   </div>
   <div class="shelf-controls">

@@ -4,19 +4,31 @@
   padding-bottom: clamp(44px, 6vw, 96px);
 }
 
+.shelf-stage,
+.shelf-controls {
+  max-inline-size: 1144px;
+  margin-inline: auto;
+}
+
 .volumes-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: safe center;
-  gap: 3px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   margin-inline: max(-24px, -5vw);
   padding: 52px 24px 0;
-  height: 444px;
 }
-.shelf-stage:after {
+.shelf-board {
+  width: max-content;
+  min-width: 100%;
+}
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 392px;
+}
+.shelf-board:after {
   content: "";
   display: block;
   height: 14px;
@@ -24,7 +36,7 @@
   background: linear-gradient(#cfcfc6, #f0f0ea 2px, #e4e4dc 60%, #d3d3ca);
   box-shadow: 0 10px 18px -8px rgba(25, 27, 26, 0.28);
 }
-html.dark .shelf-stage:after {
+html.dark .shelf-board:after {
   background: linear-gradient(#58667e, #9da9bd 2px, #798498 60%, #58667e);
 }
 #writing button {
