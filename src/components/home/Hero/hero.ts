@@ -75,33 +75,7 @@ function advance(i: number, turns = 1) {
     cube.style.setProperty("--angle", -24 - 90 * turn + "deg");
   } else if (i === 2) {
     volume = (volume + 1) % books.length;
-    books.forEach((book, j) => {
-      const open = j === volume;
-      book.toggleAttribute("data-open", open);
-      // The spine and face occupy fixed slots. Move and scale the binding only.
-      const shifted = j > 0 && j <= volume;
-      move(
-        book,
-        {
-          xPercent: shifted ? (-0.39 / 0.17) * 100 : 0,
-          scaleX: (open ? 0.56 : 0.17) / (j === 0 ? 0.56 : 0.17),
-          transformOrigin: "left",
-        },
-        0.28,
-      );
-      move(
-        book.querySelector(".jacket")!,
-        {
-          x: 0,
-          y: 0,
-          xPercent: -50,
-          yPercent: -50,
-          opacity: open ? 1 : 0,
-          scaleX: open ? (j === 0 ? 1 : 0.17 / 0.56) : 0.15,
-        },
-        0.23,
-      );
-    });
+    books.forEach((book, j) => book.toggleAttribute("data-open", j === volume));
   }
 }
 function openIdea(i: number, trigger: HTMLElement) {

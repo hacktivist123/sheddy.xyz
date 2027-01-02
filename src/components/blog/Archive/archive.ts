@@ -1,4 +1,4 @@
-import { shelfMotion, turnBook } from "../shelf-motion";
+import { shelfMotion } from "../shelf-motion";
 import { arrow } from "@/components/shared/arrow";
 import { gsap } from "gsap";
 import { motionOK } from "@/lib/motion";
@@ -253,7 +253,6 @@ const spines = [...archive.querySelectorAll<HTMLAnchorElement>(".spine")];
 const feature = find<HTMLAnchorElement>(".feature");
 const cascade = spines.length ? shelfMotion(find(".timeline"), spines) : undefined;
 let selected = spines.at(-1);
-let stopTurn: (() => void) | undefined;
 function selectSpine(spine: HTMLAnchorElement, animate = true) {
   if (selected === spine) return;
   if (selected) {
@@ -266,12 +265,14 @@ function selectSpine(spine: HTMLAnchorElement, animate = true) {
   const row = rows.find((item) => item.dataset.id === spine.dataset.post)!;
   const jacket = row.querySelector<HTMLElement>(".jacket")!;
   const face = find(".face");
-  stopTurn?.();
   face.querySelector(".book-front")!.replaceChildren(jacket.cloneNode(true));
-  face.style.setProperty("--cloth", spine.style.getPropertyValue("--ink-color"));
+  face.style.setProperty("--cloth", jacket.style.backgroundColor);
+  if (animate && motionOK()) {
+    face.removeAttribute("data-open");
+    void face.offsetWidth;
+    face.setAttribute("data-open", "");
+  }
   cascade?.(spine, animate);
-  if (animate && motionOK())
-    stopTurn = turnBook(face, true, face.offsetWidth, spine.offsetWidth);
   feature.href = spine.href;
   find(".duration").textContent =
     row.dataset.date +

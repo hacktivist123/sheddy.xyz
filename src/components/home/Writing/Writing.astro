@@ -3,7 +3,7 @@ import SectionHeading from "@/components/shared/SectionHeading.astro";
 import Jacket from "@/components/blog/Jacket.astro";
 import { getCollection, render } from "astro:content";
 import { arrow } from "@/components/shared/arrow";
-import { notes, coverStyle } from "@/data/book";
+import { notes, edition } from "@/data/book";
 import "./shelf.css";
 const newest = (await getCollection("blog", p=>!p.data.draft)).sort((a,b)=>+b.data.date-+a.data.date).slice(0,14);
 const format = new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
@@ -16,11 +16,13 @@ const posts = await Promise.all(newest.map(async post=>{
   <SectionHeading id="writing-title">Writing<a slot="action" href="/blog">All posts</a></SectionHeading>
   <div class="shelf-stage">
     <div class="volumes-row" role="group" aria-label="Recent articles">
-      {posts.map(({id,data},i)=>{
-        const {background:paper, color:ink}=coverStyle(data.tags[0]);
-        return <button class="volume" aria-pressed={i===0} tabindex={i===0?0:-1} style={{"--cloth":paper,"--letter":ink,"--rise":[96,94,100,99,98,92,96][i%7]+"%"}}>
-          <span class="book-edge" aria-hidden={i===0}><span class="binding"><span>{data.title}</span></span></span>
-          <span class="book-front" aria-hidden={i!==0}><span class="visually-hidden">Open article: </span><Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} /></span>
+      {posts.map(({id,data,minutes},i)=>{
+        const {background,color,pop}=edition(id,data.tags[0]);
+        return <button class="volume" aria-pressed={i===0} tabindex={i===0?0:-1} aria-label={i===0 ? "Open article: "+data.title : data.title}
+          style={{"--cloth":background,"--letter":color,"--pop":pop,"--depth":34+minutes*3+"px","--book-height":[376,360,384,368,376,352,372][i%7]+"px"}}>
+            <span class="page-block"></span>
+            <span class="book-front" aria-hidden="true"><Jacket id={id} tag={data.tags[0]} title={data.title} number={i+1} /></span>
+            <span class="binding" aria-hidden="true"><span>{data.title}</span></span>
         </button>
       })}
     </div>

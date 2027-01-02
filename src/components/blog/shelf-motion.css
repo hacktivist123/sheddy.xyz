@@ -1,20 +1,67 @@
-.book-front {
-  display: block;
-  height: 100%;
-  transform-origin: left center;
-  transform: perspective(1500px) rotateY(5deg);
-  pointer-events: none;
+.volume,
+.volumes > span,
+.face {
+  height: var(--book-height);
+  --turn: translateZ(0px) rotateY(0deg);
 }
-[data-turn] .book-front,
-[data-turn] .book-edge {
-  display: block;
+.volume[aria-pressed="true"],
+.volumes > span[data-open],
+.face[data-open] {
+  --turn: translateZ(calc(-1 * var(--depth))) rotateY(-84deg);
+}
+.page-block,
+.book-front,
+.binding {
   position: absolute;
+  top: 0;
   left: 0;
-  bottom: 0;
-  width: var(--cover-width);
+  transform-origin: 0 0;
   pointer-events: none;
 }
-[data-turn] .book-edge {
-  width: var(--spine-width);
-  transform-origin: right center;
+.page-block {
+  width: var(--depth);
+  background: repeating-linear-gradient(90deg, #f6efdd 0 1px, #dfd5bd 1px 2px);
+  transform: var(--camera,) var(--turn) rotateX(-90deg);
+}
+.book-front {
+  height: 100%;
+  transform: var(--camera,) var(--turn) translateX(var(--depth)) rotateY(90deg);
+}
+.binding {
+  width: var(--depth);
+  height: 100%;
+  background-color: var(--cloth);
+  color: var(--letter);
+  transform: var(--camera,) var(--turn);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.volume, .volumes > span, .face[data-open])
+    > :is(.binding, .book-front, .page-block) {
+    transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.25, 1);
+  }
+}
+@supports (font: -apple-system-body) {
+  .volumes-row .volume,
+  .volumes > span,
+  .library .face {
+    perspective: none;
+    --origin-x: calc(var(--depth) * 0.5);
+    --origin-y: calc(var(--book-height) * -0.24);
+    --camera: translate(var(--origin-x), var(--origin-y))
+      perspective(var(--distance, 1500px))
+      translate(calc(-1 * var(--origin-x)), calc(-1 * var(--origin-y)));
+  }
+  .volume[aria-pressed="true"] {
+    --origin-x: 138px;
+  }
+  .volumes > span {
+    --distance: 6em;
+  }
+  .volumes > span[data-open] {
+    --origin-x: 0.34em;
+  }
+  .library .face {
+    --distance: calc(var(--height) * 4);
+    --origin-x: calc(var(--height) * 0.375);
+  }
 }

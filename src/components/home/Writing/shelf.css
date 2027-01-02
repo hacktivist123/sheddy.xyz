@@ -3,26 +3,29 @@
   container-type: inline-size;
   padding-bottom: clamp(44px, 6vw, 96px);
 }
-.shelf-stage {
-  position: relative;
+
+.volumes-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: safe center;
+  gap: 3px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-inline: max(-24px, -5vw);
+  padding: 52px 24px 0;
+  height: 444px;
 }
 .shelf-stage:after {
   content: "";
   display: block;
-  height: clamp(8px, 1.2cqw, 16px);
-  background: linear-gradient(var(--line) 1px, var(--surface) 15%, var(--line));
-  border-radius: 0 0 5px 5px;
+  height: 14px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(#cfcfc6, #f0f0ea 2px, #e4e4dc 60%, #d3d3ca);
+  box-shadow: 0 10px 18px -8px rgba(25, 27, 26, 0.28);
 }
-.volumes-row {
-  content-visibility: auto;
-  display: flex;
-  align-items: end;
-  gap: 3px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 24px 5% 0;
-  overscroll-behavior-x: contain;
-  height: calc(clamp(290px, 36cqw, 490px) + 24px);
+html.dark .shelf-stage:after {
+  background: linear-gradient(#58667e, #9da9bd 2px, #798498 60%, #58667e);
 }
 #writing button {
   border: 0;
@@ -31,81 +34,72 @@
   color: inherit;
 }
 .volume {
-  flex: 1 0 44px;
   position: relative;
-  min-width: 0;
-  height: var(--rise);
-
+  flex: none;
+  width: var(--depth);
+  z-index: 1;
+  perspective: 1500px;
+  perspective-origin: 50% -24%;
 }
 .volume[aria-pressed="true"] {
-  flex: 0 0 clamp(196px, 24cqw, 328px);
-  height: 95%;
+  width: 276px;
+  z-index: 2;
 }
-.volume[aria-pressed="false"]:not([data-turn]) .book-front,
-.volume[aria-pressed="true"]:not([data-turn]) .book-edge {
-  display: none;
+.volume .page-block {
+  height: 266px;
+  border: solid var(--cloth);
+  border-width: 5px 3px 0;
 }
-.volume[data-turn] .book-edge { transform-origin: right center; }
-.volume[aria-pressed="true"] { z-index: 1; }
-.binding {
-  position: absolute;
-  inset: 3% 0 0;
-  container-type: size;
-  overflow: hidden;
+.volume .book-front {
+  width: 268px;
+}
+.volume .binding {
   border-radius: 3px;
-  color: var(--letter);
-  background:
-    linear-gradient(90deg, #0003, transparent 16%, #fff1 45%, #0003),
-    repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 3px),
-    var(--cloth);
-  font: 500 clamp(12px, 1.25cqw, 18px)/1.14 var(--sans);
+  font:
+    500 14px/17px "Book Geist",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
   text-align: left;
 }
-.binding span {
-  /* WebKit lays out clamped vertical text horizontally. Rotate the finished lines. */
+.volume .binding span {
   position: absolute;
-  left: 50%;
-  top: 9%;
-  width: 77cqh;
-  transform-origin: top left;
-  transform: rotate(90deg) translateY(-50%);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  inset: 34px 0 52px;
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
-  text-wrap: balance;
 }
-.binding:before {
+.volume .binding:before {
   content: "";
   position: absolute;
-  inset: 5% 0;
-  border-block: 4px double currentColor;
-  opacity: 0.72;
+  inset: 16px 0 14px;
+  border-block: 4px double var(--pop);
+  opacity: 0.85;
 }
-.binding:after {
+.volume .binding:after {
   content: "";
-  width: 7px;
-  height: 7px;
   position: absolute;
+  bottom: 31px;
   left: 50%;
-  bottom: 8%;
-  transform: translateX(-50%);
+  translate: -50%;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--pop);
 }
-.volume .book-edge:after {
-  content: "";
-  position: absolute;
-  inset: 0 0 96%;
-  background: repeating-linear-gradient(90deg, #f4eddd 0 2px, #e3dac7 2px 3px);
-  border-inline: 3px solid var(--cloth);
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-}
-.volume .book-edge {
-  position: absolute;
-  inset: 0;
-  transform-origin: bottom right;
-  pointer-events: none;
+@media (prefers-reduced-motion: no-preference) {
+  .volume {
+    transition:
+      width 0.6s cubic-bezier(0.3, 0.8, 0.25, 1),
+      translate 0.3s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .volume[aria-pressed="false"]:hover {
+      translate: 0 -14px;
+    }
+  }
 }
 .shelf-controls {
   display: flex;
@@ -153,22 +147,5 @@
   #writing .shelf-controls button:hover {
     background: var(--ink);
     color: var(--paper);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .volume .binding,
-  .volume .book-edge:after {
-    transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .volume[aria-pressed="false"]:hover .binding,
-  .volume[aria-pressed="false"]:hover .book-edge:after {
-    transform: translateY(-12px);
-  }
-}
-@container (max-width:850px) {
-  .volumes-row {
-    padding-inline: 4px;
   }
 }

@@ -1,8 +1,3 @@
-import {
-  shelfMotion,
-  turnBook,
-  turnTiming,
-} from "@/components/blog/shelf-motion";
 import { motionOK } from "@/lib/motion";
 
 const shelf = document.querySelector<HTMLElement>("#writing .volumes-row");
@@ -14,58 +9,35 @@ if (shelf) {
   const [prev, next] = document.querySelectorAll<HTMLButtonElement>(
     "#writing .shelf-controls button",
   );
-  const cascade = shelfMotion(shelf, books);
   let current = 0;
-  let reset: (() => void)[] = [];
-  const turns = new Map<HTMLButtonElement, ReturnType<typeof turnBook>>();
   function select(index: number, keyboard = false) {
     if (!shelf) return;
     const i = (index + books.length) % books.length;
+    if (i === current) return;
     const book = books[i];
-    const animate = !keyboard && motionOK();
-    const previous = books[current];
-    if (book === previous) return;
-    const before = books.map((b) => b.getBoundingClientRect().left);
-    // Continue interrupted turns from the same frame as the sliding books.
-    const starts = books.map((b) => turns.get(b)?.progress() ?? (b === previous ? 1 : 0));
-    turns.forEach((stop) => stop());
-    turns.clear();
-    reset.forEach((stop) => stop());
-    reset = [];
-    for (const item of [previous, book]) {
-      const open = item === book;
-      item.setAttribute("aria-pressed", String(open));
-      item.querySelector(".book-edge")!.setAttribute("aria-hidden", String(open));
-      item.querySelector(".book-front")!.setAttribute("aria-hidden", String(!open));
-      item.tabIndex = open ? 0 : -1;
-    }
+    books[current].setAttribute("aria-pressed", "false");
+    books[current].setAttribute(
+      "aria-label",
+      info[current].querySelector("a")!.textContent!,
+    );
+    books[current].tabIndex = -1;
     info[current].hidden = true;
     current = i;
-    info[i].hidden = false;
-    const x = book.offsetLeft - (shelf.clientWidth - book.offsetWidth) / 2;
-    shelf.scrollTo({ left: x, behavior: "instant" });
-    if (keyboard) book.focus({ preventScroll: true });
-    cascade(book, animate);
-    if (!animate) return;
-    const offsets = books.map(
-      (b, j) => before[j] - b.getBoundingClientRect().left,
+    book.setAttribute("aria-pressed", "true");
+    book.setAttribute(
+      "aria-label",
+      "Open article: " + info[i].querySelector("a")!.textContent,
     );
-    const depth = previous.offsetWidth,
-      width = book.offsetWidth;
-    books.forEach((b, j) => {
-      const opening = b === book;
-      if (starts[j] !== Number(opening))
-        turns.set(b, turnBook(b, opening, width, depth, starts[j]));
-      if (!offsets[j]) return;
-      const slide = b.animate(
-        [
-          { transform: `translateX(${offsets[j]}px)` },
-          { transform: "translateX(0)" },
-        ],
-        turnTiming,
+    book.tabIndex = 0;
+    info[i].hidden = false;
+    if (keyboard) book.focus({ preventScroll: true });
+    const left = books
+      .slice(0, i)
+      .reduce(
+        (x, b) => x + parseFloat(b.style.getPropertyValue("--depth")) + 3,
+        0,
       );
-      reset.push(() => slide.cancel());
-    });
+    shelf.scrollTo({ left, behavior: motionOK() ? "smooth" : "instant" });
   }
   books.forEach((book, i) => {
     book.onclick = () => {

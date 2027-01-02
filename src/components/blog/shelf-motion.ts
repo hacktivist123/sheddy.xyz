@@ -1,4 +1,3 @@
-import "./shelf-motion.css";
 import { motionOK } from "@/lib/motion";
 
 // Tilt only the artwork. The links, year labels and touch targets stay put.
@@ -14,7 +13,7 @@ export function shelfMotion(row: HTMLElement, books: HTMLElement[]) {
     for (const [step, edge] of bindings.slice(first, first + 4).entries()) {
       if (
         edge.getAnimations().length ||
-        edge.parentElement!.getAttribute("aria-pressed") === "true"
+        edge.parentElement!.getAttribute("aria-current") === "true"
       )
         continue;
       const angle = (4 - step * 0.85) * Math.min(1, edge.offsetWidth / 38);
@@ -51,58 +50,4 @@ export function shelfMotion(row: HTMLElement, books: HTMLElement[]) {
     lastScroll = row.scrollLeft;
     if (animate) lean(books.indexOf(book));
   };
-}
-
-// The cover and spine meet at one moving hinge. Match their projected widths
-// to the space the neighboring books give up as they slide across the shelf.
-export const turnTiming = {
-  duration: 400,
-  easing: "cubic-bezier(.22,.65,.24,1)",
-};
-
-export function turnBook(
-  host: HTMLElement,
-  opening: boolean,
-  width: number,
-  depth: number,
-  start = opening ? 0 : 1,
-) {
-  const front = host.querySelector<HTMLElement>(".book-front")!;
-  const edge = host.querySelector<HTMLElement>(".book-edge")!;
-  edge.getAnimations().forEach((a) => a.cancel());
-  host.style.setProperty("--cover-width", width + "px");
-  host.style.setProperty("--spine-width", depth + "px");
-  host.setAttribute("data-turn", "");
-  const coverFrames = [],
-    spineFrames = [];
-  const end = opening ? 1 : 0;
-  for (let i = 0; i <= 12; i++) {
-    const t = start + (end - start) * (i / 12);
-    const hinge = depth * (1 - t);
-    const lift = -5 * Math.sin(Math.PI * t);
-    const cover = Math.acos(t * Math.cos(Math.PI / 36));
-    const spine = Math.acos(1 - t);
-    coverFrames.push({
-      transform: `translate(${hinge}px,${lift}px) perspective(1500px) rotateY(${cover}rad)`,
-    });
-    spineFrames.push({
-      transform: `translate(${hinge - depth}px,${lift}px) perspective(1500px) rotateY(${-spine}rad)`,
-    });
-  }
-  const a = front.animate(coverFrames, turnTiming);
-  const b = edge.animate(spineFrames, turnTiming);
-  function reset() {
-    a.onfinish = null;
-    a.cancel();
-    b.cancel();
-    host.removeAttribute("data-turn");
-    host.style.removeProperty("--cover-width");
-    host.style.removeProperty("--spine-width");
-  }
-  a.onfinish = reset;
-  reset.progress = () => {
-    const progress = a.effect?.getComputedTiming().progress ?? 1;
-    return start + (end - start) * progress;
-  };
-  return reset;
 }

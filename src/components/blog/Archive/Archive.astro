@@ -3,7 +3,7 @@ import { arrow } from "@/components/shared/arrow";
 import ArchiveSearch from "@/components/shared/ArchiveSearch.astro";
 import { getCollection, render } from "astro:content";
 import Jacket from "../Jacket.astro";
-import { inks, subject } from "@/data/book";
+import { edition, inks, subject } from "@/data/book";
 import ArchiveEntry from "./ArchiveEntry.astro";
 import "./archive.css";
 
@@ -50,7 +50,7 @@ const extra = [...tags.values()].filter(t=>!primary.some(name=>name===t)).sort((
         const short = first && i>0 && year!==shelf[i+1]?.data.date.getUTCFullYear();
         return <a class="spine" href={post.href} data-post={post.id}
           aria-current={post===latest?"true":undefined} tabindex={post===latest?0:-1}
-          style={{"--ink-color":inks[post.group],"--weight":Math.min(20,post.minutes)+5}}>
+          style={{"--ink-color":edition(post.id,post.topics[0]).background,"--topic":inks[post.group],"--weight":Math.min(20,post.minutes)+5}}>
           <b class="book-edge" aria-hidden="true"></b>
           <span class="visually-hidden">{post.data.title}, {post.dateLabel}, {post.group}, {post.minutes} min read</span>
           {first && <span class="spine-year" aria-hidden="true">{short ? "’"+String(year).slice(-2) : year}</span>}
@@ -59,11 +59,11 @@ const extra = [...tags.values()].filter(t=>!primary.some(name=>name===t)).sort((
     </div>
     <div class="featured-book">
       <a class="feature" aria-describedby="feature-duration" href={latest.href}>
-        <div class="face"><b class="book-edge" aria-hidden="true"></b><span class="book-front"><Jacket id={latest.id} tag={latest.topics[0]} title={latest.data.title} number={1} /></span></div>
+        <div class="face" data-open style={{"--cloth":edition(latest.id,latest.topics[0]).background}}><span class="page-block"></span><span class="binding"></span><span class="book-front"><Jacket id={latest.id} tag={latest.topics[0]} title={latest.data.title} number={1} /></span></div>
       </a>
       <small class="duration" id="feature-duration"><span>{latest.dateLabel} · </span>Latest / {latest.minutes} min</small>
     </div>
-    <p><span class="shelf-guide">Each spine is one post. </span><span class="scroll-guide">Scroll the shelf. </span>Color shows the topic. Width shows reading time.</p>
+    <p><span class="shelf-guide">Each spine is one post. </span><span class="scroll-guide">Scroll the shelf. </span>Dots show the topic. Width shows reading time.</p>
   </div>}
   <div class="tools" hidden={!posts.length}>
     <div class="topics" role="group" aria-label="Topics">

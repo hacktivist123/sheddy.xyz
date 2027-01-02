@@ -1,30 +1,19 @@
 ---
-import { coverStyle } from "@/data/book";
+import "./cloth.css";
+import "./shelf-motion.css";
+import { edition } from "@/data/book";
 interface Props { id: string; tag?: string }
 const {id,tag} = Astro.props;
-const style = coverStyle(tag);
-const ink = style.color;
-const accent = ink === "#fff2cd" ? "#ffc075" : "#3048a2";
-const motif = Array.from(id).reduce((hash,c) => (hash * 31 + c.charCodeAt(0)) >>> 0, 0) % 8;
-const range = (n:number) => Array.from({length:n}, (_,j)=>j);
+const {background,color,lines,dots,pop} = edition(id,tag);
 ---
-<span class="cover" aria-hidden="true" style={style}>
+<span class="cover" aria-hidden="true" style={{backgroundColor:background,color}}>
   <slot />
-  <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3">
-    {motif===0 && range(11).map(j=><ellipse cx="100" cy="100" rx="87" ry={8+j*3} transform={`rotate(${j*14-55} 100 100)`} stroke-width="1.65"/>)}
-    {motif===0 && <><circle cx="100" cy="100" r="21" fill="currentColor"/><circle cx="154" cy="56" r="12" fill={accent} stroke="none"/></>}
-    {motif===1 && range(5).map(j=><g><path d={`M15 100H52 C100 100 92 ${22+39*j} 139 ${22+39*j}H176`}/><circle cx="176" cy={22+39*j} r="10" fill={j===1?accent:ink} stroke="none"/></g>)}
-    {motif===1 && <circle cx="18" cy="100" r="12" fill={accent} stroke="none"/>}
-    {motif===2 && range(6).map(j=><ellipse cx="100" cy={153-j*21} rx="79" ry="27" fill={j%2?ink:accent} stroke="#eff2db" stroke-width="2"/>)}
-    {motif===3 && range(8).map(j=><rect x={13+10*j} y={13+10*j} width={174-20*j} height={174-20*j} rx="6" transform={`rotate(${j*7} 100 100)`}/>)}
-    {motif===4 && range(16).map(j=><path d="M100 102L88 14L112 14Z" stroke="none" fill={j%4===0?accent:ink} transform={`rotate(${j*22.5} 100 100)`}/>)}
-    {motif===5 && range(10).map(j=><path d={`M16 ${47+j*13} Q57 ${-23+j*13} 100 ${47+j*13}T184 ${47+j*13}`} stroke-width="5"/>)}
-    {motif===6 && range(6).map(j=><circle cx={58+j*16} cy="100" r="50"/>)}
-    {motif===7 && range(8).map(j=><path d={`M${22+j*19} 174L${62+j*17} 28`} stroke-width="9"/>)}
-    {motif>=2 && <circle cx={motif===7?56:motif===5?136:100} cy={motif===2?49:motif===5||motif===7?60:100} r="15" fill={accent} stroke="none"/>}
+  <svg viewBox="0 0 200 200" fill="none">
+    <path d={lines} stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d={dots} fill={pop}/>
   </svg>
 </span>
 <style>
-.cover{display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:2px 6px 6px 2px;box-shadow:inset 4px 0 #18211724,inset 6px 0 #ffffff50,0 2px #fffdf7,0 3px #b9b7aa,0 7px 11px #14241120}
+.cover{display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:0 5px 5px 0}
 svg{width:79%}
 </style>

@@ -228,7 +228,7 @@
   .mini .cover svg {
     width: 84%;
   }
-  .mini .cover svg [stroke-width="1.65"] {
+  .mini .cover svg path:first-child {
     stroke-width: 3.5;
   }
   .mini img,
